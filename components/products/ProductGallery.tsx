@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-import { cursorIntent } from "@/components/cursor/cursor-intent";
 import { ImagePlate } from "@/components/ui/ImagePlate";
 import { cn } from "@/lib/cn";
 import type { ImageAsset } from "@/types/content";
@@ -48,7 +47,6 @@ export function ProductGallery({ images, title }: { images: readonly ImageAsset[
                 aria-selected={selected}
                 aria-label={`Show photograph ${index + 1} of ${images.length}`}
                 onClick={() => setActive(index)}
-                {...cursorIntent("view")}
                 className={cn(
                   "w-[76px] shrink-0 overflow-hidden rounded-md border-2 transition-colors duration-200 sm:w-[92px]",
                   selected ? "border-brand" : "border-transparent hover:border-hairline-strong",

@@ -1,32 +1,23 @@
-import { AboutPreview } from "@/components/home/AboutPreview";
-import {
-  ClientsPreview,
-  FeaturedProducts,
-  ProductCategories,
-  SolutionsPreview,
-  Testimonials,
-} from "@/components/home/collections";
-import { CommunityStory } from "@/components/home/CommunityStory";
-import { FinalCTA } from "@/components/home/FinalCTA";
+import { AboutSection } from "@/components/home/AboutSection";
+import { SolutionsPreview, Testimonials } from "@/components/home/collections";
+import { ContactSection } from "@/components/home/ContactSection";
 import { Hero } from "@/components/home/Hero";
-import { Highlights } from "@/components/home/Highlights";
-import { TrustBar } from "@/components/home/TrustBar";
-import { WhyChooseUs } from "@/components/home/WhyChooseUs";
+import { ProductShowcase } from "@/components/home/ProductShowcase";
+import { QualityTools } from "@/components/home/QualityTools";
+import { BrandWall } from "@/components/sections/BrandWall";
 import { enforcePageVisibility } from "@/lib/page-guard";
 
 /**
- * Home page, and the reference for section coverage across the site.
+ * Home page, in the order the client set in the December 2026 brief:
  *
- * The thirteen sections below are the canonical list. Every Home variant under
- * `/variant1` to `/variant5` must cover all of them, in its own visual
- * treatment and in whatever order suits that design. The checklist lives in
- * `resources/section-parity.md`.
+ *   1. Hero                      5. Power & garden machinery
+ *   2. Quality tools             6. What we offer (with the brand wall before it)
+ *   3. Products                  7. Testimonials
+ *   4. About us                  8. Contact
  *
- * The section order is also the background rhythm: canvas, white, warm, canvas,
- * soft, white, elevated, warm, soft, photo, canvas, sage, white, then the
- * footer. No two neighbours share a surface, and the photographic community
- * band is the only dark section in the body, so the page never reads as "a
- * green website" and the dark footer always lands after a light section.
+ * Surfaces alternate white and light grey down the page, and there is no deep
+ * band in the body: the dark footer is the only one. Every photograph is the
+ * client's own.
  */
 export default function HomePage() {
   enforcePageVisibility("home");
@@ -34,17 +25,14 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustBar />
-      <AboutPreview />
-      <ProductCategories />
-      <WhyChooseUs />
-      <FeaturedProducts />
+      <QualityTools />
+      <ProductShowcase group="hand" />
+      <AboutSection />
+      <ProductShowcase group="machinery" />
+      <BrandWall tone="elevated" />
       <SolutionsPreview />
-      <Highlights />
-      <ClientsPreview />
-      <CommunityStory />
       <Testimonials />
-      <FinalCTA />
+      <ContactSection />
     </>
   );
 }

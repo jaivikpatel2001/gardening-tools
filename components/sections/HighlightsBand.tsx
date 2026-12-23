@@ -88,7 +88,7 @@ export function HighlightsBand({
               <div className={layout === "ledger" || layout === "column" ? "min-w-0" : "mt-3"}>
                 <p
                   className={cn(
-                    "font-body text-[0.9375rem] font-semibold",
+                    "font-body text-[1rem] font-semibold",
                     onBand ? "text-on-band" : "text-ink",
                   )}
                 >

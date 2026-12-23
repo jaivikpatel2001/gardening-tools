@@ -33,12 +33,6 @@ export interface ProductMenuLink extends NavItem {
   children?: readonly NavItem[];
 }
 
-export interface TrustItem {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}
-
 export interface Benefit {
   /** Two-digit display index, for example "01". */
   index: string;
@@ -179,7 +173,6 @@ export interface Solution {
   /** Who this is actually for, in one line. */
   audience: string;
   icon: LucideIcon;
-  image: ImageAsset;
 }
 
 /**
@@ -247,14 +240,23 @@ export interface Highlight {
   description: string;
 }
 
+/**
+ * A customer's own words. Only what the customer actually gave is carried:
+ * no portrait, no star count and no invented role, so a quote lifted from a
+ * review is shown as exactly that.
+ */
 export interface Testimonial {
   quote: string;
   name: string;
-  role: string;
-  /** Organisation, where the person speaks for one. */
-  company?: string;
-  location: string;
-  /** Whole stars, 1 to 5. */
-  rating: number;
-  image: ImageAsset;
+  /** Where the quote was given, for example "Verified buyer review". */
+  source: string;
+}
+
+/**
+ * One product tile on the Home page: a top-level product and the photograph
+ * chosen to stand for it, when it has one.
+ */
+export interface ProductTile {
+  category: ProductCategory;
+  image?: ImageAsset;
 }

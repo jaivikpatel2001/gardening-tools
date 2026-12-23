@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { showcasePhotos } from "@/data/home";
 import { powerSourceLabels, productCategories, productGroups } from "@/data/productCategories";
 import { productGallery } from "@/data/productGallery";
 import { routes } from "@/lib/routes";
@@ -13,6 +14,7 @@ import type {
   ProductGroupId,
   ProductItem,
   ProductListRow,
+  ProductTile,
 } from "@/types/content";
 
 /**
@@ -72,6 +74,21 @@ export function getChildren(slug: string): ProductCategory[] {
 export function getGallery(product: ProductCategory): ImageAsset[] {
   const shots = productGallery[product.slug] ?? [];
   return product.image ? [product.image, ...shots] : [...shots];
+}
+
+/**
+ * The Home page tiles for one group: every top-level product in it, each with
+ * the catalogue photograph `data/home.ts` picks for it. A product with no
+ * photograph is still listed, without an image, because the tile grid is the
+ * range and the range does not shrink to fit the photography.
+ */
+export function getProductTiles(group: ProductGroupId): ProductTile[] {
+  return getCategoriesInGroup(group).map((category) => {
+    const pick = showcasePhotos[category.slug];
+    const shots = productGallery[pick?.slug ?? category.slug] ?? [];
+    const image = shots[(pick?.index ?? 1) - 1] ?? shots[0];
+    return image ? { category, image } : { category };
+  });
 }
 
 /** The product this one is a type of, if any. */

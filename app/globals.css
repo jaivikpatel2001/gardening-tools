@@ -23,11 +23,13 @@
   --green-200: #dce9c9;
   --green-100: #eef3e6;
 
-  /* Warm neutrals */
+  /* Neutrals. Cool greys rather than cream: the brief asks for an industrial
+     palette with type in grey and black, and green held back for actions. */
   --white: #ffffff;
-  --cream: #f3f1e7;
-  --cream-light: #faf9f3;
-  --off-white: #f7f7ef;
+  --grey-50: #f7f7f6;
+  --grey-100: #f1f2f0;
+  --grey-200: #e4e6e3;
+  --grey-300: #cfd3cf;
 
   /* Dark-theme surfaces — designed, not derived */
   --night-900: #050f08;
@@ -56,12 +58,12 @@
    Components reference only these.
    =========================================================================== */
 :root {
-  --canvas: var(--off-white);
+  --canvas: var(--white);
   --surface: var(--white);
-  --surface-elevated: var(--cream-light);
-  --surface-warm: var(--cream);
-  --surface-soft: var(--green-100);
-  --surface-strong: var(--green-200);
+  --surface-elevated: var(--grey-50);
+  --surface-warm: var(--grey-100);
+  --surface-soft: var(--grey-100);
+  --surface-strong: var(--grey-200);
 
   --band-dark: var(--green-900);
   --band-soft: var(--green-200);
@@ -73,20 +75,19 @@
      wordmark, eyebrows, numerals) uses this instead. */
   --on-band-accent: var(--green-300);
 
-  --ink: #1b241c;
-  --body: #3f493f;
-  /* Design.md specifies #69736A, which measures 4.36:1 on the botanical tint
-     used by the Resources and Why-Choose-Us bands — under the 4.5:1 AA floor
-     the same document requires. Darkened just enough to clear 4.5:1 on every
-     light surface in the system, hue unchanged. */
-  --muted: #5a645b;
+  /* Type is grey and black, per the brief. `ink` for headings and emphasis,
+     `body` for running text, `muted` for captions and supporting lines; all
+     three clear 4.5:1 on every light surface above. */
+  --ink: #141618;
+  --body: #3d4146;
+  --muted: #5f656b;
   /* About 3:1 on the light surfaces: for rules, disabled states and icons
      only, never text. Small text, index numerals included, uses `muted`. */
-  --muted-soft: #8b948c;
+  --muted-soft: #979ca1;
 
-  --border: #dde2d6;
-  --border-soft: #e9ece4;
-  --border-strong: #b9c5b4;
+  --border: var(--grey-200);
+  --border-soft: var(--grey-100);
+  --border-strong: var(--grey-300);
 
   --brand: var(--green-700);
   --brand-hover: var(--green-900);
@@ -96,6 +97,9 @@
      Darkened ~4%; indistinguishable at label size, passes on every surface. */
   --brand-soft: #38712c;
   --on-brand: #ffffff;
+  /* Eyebrows and small labels are set in grey, not green, so the only green on
+     a page is the action. */
+  --label: var(--muted);
 
   --accent: var(--gold);
   --ring: var(--green-600);
@@ -108,9 +112,9 @@
      of it, so it is the dawn sky. */
   --preloader-ground: #efe7c8;
 
-  --shadow-card: 0 0 0 1px rgba(18, 59, 28, 0.03), 0 4px 14px rgba(18, 59, 28, 0.06);
-  --shadow-hover: 0 0 0 1px rgba(18, 59, 28, 0.05), 0 10px 26px rgba(18, 59, 28, 0.12);
-  --shadow-float: 0 0 0 1px rgba(18, 59, 28, 0.04), 0 18px 44px rgba(18, 59, 28, 0.14);
+  --shadow-card: 0 1px 2px rgba(20, 22, 24, 0.06);
+  --shadow-hover: 0 2px 6px rgba(20, 22, 24, 0.08);
+  --shadow-float: 0 8px 24px rgba(20, 22, 24, 0.12);
 }
 
 /* ===========================================================================
@@ -149,6 +153,7 @@
   --brand-soft: var(--green-300);
   /* Near-black-green on the light brand green. White here fails WCAG AA. */
   --on-brand: var(--night-800);
+  --label: var(--muted);
 
   --accent: var(--gold-bright);
   --ring: var(--leaf-400);
@@ -198,6 +203,7 @@
   --color-brand-active: var(--brand-active);
   --color-brand-soft: var(--brand-soft);
   --color-on-brand: var(--on-brand);
+  --color-label: var(--label);
 
   --color-accent: var(--accent);
   --color-ring-brand: var(--ring);
@@ -209,81 +215,78 @@
   /* Reaches its 64px cap at ~1405px, which is the width at which the hero's
      text measure is finally wide enough to hold the headline in three balanced
      lines. Scaling up any faster makes it wrap raggedly between 1128–1400px. */
-  --text-display-xl: clamp(2.375rem, 0.4rem + 4.1vw, 4rem);
+  --text-display-xl: clamp(2.4375rem, 0.4625rem + 4.1vw, 4.0625rem);
   --text-display-xl--line-height: 1.06;
   --text-display-xl--letter-spacing: -0.032em;
   --text-display-xl--font-weight: 800;
 
-  --text-display-lg: clamp(2rem, 1.25rem + 2.6vw, 3.25rem);
+  --text-display-lg: clamp(2.0625rem, 1.3125rem + 2.6vw, 3.3125rem);
   --text-display-lg--line-height: 1.1;
   --text-display-lg--letter-spacing: -0.024em;
   --text-display-lg--font-weight: 700;
 
-  --text-display-md: clamp(1.75rem, 1.2rem + 1.9vw, 2.625rem);
+  --text-display-md: clamp(1.8125rem, 1.2625rem + 1.9vw, 2.6875rem);
   --text-display-md--line-height: 1.15;
   --text-display-md--letter-spacing: -0.02em;
   --text-display-md--font-weight: 700;
 
-  --text-display-sm: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem);
+  --text-display-sm: clamp(1.5625rem, 1.2625rem + 1.1vw, 2.1875rem);
   --text-display-sm--line-height: 1.18;
   --text-display-sm--letter-spacing: -0.014em;
   --text-display-sm--font-weight: 700;
 
-  --text-title-lg: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-title-lg: clamp(1.3125rem, 1.1625rem + 0.5vw, 1.5625rem);
   --text-title-lg--line-height: 1.2;
   --text-title-lg--letter-spacing: -0.008em;
   --text-title-lg--font-weight: 700;
 
-  --text-title-md: 1.1875rem;
+  --text-title-md: 1.25rem;
   --text-title-md--line-height: 1.25;
   --text-title-md--font-weight: 700;
 
-  --text-title-sm: 1rem;
+  --text-title-sm: 1.0625rem;
   --text-title-sm--line-height: 1.3;
   --text-title-sm--font-weight: 600;
 
-  --text-body-lg: 1.125rem;
+  --text-body-lg: 1.1875rem;
   --text-body-lg--line-height: 1.6;
 
-  --text-body-md: 1rem;
+  --text-body-md: 1.0625rem;
   --text-body-md--line-height: 1.55;
 
-  --text-body-sm: 0.875rem;
+  --text-body-sm: 0.9375rem;
   --text-body-sm--line-height: 1.55;
 
-  --text-caption: 0.8125rem;
+  --text-caption: 0.875rem;
   --text-caption--line-height: 1.35;
   --text-caption--letter-spacing: 0.008em;
   --text-caption--font-weight: 500;
 
-  --text-caption-sm: 0.75rem;
+  --text-caption-sm: 0.8125rem;
   --text-caption-sm--line-height: 1.35;
   --text-caption-sm--letter-spacing: 0.016em;
   --text-caption-sm--font-weight: 500;
 
-  --text-eyebrow: 0.75rem;
+  --text-eyebrow: 0.8125rem;
   --text-eyebrow--line-height: 1.25;
-  --text-eyebrow--letter-spacing: 0.117em;
-  --text-eyebrow--font-weight: 700;
+  --text-eyebrow--letter-spacing: 0.1em;
+  --text-eyebrow--font-weight: 600;
 
   /* Radius scale. One family for the whole brand, every variant included.
      The level follows the size and role of the element, never taste:
-       sm   8px   buttons, inputs, rectangular tags, thumbnails up to 64px
-       md  12px   compact panels floating over media, thumbnails up to ~200px
-       lg  18px   cards and standard photographs (the ImagePlate default)
-       xl  24px   hero and feature media, large panels
-       2xl 32px   full-width section panels
+       sm   4px   buttons, inputs, rectangular tags, thumbnails up to 64px
+       md   6px   compact panels floating over media, thumbnails up to ~200px
+       lg   8px   cards and standard photographs (the ImagePlate default)
+       xl  10px   hero and feature media, large panels
+       2xl 12px   full-width section panels
        full       pills, chips, avatars, icon badges, floating controls
-     `organic` and `arch` are the botanical signature: one oversized corner, or
-     an arched top, on a photograph or panel. Used by the live Home page and
-     the botanical variant only. Never write a `rounded-[…]` value. */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-xl: 24px;
-  --radius-2xl: 32px;
-  --radius-organic: clamp(3rem, 7vw, 7rem);
-  --radius-arch: clamp(6rem, 15vw, 11rem);
+     Deliberately tight: the brief asks for an industrial site rather than a
+     soft one. Never write a `rounded-[…]` value. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
 
   --shadow-card: var(--shadow-card);
   --shadow-hover: var(--shadow-hover);
@@ -324,7 +327,7 @@
     background-color: var(--canvas);
     color: var(--body);
     font-family: var(--font-body);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -458,55 +461,6 @@
   transform: translate3d(0, var(--reveal-y, 18px), 0);
 }
 
-/* Hero entrance start states. Same `.js-motion` gate, same reasoning: the
-   markup is server-rendered, so the hidden state has to be in CSS or the hero
-   paints fully formed and then jumps. */
-.js-motion [data-hero-fade] {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
-}
-
-.js-motion [data-hero-line] {
-  opacity: 0;
-  transform: translate3d(0, 100%, 0);
-}
-
-.js-motion [data-hero-plate-inner] {
-  opacity: 0;
-  clip-path: inset(0 0 100% 0);
-}
-
-.js-motion [data-hero-pop] {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0) scale(0.94);
-}
-
-/* ---------------------------------------------------------------------------
-   Custom cursor.
-
-   The system pointer is hidden only while the custom cursor is mounted, which
-   `CustomCursor` signals by adding `has-custom-cursor` to <html>. It never does
-   that for touch, coarse pointers or reduced motion, so those visitors keep the
-   normal pointer. Wherever text is typed, the native caret comes back.
---------------------------------------------------------------------------- */
-.has-custom-cursor,
-.has-custom-cursor * {
-  cursor: none !important;
-}
-
-.has-custom-cursor
-  :is(
-    input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
-    textarea,
-    [contenteditable]:not([contenteditable="false"])
-  ) {
-  cursor: text !important;
-}
-
-.has-custom-cursor select {
-  cursor: default !important;
-}
-
 /* ===========================================================================
    REDUCED MOTION
    Belt and braces: the JS layer never starts Lenis or the scroll timelines, and
@@ -524,111 +478,11 @@
   }
 
   [data-reveal-hidden],
-  [data-reveal-group]>*,
-  [data-hero-fade],
-  [data-hero-line],
-  [data-hero-pop] {
+  [data-reveal-group]>* {
     opacity: 1 !important;
     transform: none !important;
   }
-
-  [data-hero-plate-inner] {
-    opacity: 1 !important;
-    clip-path: none !important;
-  }
 }
-/* ===========================================================================
-   HOME DESIGN CONCEPTS  (/variant1 … /variant4)
-
-   Four alternative Home compositions are presented alongside the original so
-   the client can compare five directions. They share this design system: the
-   palette, the type scale, the breakpoints and the motion easings below are the
-   same ones every other page uses. What follows is the small amount of extra
-   vocabulary those compositions need and the original Home page does not: one
-   deeper band surface, two display sizes above `display-xl`, and the shared
-   entrance states their heroes animate from.
-   =========================================================================== */
-
-:root {
-  /* A near-black botanical green, deeper than `band-dark`. Used where a concept
-     is art-directed as a dark experience (the interactive product stage, the
-     closing statements) and the ordinary band green would read as a section
-     rather than as an environment. */
-  --band-deep: #061a0d;
-}
-
-[data-theme="dark"] {
-  --band-deep: var(--night-900);
-}
-
-@theme inline {
-  --color-band-deep: var(--band-deep);
-
-  /* Editorial display sizes. `display-xl` caps at 64px, which is right for a
-     page whose hero shares its line with body copy. A full-bleed cinematic
-     headline and a typographic wall need more, so the scale continues here
-     rather than being improvised with arbitrary clamps at the call site. */
-  --text-display-2xl: clamp(2.75rem, 1rem + 6vw, 5.5rem);
-  --text-display-2xl--line-height: 1.02;
-  --text-display-2xl--letter-spacing: -0.036em;
-  --text-display-2xl--font-weight: 800;
-
-  --text-display-3xl: clamp(3.25rem, 0.5rem + 11vw, 9rem);
-  --text-display-3xl--line-height: 0.92;
-  --text-display-3xl--letter-spacing: -0.045em;
-  --text-display-3xl--font-weight: 800;
-}
-
-/* A horizontal rail the reader drags. The scrollbar is suppressed because the
-   rail carries its own progress indicator; keyboard and screen-reader access is
-   unaffected, since the track is still a focusable scroll container. */
-@utility rail-x {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Concept entrance states.
-
-   Same contract as the original hero's `[data-hero-*]` attributes: the hidden
-   state is CSS, rendered server-side, and gated behind `.js-motion` so that
-   with JavaScript off or reduced motion requested every element simply renders
-   visible. The four concepts share these three, rather than each inventing its
-   own.
---------------------------------------------------------------------------- */
-.js-motion [data-v-fade] {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0);
-}
-
-.js-motion [data-v-line] {
-  opacity: 0;
-  transform: translate3d(0, 105%, 0);
-}
-
-.js-motion [data-v-mask] {
-  opacity: 0;
-  clip-path: inset(0 0 100% 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  [data-v-fade],
-  [data-v-line] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  [data-v-mask] {
-    opacity: 1 !important;
-    clip-path: none !important;
-  }
-}
-
 /* ---------------------------------------------------------------------------
    Type over photographs.
 

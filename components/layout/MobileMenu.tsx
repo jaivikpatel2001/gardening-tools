@@ -32,11 +32,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * got it from the server, so the catalogue never reaches the browser.
  */
 export function MobileMenu({
-  tone = "ink",
   productMenu,
   socialChannels,
 }: {
-  tone?: "ink" | "on-band";
   productMenu: readonly ProductMenuLink[];
   /** Resolved on the server, like `productMenu`. Empty until a channel exists. */
   socialChannels: readonly SocialChannel[];
@@ -117,9 +115,7 @@ export function MobileMenu({
         aria-expanded={open}
         className={cn(
           "grid h-11 w-11 place-items-center rounded-full border transition-colors duration-300 sm:hidden",
-          tone === "ink"
-            ? "border-hairline text-ink hover:border-brand hover:text-brand"
-            : "border-white/25 text-on-band hover:border-white/60",
+          "border-hairline text-ink hover:border-ink",
         )}
       >
         <Menu className="h-[19px] w-[19px]" strokeWidth={1.7} />
@@ -183,7 +179,7 @@ export function MobileMenu({
                             aria-current={inProducts ? "page" : undefined}
                             onClick={() => setProductsOpen((value) => !value)}
                             className={cn(
-                              "flex min-h-12 w-full items-center justify-between gap-3 border-b border-hairline-soft font-body text-[1.0625rem] font-semibold transition-colors duration-200",
+                              "flex min-h-12 w-full items-center justify-between gap-3 border-b border-hairline-soft font-body text-[1.125rem] font-semibold transition-colors duration-200",
                               inProducts ? "text-brand" : "text-ink hover:text-brand",
                             )}
                           >
@@ -212,7 +208,7 @@ export function MobileMenu({
                                   <li>
                                     <Link
                                       href={routes.products}
-                                      className="flex min-h-11 items-center font-body text-[0.9375rem] font-semibold text-ink transition-colors duration-200 hover:text-brand"
+                                      className="flex min-h-11 items-center font-body text-[1rem] font-semibold text-ink transition-colors duration-200 hover:text-brand"
                                     >
                                       All Products
                                     </Link>
@@ -221,7 +217,7 @@ export function MobileMenu({
                                     <li key={product.label}>
                                       <Link
                                         href={product.href}
-                                        className="flex min-h-11 items-center font-body text-[0.9375rem] text-body transition-colors duration-200 hover:text-brand"
+                                        className="flex min-h-11 items-center font-body text-[1rem] text-body transition-colors duration-200 hover:text-brand"
                                       >
                                         {product.label}
                                       </Link>
@@ -231,7 +227,7 @@ export function MobileMenu({
                                             <li key={child.label}>
                                               <Link
                                                 href={child.href}
-                                                className="flex min-h-10 items-center font-body text-[0.875rem] text-muted transition-colors duration-200 hover:text-brand"
+                                                className="flex min-h-10 items-center font-body text-[0.9375rem] text-muted transition-colors duration-200 hover:text-brand"
                                               >
                                                 {child.label}
                                               </Link>
@@ -255,7 +251,7 @@ export function MobileMenu({
                           href={item.href}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex min-h-12 items-center border-b border-hairline-soft font-body text-[1.0625rem] font-semibold transition-colors duration-200",
+                            "flex min-h-12 items-center border-b border-hairline-soft font-body text-[1.125rem] font-semibold transition-colors duration-200",
                             active ? "text-brand" : "text-ink hover:text-brand",
                           )}
                         >
@@ -271,13 +267,19 @@ export function MobileMenu({
                 <Button href={routes.contact} size="lg" className="w-full">
                   Get in Touch
                 </Button>
-                <a
-                  href={site.contact.phoneHref}
-                  className="mt-4 flex items-center justify-center gap-2 text-body-sm text-muted transition-colors duration-200 hover:text-brand"
-                >
-                  <Phone className="h-4 w-4" strokeWidth={1.7} />
-                  {site.contact.phone}
-                </a>
+                <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                  {site.contact.phones.map((phone) => (
+                    <li key={phone.href}>
+                      <a
+                        href={phone.href}
+                        className="flex items-center gap-2 text-body-sm text-muted transition-colors duration-200 hover:text-ink"
+                      >
+                        <Phone className="h-4 w-4" strokeWidth={1.7} />
+                        {phone.number}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
                 {socialChannels.length > 0 ? (
                   <ul
                     aria-label="Message us"

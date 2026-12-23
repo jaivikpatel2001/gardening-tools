@@ -131,7 +131,7 @@ export function EnquiryForm() {
                 required={field.required}
                 autoComplete={field.autoComplete}
                 placeholder={field.placeholder}
-                className="min-h-11 rounded-sm border border-hairline-strong bg-surface px-3.5 font-body text-[0.9375rem] text-ink placeholder:text-muted"
+                className="min-h-11 rounded-sm border border-hairline-strong bg-surface px-3.5 font-body text-[1rem] text-ink placeholder:text-muted"
               />
             </div>
           );
@@ -146,7 +146,7 @@ export function EnquiryForm() {
           id={`${formId}-interest`}
           name="interest"
           defaultValue=""
-          className="min-h-11 rounded-sm border border-hairline-strong bg-surface px-3 font-body text-[0.9375rem] text-ink"
+          className="min-h-11 rounded-sm border border-hairline-strong bg-surface px-3 font-body text-[1rem] text-ink"
         >
           <option value="" disabled>
             {enquiryForm.interestPlaceholder}
@@ -172,7 +172,7 @@ export function EnquiryForm() {
           required
           rows={5}
           placeholder={enquiryForm.messagePlaceholder}
-          className="rounded-sm border border-hairline-strong bg-surface px-3.5 py-3 font-body text-[0.9375rem] text-ink placeholder:text-muted"
+          className="rounded-sm border border-hairline-strong bg-surface px-3.5 py-3 font-body text-[1rem] text-ink placeholder:text-muted"
         />
       </div>
 
@@ -196,10 +196,10 @@ export function EnquiryForm() {
           <ArrowIcon />
         </Button>
         <a
-          href={site.contact.phoneHref}
-          className="font-body text-[0.9375rem] font-semibold text-brand transition-colors duration-200 hover:text-brand-hover"
+          href={site.contact.phones[0].href}
+          className="font-body text-[1rem] font-semibold text-brand transition-colors duration-200 hover:text-brand-hover"
         >
-          {site.contact.phone}
+          {site.contact.phones[0].number}
         </a>
       </div>
 

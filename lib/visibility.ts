@@ -33,7 +33,6 @@ export function pageKeyForPath(pathname: string): PageKey | null {
   if (path === routes.products || path.startsWith(`${routes.products}/`)) return "products";
   if (path === routes.clients) return "clients";
   if (path === routes.contact) return "contact";
-  if (/^\/variant[1-5]$/.test(path)) return "variants";
   return null;
 }
 

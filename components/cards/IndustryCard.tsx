@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { cursorIntent } from "@/components/cursor/cursor-intent";
 import { resolveCategories } from "@/lib/catalogue";
 import { routes } from "@/lib/routes";
 import type { Industry } from "@/types/content";
@@ -33,7 +32,6 @@ export function IndustryCard({ industry }: { industry: Industry }) {
           <li key={category.slug}>
             <Link
               href={routes.productCategory(category.slug)}
-              {...cursorIntent("view")}
               className="inline-flex rounded-full border border-hairline px-2.5 py-1 text-caption-sm text-body transition-colors duration-200 hover:border-brand hover:text-brand"
             >
               {category.shortTitle}

@@ -14,7 +14,7 @@
  * for that rule and `.env.example` for the environment switch.
  */
 
-export const PAGE_KEYS = ["home", "about", "products", "clients", "contact", "variants"] as const;
+export const PAGE_KEYS = ["home", "about", "products", "clients", "contact"] as const;
 
 export type PageKey = (typeof PAGE_KEYS)[number];
 
@@ -22,8 +22,6 @@ export type PageKey = (typeof PAGE_KEYS)[number];
  * Release state for each page.
  *
  * `products` covers the listing and every `/products/[slug]` detail page.
- * `variants` covers the five alternative Home designs, which are review
- * material and should stay closed in production.
  */
 export const pageVisibility: Record<PageKey, boolean> = {
   home: true,
@@ -31,5 +29,4 @@ export const pageVisibility: Record<PageKey, boolean> = {
   products: false,
   clients: false,
   contact: false,
-  variants: true,
 };

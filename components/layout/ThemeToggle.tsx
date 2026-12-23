@@ -32,7 +32,7 @@ function getServerSnapshot(): Theme {
   return "light";
 }
 
-export function ThemeToggle({ className, tone = "ink" }: { className?: string; tone?: "ink" | "on-band" }) {
+export function ThemeToggle({ className }: { className?: string }) {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   function toggle() {
@@ -56,9 +56,7 @@ export function ThemeToggle({ className, tone = "ink" }: { className?: string; t
       aria-pressed={isDark}
       className={cn(
         "relative grid h-11 w-11 place-items-center rounded-full border transition-colors duration-300",
-        tone === "ink"
-          ? "border-hairline text-ink hover:border-brand hover:text-brand"
-          : "border-white/25 text-on-band hover:border-white/60",
+        "border-hairline text-ink hover:border-ink",
         className,
       )}
     >

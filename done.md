@@ -1526,3 +1526,43 @@ Products goes from three sections to five, using only components that already ex
 **Note on the working tree:** unrelated in-progress work was already present and uncommitted when this started (`data/variants/productFilm.ts`, and edits to `config/variants.ts`, `lib/routes.ts`, `lib/visibility.ts` and `ConceptSwitcher.tsx`). None of it was touched, and the build passes with it in place.
 
 **Verified:** `npm run check` and `npm run build` pass, 45 routes prerendered. In a production build all six pages return 200 with no newsletter anywhere, the footer is identical across them with no dead links, Products has five sections and Contact five, variant 2 still carries its full set, and the console is clean. No em dashes in any new visitor-facing string.
+
+---
+
+## 2026-12-23
+
+### 19:35 IST: Client redesign brief: variants removed, grey and black palette, real Kamlesh photography, new homepage order
+
+**Work completed**
+
+- Removed every Home design variant (`/variant1` to `/variant6`), `components/variants/`, `data/variants/`, `config/variants.ts`, the variant key in `config/pageVisibility.ts`, the variant route and visibility branch, and `resources/section-parity.md`.
+- Removed the custom cursor, `MagneticButton`, `HeroMotion`, the hero entrance states, the hover lifts and the "HOME DESIGN CONCEPTS" block in `globals.css`. Lenis, `Reveal` and the client-authored preloader stay.
+- Removed the "Expert Guidance" section (`data/trust.ts`, `TrustBar`) and every reference to it.
+- Contact numbers: `site.contact.phones` now holds only 98259 38387 and 98254 87717. The landlines 79 4004 6010 and 2675 0730 are gone from the footer, the mobile sheet, Contact, the enquiry form, the JSON-LD and the home Contact section.
+- Palette: neutrals reworked to grey and black (`--ink #141618`, `--body #3d4146`, `--muted #5f656b`, grey surfaces, neutral flatter shadows); green kept for actions and the mark. Header is a plain white bar with a hairline on every page.
+- Typography: every text token and every hard-coded `text-[…rem]` raised one step (body 1.0625rem), per the brief's "increase font sizes by 1 point".
+- Radii tightened to 4/6/8/10/12; `organic` and `arch` removed.
+- New homepage in the client's order: Hero, Quality Tools, Products, About Us, Power & Garden Machinery, Brands, What We Offer, Testimonials, Contact. Components: `components/home/Hero.tsx`, `QualityTools.tsx`, `ProductShowcase.tsx` (one component, `group` prop), `AboutSection.tsx`, `collections.tsx`, `ContactSection.tsx`; `components/sections/BrandWall.tsx` (moved out of Clients, shared by Home and Clients); `components/cards/ProductTileCard.tsx`.
+- Real photography: hero and About use Kamlesh mower photographs from kamleshlawnmower.com (`hero-mower.webp`, `about-mower.webp`); product tiles show one real catalogue photograph each via `showcasePhotos` in `data/home.ts` and `getProductTiles()` in `lib/catalogue.ts`. Kamlesh model photographs downloaded into the lawn-mower product folders.
+- Image pipeline: product photos are now trimmed (`.trim({ threshold: 40 })`) and `scripts/process-images.mjs` writes `data/productGallery.ts` itself, so the gallery can never name a file that does not exist.
+- Brand wall: six marks from the logo files the client sent today, duplicates removed (Kamlesh Lawn Mowers, STIHL, Stanley Black & Decker, Black+Decker, DeWalt, Cub Cadet). Falcon, Concorde and Milan dropped because they were not in the supplied set.
+- Testimonials: four verified-buyer reviews reproduced from kamleshlawnmower.com in `data/testimonials.ts`, replacing invented ones.
+- `CLAUDE.md`: new sections for contact numbers and homepage order; architecture map, client-component list, radius scale, brand-mark list and the Products-menu note updated; cursor and variant rules removed. `resources/plan.md` section 15 now records the removal.
+
+**Files affected**
+
+`app/page.tsx`, `app/layout.tsx`, `app/globals.css`, `app/clients/page.tsx`, `app/contact/page.tsx`, `app/sitemap.ts`, `config/site.ts`, `config/pageVisibility.ts`, `lib/routes.ts`, `lib/visibility.ts`, `lib/seo.ts`, `lib/catalogue.ts`, `types/content.ts`, `data/home.ts`, `data/clients.ts`, `data/testimonials.ts`, `data/solutions.ts`, `data/productGallery.ts` (generated), `scripts/process-images.mjs`, `components/home/*`, `components/sections/BrandWall.tsx`, `components/cards/*`, `components/layout/Header.tsx`, `ProductsMenu.tsx`, `MobileMenu.tsx`, `ThemeToggle.tsx`, `Footer.tsx`, `components/ui/Button.tsx`, `ArrowLink.tsx`, `Eyebrow.tsx`, `components/products/*`, `components/forms/EnquiryForm.tsx`, `components/not-found/NotFoundView.tsx`, `components/clients/sections.tsx`, `CLAUDE.md`, `resources/plan.md`, `public/images/*` (regenerated).
+
+**Decisions**
+
+- The brand stays Jiva Greens. The brief is titled "Kamlesh Lawnmower" but every fact it acts on (the 2675 0730 number, the variants, Expert Guidance) belongs to this codebase, and `CLAUDE.md` makes jivagreens.com authoritative for the name. A rename needs the client's word.
+- The preloader is the client's own composition and was kept; it is the one animation the brief's "no excessive animation" does not cover.
+- Product tiles are contained on white rather than cropped, so the real photographs are shown whole and the frame is consistent across the grid.
+
+**Pending**
+
+- Interior pages (About, Products, Clients, Contact) still open on the older generated photography and carry `HighlightsBand`. Replace with real photographs as the client supplies them.
+- A few older jivagreens.com product photographs keep a faint cyan frame after trimming (brush-cutters 08 to 14, chain-saws 12 to 22, hedge-trimmers 06 to 10). The showcase avoids them; the galleries do not.
+- Confirm with the client whether the site should be renamed Kamlesh Lawn Mowers.
+
+**Verified:** `npm run check` and `npm run build` pass, 40 routes prerendered. Home checked at 1440 and 375 with no horizontal overflow and a clean console. No em dash in any visitor-facing string.

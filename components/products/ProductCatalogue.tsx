@@ -4,7 +4,6 @@ import { Search, X } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 
 import { ProductListCard } from "@/components/products/ProductListCard";
-import { cursorIntent } from "@/components/cursor/cursor-intent";
 import { cn } from "@/lib/cn";
 import type { ProductListRow } from "@/types/content";
 
@@ -76,9 +75,8 @@ export function ProductCatalogue({ rows, groups }: ProductCatalogueProps) {
                     type="button"
                     onClick={() => setGroup(filter.id)}
                     aria-pressed={active}
-                    {...cursorIntent("click")}
                     className={cn(
-                      "inline-flex min-h-11 items-center rounded-full border px-4 font-body text-[0.875rem] font-semibold transition-colors duration-200",
+                      "inline-flex min-h-11 items-center rounded-full border px-4 font-body text-[0.9375rem] font-semibold transition-colors duration-200",
                       active
                         ? "border-brand bg-brand text-on-brand"
                         : "border-hairline-strong text-body hover:border-brand hover:text-brand",
@@ -108,7 +106,7 @@ export function ProductCatalogue({ rows, groups }: ProductCatalogueProps) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Search, for example khurpi or mower"
-              className="min-h-11 w-full rounded-sm border border-hairline-strong bg-surface pl-10 pr-10 font-body text-[0.9375rem] text-ink placeholder:text-muted sm:w-72"
+              className="min-h-11 w-full rounded-sm border border-hairline-strong bg-surface pl-10 pr-10 font-body text-[1rem] text-ink placeholder:text-muted sm:w-72"
             />
             {query ? (
               <button
@@ -130,7 +128,7 @@ export function ProductCatalogue({ rows, groups }: ProductCatalogueProps) {
               id={sortId}
               value={sort}
               onChange={(event) => setSort(event.target.value as SortKey)}
-              className="min-h-11 rounded-sm border border-hairline-strong bg-surface px-3 font-body text-[0.9375rem] text-ink"
+              className="min-h-11 rounded-sm border border-hairline-strong bg-surface px-3 font-body text-[1rem] text-ink"
             >
               {SORTS.map((option) => (
                 <option key={option.key} value={option.key}>

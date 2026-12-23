@@ -80,7 +80,8 @@ export function buildMetadata({
  * postcode are omitted because the client's own site does not state them.
  */
 export function organizationJsonLd() {
-  const { address, phone, email } = site.contact;
+  const { address, phones, email } = site.contact;
+  const phone = phones[0].number;
 
   const postalAddress = {
     "@type": "PostalAddress",

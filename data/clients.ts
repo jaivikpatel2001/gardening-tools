@@ -27,49 +27,52 @@ export const clientsIntro = {
 };
 
 /**
- * The brand wall.
+ * The brand wall, on Home and on the Clients page.
  *
- * These five marks come from the client's own site. They are **manufacturers**
- * whose equipment Jiva Greens stocks, not customers who buy from it: STIHL
- * makes power tools, and Falcon, Concorde, Milan and Kamlesh are Indian garden
- * tool and lawn mower makers. The old site files them under "clients", but the
- * marks themselves are unambiguous, and calling a manufacturer a client would
- * be an obvious error to anyone in the trade. They are presented here as what
- * they are, which is the stronger claim anyway: carrying these names is what a
- * serious dealer is judged on.
+ * The six marks were supplied by the client on 23 December 2026 (nine files,
+ * three of them duplicates). They are the **manufacturers** whose equipment the
+ * business stocks and services: Kamlesh Lawn Mowers, Stanley Black & Decker,
+ * Black+Decker, DeWalt, Cub Cadet and STIHL. The client calls them clients;
+ * on the page they are presented as the brands carried, which is both true and
+ * the stronger claim, because carrying these names is what a serious dealer is
+ * judged on. The marks the old site carried (Falcon, Concorde, Milan) were not
+ * in the supplied set and were taken down with it.
  *
  * Files are copied byte for byte by `npm run images` from
  * `gardening images/clients/`. Add a mark by dropping the file in and adding an
- * entry here. Customer logos, when the client supplies approved ones, belong in
- * a separate list rather than mixed into this one.
+ * entry here, in the order it should appear.
  */
 export const brandMarks: readonly BrandMark[] = [
+  {
+    name: "Kamlesh Lawn Mowers",
+    image: { src: "/images/clients/kamlesh-lawn-mowers.jpg", alt: "Logo of Kamlesh Lawn Mowers" },
+  },
   {
     name: "STIHL",
     image: { src: "/images/clients/stihl.jpg", alt: "Logo of STIHL" },
   },
   {
-    name: "Falcon Garden Tools",
-    image: { src: "/images/clients/falcon.jpg", alt: "Logo of Falcon Garden Tools" },
+    name: "Stanley Black & Decker",
+    image: { src: "/images/clients/stanley-black-and-decker.jpg", alt: "Logo of Stanley Black & Decker" },
   },
   {
-    name: "Concorde",
-    image: { src: "/images/clients/concorde.jpg", alt: "Logo of Concorde" },
+    name: "Black+Decker",
+    image: { src: "/images/clients/black-and-decker.jpg", alt: "Logo of Black+Decker" },
   },
   {
-    name: "Milan",
-    image: { src: "/images/clients/milan.jpg", alt: "Logo of Milan" },
+    name: "DeWalt",
+    image: { src: "/images/clients/dewalt.jpg", alt: "Logo of DeWalt" },
   },
   {
-    name: "Kamlesh Lawn Mowers",
-    image: { src: "/images/clients/kamlesh-lown-mower.jpg", alt: "Logo of Kamlesh Lawn Mowers" },
+    name: "Cub Cadet",
+    image: { src: "/images/clients/cub-cadet.jpg", alt: "Logo of Cub Cadet" },
   },
 ];
 
 export const brandWall = {
-  eyebrow: "Brands we stock",
-  heading: "The Names Behind the Range",
-  body: "We supply and service equipment from the makers below. Stocking them means holding their spares too, which is the part that matters on the day something breaks.",
+  eyebrow: "Brands",
+  heading: "The Brands We Stock and Service",
+  body: "Equipment from the makers below, supplied with their spares, which is the part that matters on the day something breaks.",
 };
 
 export const industries: readonly Industry[] = [

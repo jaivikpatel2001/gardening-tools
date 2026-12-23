@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { cursorIntent } from "@/components/cursor/cursor-intent";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { ImagePlate } from "@/components/ui/ImagePlate";
 import { routes } from "@/lib/routes";
@@ -22,8 +21,7 @@ export function ProductListCard({ row }: { row: ProductListRow }) {
   return (
     <Link
       href={routes.productCategory(row.slug)}
-      {...cursorIntent("view")}
-      className="group flex h-full w-full flex-col overflow-hidden rounded-lg border border-hairline-soft bg-surface shadow-card outline-offset-4 transition-[transform,box-shadow] duration-300 ease-[var(--ease-organic)] hover:-translate-y-1 hover:shadow-hover"
+      className="group flex h-full w-full flex-col overflow-hidden rounded-lg border border-hairline-soft bg-surface outline-offset-4 transition-[border-color,box-shadow] duration-200 hover:border-hairline-strong hover:shadow-hover"
     >
       {row.image ? (
         <ImagePlate

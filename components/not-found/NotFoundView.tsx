@@ -6,7 +6,6 @@ import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 import { notFoundContent } from "@/data/notFound";
 import { cn } from "@/lib/cn";
 import { visibleLinks } from "@/lib/visibility";
@@ -53,12 +52,10 @@ export function NotFoundView() {
           </p>
 
           <div className={cn("mt-9 flex flex-wrap items-center gap-3", styles.enter)} style={delay(340)}>
-            <MagneticButton>
-              <Button href={primaryCta.href} size="lg">
+            <Button href={primaryCta.href} size="lg">
                 {primaryCta.label}
                 <ArrowIcon />
               </Button>
-            </MagneticButton>
 
             {secondary ? (
               <Button href={secondary.href} variant="secondary" size="lg">

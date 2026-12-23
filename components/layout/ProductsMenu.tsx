@@ -44,7 +44,6 @@ export function ProductsMenu({
   allHref,
   items,
   active,
-  overHero,
 }: {
   label: string;
   allLabel: string;
@@ -52,8 +51,6 @@ export function ProductsMenu({
   items: readonly ProductMenuLink[];
   /** True when the current page is Products or one of its categories. */
   active: boolean;
-  /** The header is still transparent over a dark hero. */
-  overHero: boolean;
 }) {
   const panelId = useId();
   const [open, setOpen] = useState(false);
@@ -189,7 +186,7 @@ export function ProductsMenu({
   }
 
   const rowClass =
-    "flex min-h-8 items-center rounded-sm px-3 font-body text-[0.8125rem] text-body transition-colors duration-200 hover:bg-surface-soft hover:text-brand";
+    "flex min-h-8 items-center rounded-sm px-3 font-body text-[0.875rem] text-body transition-colors duration-200 hover:bg-surface-soft hover:text-brand";
 
   return (
     <div
@@ -232,12 +229,8 @@ export function ProductsMenu({
         }}
         onKeyDown={onTriggerKeyDown}
         className={cn(
-          "group/nav relative inline-flex h-11 items-center gap-1 px-2.5 font-body text-[0.875rem] font-semibold transition-colors duration-200 lg:px-3.5 lg:text-[0.9375rem]",
-          overHero
-            ? "text-on-band/85 hover:text-on-band"
-            : active
-              ? "text-brand"
-              : "text-ink/85 hover:text-brand",
+          "group/nav relative inline-flex h-11 items-center gap-1 px-2.5 font-body text-[0.9375rem] font-semibold transition-colors duration-200 lg:px-3.5 lg:text-[1rem]",
+          active ? "text-ink" : "text-body hover:text-ink",
         )}
       >
         {label}
@@ -253,7 +246,7 @@ export function ProductsMenu({
           aria-hidden="true"
           className={cn(
             "absolute inset-x-2.5 bottom-2 h-0.5 origin-left rounded-full transition-transform duration-300 ease-[var(--ease-organic)] lg:inset-x-3.5",
-            overHero ? "bg-on-band" : "bg-brand",
+            "bg-ink",
             active || open ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100",
           )}
         />
@@ -293,7 +286,7 @@ export function ProductsMenu({
                 <Link
                   href={allHref}
                   onClick={close}
-                  className="flex min-h-9 items-center rounded-sm px-3 font-body text-[0.875rem] font-semibold text-ink transition-colors duration-200 hover:bg-surface-soft hover:text-brand"
+                  className="flex min-h-9 items-center rounded-sm px-3 font-body text-[0.9375rem] font-semibold text-ink transition-colors duration-200 hover:bg-surface-soft hover:text-brand"
                 >
                   {allLabel}
                 </Link>
