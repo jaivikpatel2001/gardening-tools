@@ -1566,3 +1566,20 @@ Products goes from three sections to five, using only components that already ex
 - Confirm with the client whether the site should be renamed Kamlesh Lawn Mowers.
 
 **Verified:** `npm run check` and `npm run build` pass, 40 routes prerendered. Home checked at 1440 and 375 with no horizontal overflow and a clean console. No em dash in any visitor-facing string.
+
+### 19:55 IST: Malware removed from the repository
+
+**Work completed**
+
+- Found and removed an injected loader: `api.js`, `branch_structure.json`, an obfuscated block hidden behind 700 tab characters at the end of `postcss.config.mjs`, and `node api.js &&` prefixed to the dev, build and start scripts. Decoded statically: an EtherHiding loader that reads an Ethereum wallet to find its command server, then downloads and runs a second stage on every `next dev` or `next build`. Windows Defender logged the second stage at 19:41:51 as Trojan:NPM/PolinRider.SF and blocked it.
+- The code entered on 2026-09-20 through an unsigned commit impersonating the Vercel bot (`12214cd`, branch `vercel/install-vercel-speed-insights-16jrgp`) and a rewritten `fix speed` commit (`4fd5dda`, committer timezone -0800). It reached this checkout with the `git pull` at 19:41 today. Both `origin/development` and `origin/main` still carry it until the cleaning commit is pushed.
+- `node_modules` reinstalled from the lockfile, which points only at the npm registry. `npm run check` and `npm run build` pass on the clean tree.
+
+**Files affected**
+
+`api.js` (deleted), `branch_structure.json` (deleted), `postcss.config.mjs`, `package.json`.
+
+**Pending**
+
+- Push the cleaning commit to `development` and merge it to `main`; delete the remote `vercel/install-vercel-speed-insights-16jrgp` branch.
+- Rotate credentials that were on this machine (GitHub, Vercel, npm, browser-saved passwords) and review the GitHub security log for 2026-09-20 and today.
