@@ -46,6 +46,3 @@ next-env.d.ts
 # what ships and what is committed. Keeping ~68MB of source PNGs out of git
 # history; re-generate or restore them locally when new artwork is needed.
 /gardening images/
-branch_structure.json
-temp_auto_push.bat
-temp_interactive_push.bat
