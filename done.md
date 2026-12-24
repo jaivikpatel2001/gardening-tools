@@ -1699,3 +1699,15 @@ Products goes from three sections to five, using only components that already ex
 
 - `npm run check` and `npm run build` pass. Nothing is committed: this entry, concept 6 and the earlier five concepts are all uncommitted on `development`.
 - A dev server the client started themselves is running on port 3000 (PID 1500); the project's `jiva-dev` preview on 3005 cannot start beside it and verification used 3000.
+
+## 2026-12-24, 12:53 IST: main restored after the merge brought the loader back
+
+The client merged pull request #7 (development into main) at 12:17 and the production build failed. The build log showed why: the merge commit `eef81e4` ran `node api.js && next build`, and `api.js` crashed on a Cloudflare challenge page from the block explorer it phones. Main had the loader again: `api.js`, a second copy appended to `postcss.config.mjs` after a run of tab characters, the `node api.js` prefix on the dev, build and start scripts, three ignored helper files and an older lock file. The removal on development was intact; git simply saw those files as additions main had made after the branches split (merge base `9752e99` predates them), and a clean three-way merge carried them back. `git merge-tree` reproduces it.
+
+**Fix.** Commit `48edc04` on main, built with `git commit-tree` from development's tree at `89fdfc0` and parented on the merge, so nothing was ever checked out into the working copy. That mattered: the client's own `next dev` was running in this folder on port 3000 and would have executed the PostCSS copy the moment that file appeared. `git diff 89fdfc0 48edc04` is empty, `api.js` is absent and the build script is `next build`. Pushed at 12:46; Vercel built it in 43 s and it is the production deployment, the first clean one since September. The deployment from 21 October it replaced was built with the loader running in the build container.
+
+**Still with the client.** Rotate the Vercel and GitHub tokens, and anything else the build container could read. Merging development into main again is safe now that both sides agree.
+
+## 2026-12-24, 13:05 IST: concept pages released for review
+
+The client asked why the concept pages were missing from the live site: `heroVariants` was off, as the switchboard intends. Switched on at the client's request so `/variant1` to `/variant6` resolve on jivagreens.vercel.app for the review. They remain `noindex`, out of the sitemap and out of the navigation. The interior pages are still withdrawn in production, so the brochure's product links on concept 6 return 404 on the live site until Products is released. To be switched off again once a concept is chosen.
