@@ -1,138 +1,128 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+import { useEffect, useRef } from "react";
 
-import { LawnScene } from "@/components/preloader/LawnScene";
 import styles from "@/components/preloader/Preloader.module.css";
-import { DAWN, DUSK, RUN_MS, authoredTime, type LawnPalette } from "@/components/preloader/lawn-scene";
+import { BRAND_LOGO } from "@/config/brand";
+
+import type { AnimationItem } from "lottie-web";
 
 /**
- * The branded preloader: a lawn grows, a mower crosses and cuts it, and the
- * trimmed lawn hands over to the site.
+ * The preloader: a seed breaks the soil and grows into a seedling over the
+ * JIVA lockup, on the page canvas, while the first document loads.
  *
- * The scene carries the brand on its own. A logo plate was tried over it and
- * removed in review: it covered the frame the composition had been built to
- * deliver, and the header shows the mark a moment later anyway.
- *
- * The composition is the client's, authored in Claude Design and ported in
- * `LawnScene.tsx`. This file is the part that belongs to the site: when the
- * overlay is on screen, how long it stays, which palette the scene uses, and
- * how it leaves.
+ * The animation is "Growing" by Luca Rondine, from the LottieFiles garden
+ * collection (lottiefiles.com/free-animation/growing-tRwzAJ9L2y), used under
+ * the Lottie Simple License and shipped unmodified in `growing.json`. It is
+ * played by the light build of lottie-web (SVG renderer only), loaded on
+ * demand together with the JSON so neither is in the shared bundle.
  *
  * It is armed before first paint by the script in `app/layout.tsx`, on every
  * document load: every browser reload plays it, and only a reload does, since
- * client-side navigation never re-runs that script. It is skipped when
- * JavaScript is off, when motion is reduced and when the browser asks for
- * reduced data. Everything else about the page renders underneath it, so
- * nothing is actually waiting on the animation.
+ * client-side navigation never re-runs that script. Nothing is stored to
+ * suppress it. It is skipped when JavaScript is off, when motion is reduced
+ * and when the browser asks for reduced data. The page renders underneath it,
+ * so nothing is actually waiting on the animation.
  *
- * The design loops for as long as you watch it. A preloader cannot, so the
- * authored five second timeline is played through once and the overlay then
- * fades. The pacing is the `TIMELINE` warp in `lawn-scene.ts`, which keeps the
- * mower near its authored speed while the beats around it stay brisk. The
- * timeout fires whatever happens, so a slow device cannot trap anyone behind it.
+ * It leaves once the seedling has grown fully, once, and the document has
+ * finished loading (`window` `load`), whichever is later: the client asked for
+ * the whole animation to be seen on every load, so a cached page waits for it
+ * too. `MAX_MS` is the fail-safe, so a slow or failed asset cannot trap anyone
+ * behind it.
  */
 
+const MAX_MS = 8000;
 /** The fade out, matching the transition in the stylesheet. */
 const FADE_MS = 460;
-
-interface SceneConfig {
-  palette: LawnPalette;
-  /**
-   * Depth of field. The three band blurs are by far the most expensive thing
-   * in the frame, so a narrow or low-powered device turns them down instead of
-   * dropping frames.
-   */
-  depthBlur: boolean;
-}
-
 /**
- * `data-theme` is set on `<html>` by the blocking script before first paint, so
- * it is an external store rather than React state. Reading it through
- * `useSyncExternalStore` means no mount effect and no second render pass, and
- * the server snapshot is `null`, so the scene is simply absent from the server
- * HTML rather than being rendered in the wrong palette and corrected a frame
- * later.
+ * The seedling is fully grown by frame 270 of 450; what follows is a sway. At
+ * this speed the growth takes about 4.3 s.
  */
-function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  return () => observer.disconnect();
-}
-
-let cached: SceneConfig | null = null;
-let cachedTheme: string | null = null;
-
-function getSnapshot(): SceneConfig {
-  const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-
-  // The snapshot must be referentially stable between renders or
-  // useSyncExternalStore re-renders forever, so it is rebuilt only when the
-  // theme actually changes.
-  if (cached && cachedTheme === theme) return cached;
-
-  const cores = navigator.hardwareConcurrency ?? 8;
-  cachedTheme = theme;
-  cached = {
-    palette: theme === "dark" ? DUSK : DAWN,
-    depthBlur: window.innerWidth >= 744 && cores > 4,
-  };
-  return cached;
-}
-
-function getServerSnapshot(): SceneConfig | null {
-  return null;
-}
+const LAST_FRAME = 270;
+const SPEED = 2.5;
+/** The part of the authored 1000 by 1000 stage the seedling actually occupies. */
+const VIEW_BOX = "250 170 500 640";
 
 export function Preloader() {
-  const config = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-  const [t, setT] = useState(0);
-  const frame = useRef(0);
+  const stage = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const root = document.documentElement;
-    if (root.dataset.preloader !== "active") return;
+    const container = stage.current;
+    if (root.dataset.preloader !== "active" || !container) return;
 
     // Scrolling is locked only while the overlay is on screen, and the same
     // cleanup releases it however the effect ends.
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const started = performance.now();
+    const timers: number[] = [];
+    let animation: AnimationItem | undefined;
+    let cancelled = false;
+    let finished = false;
+    let loaded = document.readyState === "complete";
+    let grown = false;
 
-    // One loop drives the whole composition. The scene is a pure function of
-    // this value, which is what makes the sequence reproducible and lets it be
-    // stepped through frame by frame when reviewing it.
-    const tick = (now: number) => {
-      const elapsed = now - started;
-      setT(authoredTime(elapsed));
-      if (elapsed < RUN_MS) frame.current = requestAnimationFrame(tick);
-    };
-    frame.current = requestAnimationFrame(tick);
-
-    const fade = window.setTimeout(() => {
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      document.body.style.overflow = previousOverflow;
       root.dataset.preloader = "done";
-    }, RUN_MS);
+      timers.push(window.setTimeout(() => root.removeAttribute("data-preloader"), FADE_MS));
+    };
+    const finishWhenReady = () => {
+      if (loaded && grown) finish();
+    };
 
-    const clear = window.setTimeout(() => {
-      root.removeAttribute("data-preloader");
-    }, RUN_MS + FADE_MS);
+    Promise.all([
+      import("lottie-web/build/player/lottie_light"),
+      import("@/components/preloader/growing.json"),
+    ])
+      .then(([player, data]) => {
+        if (cancelled) return;
+        animation = player.default.loadAnimation({
+          container,
+          renderer: "svg",
+          loop: false,
+          autoplay: false,
+          animationData: data.default,
+          rendererSettings: { viewBoxSize: VIEW_BOX },
+        });
+        animation.setSpeed(SPEED);
+        animation.addEventListener("complete", () => {
+          grown = true;
+          finishWhenReady();
+        });
+        animation.playSegments([0, LAST_FRAME], true);
+      })
+      // A failed chunk only means the overlay shows the logo until it leaves.
+      .catch(() => undefined);
+
+    const onLoad = () => {
+      loaded = true;
+      finishWhenReady();
+    };
+    if (!loaded) window.addEventListener("load", onLoad, { once: true });
+    timers.push(window.setTimeout(finish, MAX_MS));
 
     return () => {
-      cancelAnimationFrame(frame.current);
-      window.clearTimeout(fade);
-      window.clearTimeout(clear);
+      cancelled = true;
+      animation?.destroy();
+      timers.forEach((timer) => window.clearTimeout(timer));
+      window.removeEventListener("load", onLoad);
       document.body.style.overflow = previousOverflow;
     };
   }, []);
 
   return (
     <div className={styles.overlay} aria-hidden="true">
-      {config ? (
-        <div className={styles.scene}>
-          <LawnScene t={t} palette={config.palette} depthBlur={config.depthBlur} />
-        </div>
-      ) : null}
+      <div className={styles.figure}>
+        <div ref={stage} className={styles.stage} />
+        <span className={styles.plate}>
+          <Image src={BRAND_LOGO.src} alt="" width={BRAND_LOGO.width} height={BRAND_LOGO.height} quality={90} />
+        </span>
+      </div>
     </div>
   );
 }

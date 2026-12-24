@@ -40,61 +40,28 @@ const OUT_DIR = "public/images";
  */
 /** @type {Slot[]} */
 const SLOTS = [
-  // Hero and About: the client's own photographs of Kamlesh mowers on a lawn,
-  // from kamleshlawnmower.com. Real machines, not generated artwork, which is
-  // what the brief asks the site to lead with. Both are kept at their source
-  // size because the script never upscales.
-  { source: "hero-mower.jpg", out: "hero-mower", width: 1390, height: 695 },
+  // Hero and About: the manufacturer's own photographs of Kamlesh mowers, from
+  // kamleshlawnmower.com. Real machines, not generated artwork, which is what
+  // the brief asks the site to lead with. All are kept at or below their
+  // source size because the script never upscales.
+  //
+  // The hero is a scroll-driven sequence: three mowers in the same evening
+  // light at 4:5, then the cutting cylinder taking over the whole stage. The
+  // cylinder is cropped from the centre so the blades and the clippings, not
+  // the sun or the foreground grass, fill the 16:10 frame.
+  { source: "hero-electric.jpg", out: "hero-electric", width: 674, height: 842 },
+  { source: "hero-petrol.jpg", out: "hero-petrol", width: 674, height: 842 },
+  { source: "hero-manual.jpg", out: "hero-manual", width: 674, height: 842 },
+  { source: "hero-cylinder.jpg", out: "hero-cylinder", width: 1792, height: 1120, position: "centre" },
   { source: "about-mower.jpg", out: "about-mower", width: 600, height: 600 },
 
   // About
   { source: "about-preview.png", out: "about-preview", width: 1200, height: 1600 },
 
-  /* One slot per product, 4:3, in catalogue order. Each is the lead
-     photograph of that product's own page at /products/<slug>, so the name
-     of the slot is the name of the route. Slots whose source has not
-     arrived are listed as pending by the run and by section 4 of
-     resources/image-generation.md. */
-  { source: "category-lawn-mowers.png", out: "product-lawn-mowers", width: 1200, height: 900 },
-  { source: "product-wheel-type-manual-lawn-mower.png", out: "product-wheel-type-manual-lawn-mower", width: 1200, height: 900 },
-  { source: "lawn-mower.png", out: "product-rotary-type-electric-lawn-mower", width: 1200, height: 900 },
-  { source: "product-roller-type-electric-lawn-mower.png", out: "product-roller-type-electric-lawn-mower", width: 1200, height: 900 },
-  { source: "product-roller-type-petrol-lawn-mower.png", out: "product-roller-type-petrol-lawn-mower", width: 1200, height: 900 },
-  { source: "product-zero-cut-lawn-mower.png", out: "product-zero-cut-lawn-mower", width: 1200, height: 900 },
-  { source: "product-other-lawn-mowers.png", out: "product-other-lawn-mowers", width: 1200, height: 900 },
-  { source: "category-brush-cutters.png", out: "product-brush-cutters", width: 1200, height: 900 },
-  { source: "product-branch-cutters.png", out: "product-branch-cutters", width: 1200, height: 900 },
-  { source: "category-chainsaws.png", out: "product-chain-saws", width: 1200, height: 900 },
-  { source: "category-hedge-trimmers.png", out: "product-hedge-trimmers", width: 1200, height: 900 },
-  { source: "hedge-shears.png", out: "product-hedge-shears", width: 1200, height: 900 },
-  { source: "product-mist-blowers-and-sprayers.png", out: "product-mist-blowers-and-sprayers", width: 1200, height: 900 },
-  { source: "category-blowers.png", out: "product-blowers", width: 1200, height: 900 },
-  { source: "product-sprinklers.png", out: "product-sprinklers", width: 1200, height: 900 },
-  { source: "category-sprayers.png", out: "product-spray-pumps", width: 1200, height: 900 },
-  { source: "product-plastic-planters-and-stands.png", out: "product-plastic-planters-and-stands", width: 1200, height: 900 },
-  { source: "pruning-tools.png", out: "product-cutting-tools", width: 1200, height: 900 },
-  { source: "hand-tools.png", out: "product-hand-tools", width: 1200, height: 900 },
-  { source: "-watering-tools.png", out: "product-watering-solutions", width: 1200, height: 900 },
-  { source: "product-garden-pipes.png", out: "product-garden-pipes", width: 1200, height: 900 },
-  { source: "watering-can.png", out: "product-watering-cans", width: 1200, height: 900 },
-  { source: "product-hose-reels.png", out: "product-hose-reels", width: 1200, height: 900 },
-  { source: "product-self-coiling-hose.png", out: "product-self-coiling-hose", width: 1200, height: 900 },
-  { source: "product-pesticides-and-fertilisers.png", out: "product-pesticides-and-fertilisers", width: 1200, height: 900 },
-  { source: "product-fountain-nozzles.png", out: "product-fountain-nozzles", width: 1200, height: 900 },
-  { source: "product-garden-solar-lights.png", out: "product-garden-solar-lights", width: 1200, height: 900 },
 
   // Why choose us
   { source: "why-choose.png", out: "why-choose", width: 1200, height: 1600 },
 
-  // Featured products (1:1)
-  { source: "pruning-shears.png", out: "tool-pruning-shears", width: 1200, height: 1200 },
-  { source: "hand-trowel.png", out: "tool-hand-trowel", width: 1200, height: 1200 },
-  { source: "garden-spade.png", out: "tool-garden-spade", width: 1200, height: 1200 },
-  { source: "watering-can.png", out: "tool-watering-can", width: 1200, height: 1200 },
-  { source: "khurpi.png", out: "tool-khurpi", width: 1200, height: 1200 },
-  { source: "hedge-shears.png", out: "tool-hedge-shears", width: 1200, height: 1200 },
-  { source: "lawn-mower.png", out: "tool-lawn-mower", width: 1200, height: 1200 },
-  { source: "brush-cutter.png", out: "tool-brush-cutter", width: 1200, height: 1200 },
 
   // Solutions (16:10)
   { source: "tool-selection.png", out: "service-tool-selection", width: 1600, height: 1000 },

@@ -45,29 +45,47 @@ export const clientsIntro = {
 export const brandMarks: readonly BrandMark[] = [
   {
     name: "Kamlesh Lawn Mowers",
+    note: "Roller, rotary and wheel-type lawn mowers",
     image: { src: "/images/clients/kamlesh-lawn-mowers.jpg", alt: "Logo of Kamlesh Lawn Mowers" },
   },
   {
     name: "STIHL",
+    note: "Chainsaws, brush cutters and hedge trimmers",
     image: { src: "/images/clients/stihl.jpg", alt: "Logo of STIHL" },
   },
   {
     name: "Stanley Black & Decker",
+    note: "The group behind Black+Decker and DeWalt",
     image: { src: "/images/clients/stanley-black-and-decker.jpg", alt: "Logo of Stanley Black & Decker" },
   },
   {
     name: "Black+Decker",
+    note: "Electric garden and power tools",
     image: { src: "/images/clients/black-and-decker.jpg", alt: "Logo of Black+Decker" },
   },
   {
     name: "DeWalt",
+    note: "Professional power tools",
     image: { src: "/images/clients/dewalt.jpg", alt: "Logo of DeWalt" },
   },
   {
     name: "Cub Cadet",
+    note: "Lawn mowers and outdoor power equipment",
     image: { src: "/images/clients/cub-cadet.jpg", alt: "Logo of Cub Cadet" },
   },
 ];
+
+/**
+ * The brand showcase on `/variant6` and Home: the JIVA lockup at the centre,
+ * the six makers in orbit around it. `note` on each mark is the line shown on
+ * hover and read out with the link.
+ */
+export const brandOrbit = {
+  eyebrow: "Brands",
+  heading: "One Counter, Six Makers",
+  body: "The makers whose machines and tools the business stocks and services, around the one name they are all supplied under.",
+  hint: "Hover a mark to see the maker. Every one links to the brands we carry.",
+};
 
 export const brandWall = {
   eyebrow: "Brands",

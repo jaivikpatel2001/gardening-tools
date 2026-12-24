@@ -352,7 +352,7 @@ Each of these departs from `gardening-tools-design.md` deliberately. They are li
 | Product detail pages are per **category**, not per product | The client publishes product categories, not model sheets. A page per named product would have to invent specifications, model numbers and photographs, which the brief forbids. Each category page lists the real product types inside it. |
 | Privacy and terms links removed from the footer | Those pages do not exist. A link to a page that is not there is worse than no link. |
 | Enquiry form composes a message for the visitor's own mail client | Email delivery is not built, and a success message for something that never left the browser would be a lie. The form states this and hands over the phone, email and WhatsApp routes that do work. |
-| The preloader runs once per session, never on reduced motion or reduced data | A branded animation on every navigation is a tax, not a brand. |
+| The preloader plays on every document load, never on reduced motion or reduced data | A branded animation on every navigation is a tax, not a brand. |
 
 ### Two Tailwind traps this codebase has already hit
 

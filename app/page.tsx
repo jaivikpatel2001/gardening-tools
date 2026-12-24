@@ -1,38 +1,18 @@
-import { AboutSection } from "@/components/home/AboutSection";
-import { SolutionsPreview, Testimonials } from "@/components/home/collections";
-import { ContactSection } from "@/components/home/ContactSection";
-import { Hero } from "@/components/home/Hero";
-import { ProductShowcase } from "@/components/home/ProductShowcase";
-import { QualityTools } from "@/components/home/QualityTools";
-import { BrandWall } from "@/components/sections/BrandWall";
-import { enforcePageVisibility } from "@/lib/page-guard";
+import { CinematicHero } from "@/components/concepts/ConceptOne";
+import { CatalogueBody } from "@/components/concepts/ConceptTwo";
 
 /**
- * Home page, in the order the client set in the December 2026 brief:
- *
- *   1. Hero                      5. Power & garden machinery
- *   2. Quality tools             6. What we offer (with the brand wall before it)
- *   3. Products                  7. Testimonials
- *   4. About us                  8. Contact
- *
- * Surfaces alternate white and light grey down the page, and there is no deep
- * band in the body: the dark footer is the only one. Every photograph is the
- * client's own.
+ * Home: the brand film hero from concept 1 over the structured catalogue body
+ * from concept 2, the combination the client asked for in the December 2026
+ * redesign brief. The six concepts stay on `/variant1` to `/variant6` for
+ * review while the switchboard key is on; concept 6 reuses this body under
+ * its own hero and brand section.
  */
 export default function HomePage() {
-  enforcePageVisibility("home");
-
   return (
     <>
-      <Hero />
-      <QualityTools />
-      <ProductShowcase group="hand" />
-      <AboutSection />
-      <ProductShowcase group="machinery" />
-      <BrandWall tone="elevated" />
-      <SolutionsPreview />
-      <Testimonials />
-      <ContactSection />
+      <CinematicHero />
+      <CatalogueBody />
     </>
   );
 }

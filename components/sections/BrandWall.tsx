@@ -14,7 +14,7 @@ import { brandMarks, brandWall } from "@/data/clients";
  * colours and on the white ground it was drawn for, in both themes. Renders
  * nothing at all while the list is empty.
  */
-export function BrandWall({ tone = "surface" }: { tone?: "surface" | "elevated" }) {
+export function BrandWall({ tone = "surface" }: { tone?: "surface" | "elevated" | "ink" }) {
   if (brandMarks.length === 0) return null;
 
   return (
@@ -26,13 +26,14 @@ export function BrandWall({ tone = "surface" }: { tone?: "surface" | "elevated" 
             eyebrow={brandWall.eyebrow}
             title={brandWall.heading}
             description={brandWall.body}
+            tone={tone === "ink" ? "on-band" : "default"}
           />
         </Reveal>
 
         <Reveal
           as="ul"
           stagger={0.04}
-          className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-6"
+          className={tone === "ink" ? "mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-3 lg:grid-cols-6" : "mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-6"}
         >
           {brandMarks.map((mark) => (
             <li key={mark.name} className="grid h-28 place-items-center bg-white px-6 sm:h-32">

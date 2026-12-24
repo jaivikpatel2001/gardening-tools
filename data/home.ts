@@ -16,23 +16,70 @@ import type { ImageAsset } from "@/types/content";
  * House style: no em dashes in any visitor-facing string (see CLAUDE.md).
  */
 
+/**
+ * The hero is one continuous scene rather than a banner: three Kamlesh mowers
+ * photographed in the same evening light, read in turn as the page scrolls,
+ * and then the cutting cylinder filling the stage. `scenes` is that sequence,
+ * in order. Every photograph is the manufacturer's own, from
+ * kamleshlawnmower.com; the type names are the names on their catalogue.
+ *
+ * `video` is a slot for the manufacturer's footage of a mower in action. It is
+ * left undefined until a real file is supplied, and the opening plate shows
+ * `scenes[0].image` as its still until then. Never point it at a stock clip.
+ */
 export const heroContent = {
   eyebrow: `Garden machinery and tools, ${site.contact.address.locality}`,
-  heading: "Lawn Mowers, Garden Machinery and Hand Tools for Indian Gardens",
-  body: `${site.legalName} has supplied, serviced and stocked spares for garden equipment from ${site.contact.address.locality} since ${site.founded}. Landscapers, institutions, housing societies and home gardeners buy from the same counter.`,
+  /** One line per entry: the reveal animates lines, so the breaks are authored. */
+  headingLines: ["Lawn Mowers,", "Garden Machinery", "and Hand Tools"],
+  body: `Roller, rotary and manual mowers from Kamlesh Lawn Mowers of ${site.contact.address.locality}, with the brush cutters, hedge trimmers and hand tools that finish the job. Stocked, serviced and supplied with spares by ${site.legalName} since ${site.founded}.`,
   primaryCta: { label: "View Products", href: routes.products },
   secondaryCta: { label: "Send an Enquiry", href: routes.contact },
-  /** Three plain facts under the headline. Nothing counted or rounded. */
-  facts: [
-    { label: "Established", value: site.founded },
-    { label: "Based in", value: `${site.contact.address.locality}, ${site.contact.address.region}` },
-    { label: "After the sale", value: "Spares and servicing" },
+  scenes: [
+    {
+      label: "Rotary electric",
+      note: "Bungalow and society lawns",
+      image: {
+        src: "/images/hero-electric.webp",
+        alt: "A Kamlesh rotary electric lawn mower with its grass box fitted, on a lawn under palms in evening light",
+      } satisfies ImageAsset,
+    },
+    {
+      label: "Petrol roller",
+      note: "Sports turf and large grounds",
+      image: {
+        src: "/images/hero-petrol.webp",
+        alt: "A Kamlesh petrol roller lawn mower beside its grass box on a striped lawn at sunset",
+      } satisfies ImageAsset,
+    },
+    {
+      label: "Manual",
+      note: "Small lawns, no power needed",
+      image: {
+        src: "/images/hero-manual.webp",
+        alt: "A Kamlesh manual push lawn mower standing on a lawn with the sun low behind the trees",
+      } satisfies ImageAsset,
+    },
   ],
-  image: {
-    src: "/images/hero-mower.webp",
-    alt: "A Kamlesh rotary electric lawn mower with its grass box fitted, standing on a freshly cut lawn",
-  } satisfies ImageAsset,
+  /** The close-up that takes over the stage at the end of the sequence. */
+  closeUp: {
+    eyebrow: "The cutting cylinder",
+    heading: "The Scissor Cut",
+    body: "A roller mower cuts between a spinning cylinder and a fixed bottom blade, the same action as a pair of shears. It is the cut that gives sports turf and formal lawns their even, striped finish, and the part worth looking after.",
+    link: { label: "Lawn mowers by type", href: routes.productCategory("lawn-mowers") },
+    image: {
+      src: "/images/hero-cylinder.webp",
+      alt: "Close-up of a Kamlesh mower's cutting cylinder in motion, throwing clippings through low sunlight",
+    } satisfies ImageAsset,
+  },
+  video: undefined as HeroVideo | undefined,
 };
+
+/** Self-hosted footage for the opening plate. Muted, looped, with the still as poster. */
+export interface HeroVideo {
+  /** An MP4 or WebM under `public/`, supplied by the client. */
+  src: string;
+  type: "video/mp4" | "video/webm";
+}
 
 export const qualityContent = {
   eyebrow: "Quality tools",

@@ -78,10 +78,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Resort lawns and sports surfaces",
     ],
     powerSources: ["manual", "electric", "battery", "petrol"],
-    image: {
-      src: "/images/product-lawn-mowers.webp",
-      alt: "A green rotary lawn mower with its grass box attached, standing at the crisp edge of a half-mown lawn",
-    },
     featured: true,
   },
   {
@@ -127,10 +123,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Regular cutting through the growing season",
     ],
     powerSources: ["electric"],
-    image: {
-      src: "/images/product-rotary-type-electric-lawn-mower.webp",
-      alt: "A green rotary electric lawn mower with a folding handle and grass box standing on a striped society lawn",
-    },
   },
   {
     slug: "roller-type-electric-lawn-mower",
@@ -251,10 +243,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Edging around lawns, kerbs and trees",
     ],
     powerSources: ["electric", "battery", "petrol"],
-    image: {
-      src: "/images/product-brush-cutters.webp",
-      alt: "A petrol brush cutter with a bike-style handlebar lying where tall grass meets a freshly cleared strip on a farm bund",
-    },
     featured: true,
   },
   {
@@ -309,10 +297,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Firewood and timber cutting on farms",
     ],
     powerSources: ["electric", "battery", "petrol"],
-    image: {
-      src: "/images/product-chain-saws.webp",
-      alt: "A petrol chainsaw resting on a freshly cut log with a telescopic pole saw leaning against the trunk beside it",
-    },
   },
   {
     slug: "hedge-trimmers",
@@ -340,10 +324,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Resort and hotel garden upkeep",
     ],
     powerSources: ["electric", "battery", "petrol"],
-    image: {
-      src: "/images/product-hedge-trimmers.webp",
-      alt: "A cordless hedge trimmer with a long double-sided blade resting on top of a neatly squared boundary hedge",
-    },
     featured: true,
   },
   {
@@ -371,10 +351,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Finishing passes after a powered trimmer",
       "Quiet work close to windows and balconies",
     ],
-    image: {
-      src: "/images/product-hedge-shears.webp",
-      alt: "Drop-forged hedge shears with long wooden handles resting open on top of a clipped flowering hedge",
-    },
   },
   {
     slug: "mist-blowers-and-sprayers",
@@ -428,10 +404,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Gathering material for composting",
     ],
     powerSources: ["electric", "battery", "petrol"],
-    image: {
-      src: "/images/product-blowers.webp",
-      alt: "A leaf blower resting on a paved garden path that is half covered in fallen leaves and petals and half blown clean",
-    },
   },
   {
     slug: "sprinklers",
@@ -486,10 +458,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Society and campus landscape maintenance",
     ],
     powerSources: ["manual", "battery", "petrol"],
-    image: {
-      src: "/images/product-spray-pumps.webp",
-      alt: "A knapsack spray pump standing between rows of brinjal plants with an amber bottle of neem oil on the soil beside it",
-    },
   },
 
   /* ------------------------------------------------------------------------ */
@@ -550,10 +518,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Grafting and propagation on a nursery bench",
       "Clearing long grass and light scrub by hand",
     ],
-    image: {
-      src: "/images/product-cutting-tools.webp",
-      alt: "Secateurs, a branch cutter, hedge shears and a curved daranti standing against a freshly clipped hedge in flower",
-    },
     featured: true,
   },
   {
@@ -587,10 +551,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Breaking and turning hard-set black cotton soil",
       "Nursery potting benches and transplanting",
     ],
-    image: {
-      src: "/images/product-hand-tools.webp",
-      alt: "A hand trowel, cultivator, weeder and dibber with wooden handles laid in a row on a weathered bench beside terracotta pots",
-    },
     featured: true,
   },
 
@@ -623,10 +583,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Seedlings, nursery trays and young beds",
       "Washing down paths, pots and equipment",
     ],
-    image: {
-      src: "/images/product-watering-solutions.webp",
-      alt: "A galvanised watering can, a wall-mounted hose reel and a rotating sprinkler on a freshly watered terrace",
-    },
     featured: true,
   },
   {
@@ -670,10 +626,6 @@ export const productCategories: readonly ProductCategory[] = [
       "Liquid feed measured into the can",
       "Indoor and shaded plants",
     ],
-    image: {
-      src: "/images/product-watering-cans.webp",
-      alt: "A galvanised watering can with a brass rose beside pots of chilli seedlings",
-    },
   },
   {
     slug: "hose-reels",

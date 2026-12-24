@@ -97,17 +97,11 @@ export interface ProductCategory {
   applications: readonly string[];
   /** Machinery only. Hand tools are manual by definition and omit it. */
   powerSources?: readonly PowerSource[];
-  /** Present once the category has been photographed. */
-  image?: ImageAsset;
   /**
-   * Extra photographs for the category page gallery, beyond `image`.
-   *
-   * Empty until the photographs exist. The gallery falls back to `image` alone
-   * rather than padding itself with pictures of something else, and the slots
-   * are defined in `resources/image-generation.md`.
+   * Eligible for the Home page card grid. Photographs are never declared here:
+   * every product image is one of the client's own catalogue shots, generated
+   * into `data/productGallery.ts` by `npm run images`.
    */
-  gallery?: readonly ImageAsset[];
-  /** Eligible for the Home page card grid. Only rendered when `image` exists. */
   featured?: boolean;
 }
 
@@ -126,15 +120,14 @@ export interface ProductListRow {
   group: ProductGroupId;
   groupTitle: string;
   image?: ImageAsset;
+  /** A second genuine photograph of the range, for the card's hover. */
+  altImage?: ImageAsset;
   /** How many product types the category lists. */
   itemCount: number;
   powerSources: readonly PowerSource[];
   /** Lower-cased title, description and every product name, for the search box. */
   keywords: string;
 }
-
-/** A category that has photography and can therefore render as an image card. */
-export type PhotographedProductCategory = ProductCategory & { image: ImageAsset };
 
 export interface ProductCategoryGroup extends ProductGroup {
   categories: readonly ProductCategory[];
@@ -186,6 +179,8 @@ export interface Solution {
 export interface BrandMark {
   name: string;
   image: ImageAsset;
+  /** What the maker is known for, one short line for the brand showcase. */
+  note: string;
   /** Website, included only once the brand has approved being linked. */
   href?: string;
 }
@@ -259,4 +254,34 @@ export interface Testimonial {
 export interface ProductTile {
   category: ProductCategory;
   image?: ImageAsset;
+  /** A second genuine photograph of the range, for the card's hover. */
+  altImage?: ImageAsset;
+}
+
+/**
+ * One spread of the interactive catalogue on `/variant6`: a photographed
+ * product reduced to plain values, because the book is a client component and
+ * the catalogue itself never crosses that boundary.
+ */
+export interface CataloguePage {
+  slug: string;
+  href: string;
+  title: string;
+  /** The group title, set small above the product name. */
+  group: string;
+  description: string;
+  /** The first few points from the category, never a data sheet. */
+  features: readonly string[];
+  image: ImageAsset;
+}
+
+/** A hero clip cut into frames by `scripts/extract-frames.mjs`. */
+export interface FilmFrames {
+  /** Public folder holding `001.webp` onward. */
+  dir: string;
+  count: number;
+  width: number;
+  height: number;
+  /** The clip itself, for phones and for the looping hero. */
+  video: string;
 }

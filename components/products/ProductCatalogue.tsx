@@ -3,8 +3,9 @@
 import { Search, X } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 
-import { ProductListCard } from "@/components/products/ProductListCard";
+import { ProductCard } from "@/components/cards/ProductCard";
 import { cn } from "@/lib/cn";
+import { routes } from "@/lib/routes";
 import type { ProductListRow } from "@/types/content";
 
 /**
@@ -148,7 +149,26 @@ export function ProductCatalogue({ rows, groups }: ProductCatalogueProps) {
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((row) => (
             <li key={row.slug} className="flex">
-              <ProductListCard row={row} />
+              <ProductCard
+                href={routes.productCategory(row.slug)}
+                title={row.title}
+                description={row.description}
+                eyebrow={row.groupTitle}
+                image={row.image}
+                altImage={row.altImage}
+                fit="cover"
+                sizes="(max-width: 743px) 100vw, (max-width: 1127px) 50vw, 33vw"
+                meta={`${row.itemCount} product ${row.itemCount === 1 ? "type" : "types"}`}
+                fallback={
+                  <>
+                    <p className="text-eyebrow uppercase text-brand-soft">{row.groupTitle}</p>
+                    <p className="font-heading text-display-sm leading-none text-hairline-strong">
+                      {String(row.itemCount).padStart(2, "0")}
+                    </p>
+                  </>
+                }
+                cta="View Products"
+              />
             </li>
           ))}
         </ul>

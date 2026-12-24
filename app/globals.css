@@ -7,6 +7,9 @@
    directions and there is no flash.
 --------------------------------------------------------------------------- */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Film mode: JavaScript running and motion allowed. Pair with `sm:` for the
+   pinned heroes, which also need a viewport of 744px or more. */
+@custom-variant film (&:where(.js-motion *));
 
 /* ===========================================================================
    LAYER 1 — palette primitives
@@ -106,11 +109,6 @@
   --ring-halo: rgba(63, 127, 53, 0.16);
   --scrim: rgba(18, 59, 28, 0.52);
 
-  /* The ground the preloader overlay paints before its scene mounts and
-     underneath it as it fades. The scene's own palette lives in
-     `components/preloader/lawn-scene.ts`; this is only the colour either side
-     of it, so it is the dawn sky. */
-  --preloader-ground: #efe7c8;
 
   --shadow-card: 0 1px 2px rgba(20, 22, 24, 0.06);
   --shadow-hover: 0 2px 6px rgba(20, 22, 24, 0.08);
@@ -162,7 +160,6 @@
 
   /* The same ground after sundown, matching the dusk sky the scene switches
      to in the dark theme. */
-  --preloader-ground: #0a1a11;
 
   --shadow-card: 0 0 0 1px rgba(220, 233, 201, 0.06), 0 4px 14px rgba(0, 0, 0, 0.45);
   --shadow-hover: 0 0 0 1px rgba(220, 233, 201, 0.1), 0 10px 26px rgba(0, 0, 0, 0.55);
@@ -183,6 +180,7 @@
   --color-surface-strong: var(--surface-strong);
 
   --color-band: var(--band-dark);
+  --color-band-ink: #141516;
   --color-band-soft: var(--band-soft);
   --color-on-band: var(--on-band);
   --color-on-band-muted: var(--on-band-muted);
@@ -219,6 +217,12 @@
   --text-display-xl--line-height: 1.06;
   --text-display-xl--letter-spacing: -0.032em;
   --text-display-xl--font-weight: 800;
+
+  /* Hero headline only: the one place the type is allowed to be this big. */
+  --text-display-2xl: clamp(2.625rem, 0.9rem + 3.8vw, 4.5rem);
+  --text-display-2xl--line-height: 1.02;
+  --text-display-2xl--letter-spacing: -0.035em;
+  --text-display-2xl--font-weight: 700;
 
   --text-display-lg: clamp(2.0625rem, 1.3125rem + 2.6vw, 3.3125rem);
   --text-display-lg--line-height: 1.1;
@@ -461,6 +465,179 @@
   transform: translate3d(0, var(--reveal-y, 18px), 0);
 }
 
+/* ---------------------------------------------------------------------------
+   Hero scene.
+
+   One scroll-driven sequence: the opening stays pinned while three mowers are
+   read in turn, then the cutting cylinder takes over the stage. The pin is CSS
+   sticky on a tall track, and it exists only in "film" mode: JavaScript running,
+   motion allowed (`.js-motion`) and a viewport of 744px or more. Everywhere
+   else the same markup is an ordinary page: text, one photograph, then the
+   close-up as a second plate. Nothing here depends on the timeline having run.
+--------------------------------------------------------------------------- */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hero-line > span {
+  display: block;
+}
+
+.js-motion .hero-line > span {
+  animation: hero-rise 1000ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.js-motion .hero-line:nth-child(2) > span {
+  animation-delay: 80ms;
+}
+
+.js-motion .hero-line:nth-child(3) > span {
+  animation-delay: 160ms;
+}
+
+.js-motion .hero-enter {
+  animation: hero-fade 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--hero-delay, 320ms);
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+}
+
+/* Only the first mower shows until the timeline fades the others in. */
+.hero-layer + .hero-layer {
+  opacity: 0;
+}
+
+@media (width >= 744px) {
+  .js-motion .hero-track {
+    height: 320vh;
+  }
+
+  .js-motion .hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .js-motion .hero-opening {
+    height: 100%;
+  }
+
+  /* The 4:5 plate must fit the pinned stage, so its width follows the height. */
+  .js-motion .hero-plate {
+    width: min(100%, calc((100svh - 12rem) * 0.8));
+  }
+
+  /* The close-up covers the stage but stays invisible until the timeline
+     parks it on the plate's rectangle and opens it out. Hidden by default so
+     it never flashes before the timeline sets its first frame. */
+  .js-motion .hero-closeup {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .js-motion .hero-closeup-plate {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Film heroes (variants 2 to 4). A track holds a stage; in film mode on 744px
+   and up the stage pins and the screen fills it, captions become overlays and
+   are switched by the scrub. Everywhere else the screen is a 16:9 plate and
+   the captions are ordinary blocks under it.
+--------------------------------------------------------------------------- */
+.film-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.film-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+/* Captions that only make sense while the film is being scrubbed. */
+.film-only {
+  display: none;
+}
+
+/* The opening copy reads before the plate on a phone. */
+.film-lead {
+  order: -1;
+}
+
+@media (width >= 744px) {
+  .js-motion .film-track[data-pin] {
+    height: calc(var(--film-screens, 4) * 100vh);
+  }
+
+  .js-motion .film-track[data-pin] .film-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .js-motion .film-track[data-pin] .film-screen {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto !important;
+    border-radius: 0;
+  }
+
+  .js-motion .film-track[data-pin] .film-only {
+    display: block;
+  }
+
+  .js-motion .film-track[data-pin] .film-strip {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+  }
+
+  .js-motion .film-track[data-pin] .film-caption {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 480ms var(--ease-organic),
+      transform 640ms var(--ease-organic);
+    pointer-events: none;
+  }
+
+  .js-motion .film-track[data-pin] .film-caption[data-on] {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+}
+
 /* ===========================================================================
    REDUCED MOTION
    Belt and braces: the JS layer never starts Lenis or the scroll timelines, and
@@ -515,4 +692,88 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.18em;
+}
+
+/* ---------------------------------------------------------------------------
+   The catalogue book on /variant6, drawn by page-flip. Pages are paper white
+   in both themes, with a soft fold shadow towards the spine. The library owns
+   the leaf transforms; this only dresses the pages it is given.
+   --------------------------------------------------------------------------- */
+.book-stage .page {
+  /* No `position` here: the library positions and clips every leaf itself,
+     and a rule of ours that outranks `.stf__item` throws the turning page
+     out of its clip. */
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+/* Covers are a heavier, warmer stock than the pages, with a ruled inner frame. */
+.book-stage .page-cover {
+  background: #efefe9;
+}
+.book-stage .page-cover::after {
+  display: none;
+}
+.book-stage .page-cover-frame {
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  border: 1px solid rgba(20, 22, 24, 0.18);
+  border-radius: var(--radius-sm);
+}
+.book-stage .page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.book-stage .--left::after {
+  background: linear-gradient(to left, rgba(20, 22, 24, 0.1), rgba(20, 22, 24, 0.02) 12%, transparent 24%);
+}
+.book-stage .--right::after {
+  background: linear-gradient(to right, rgba(20, 22, 24, 0.1), rgba(20, 22, 24, 0.02) 12%, transparent 24%);
+}
+
+/* ---------------------------------------------------------------------------
+   The brand orbit. The ring turns once a minute and every mark counter-turns
+   at the same rate, so the logos stay upright while they travel. Hovering or
+   focusing a logo, and only a logo, holds the whole system still.
+   --------------------------------------------------------------------------- */
+@keyframes orbit-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes orbit-counter {
+  to {
+    rotate: -360deg;
+  }
+}
+.orbit {
+  --r: clamp(8.25rem, 34vw, 15rem);
+}
+@media (min-width: 1128px) {
+  /* Beside the copy, the orbit has the wider of two columns, not the page. */
+  .orbit {
+    --r: clamp(11.5rem, 17vw, 15rem);
+  }
+}
+.orbit-ring {
+  animation: orbit-turn 72s linear infinite;
+}
+.orbit-mark {
+  animation: orbit-counter 72s linear infinite;
+}
+.orbit:has(a:hover) .orbit-ring,
+.orbit:has(a:hover) .orbit-mark,
+.orbit:has(a:focus-visible) .orbit-ring,
+.orbit:has(a:focus-visible) .orbit-mark {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-mark {
+    animation: none;
+  }
 }

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
-type Tone = "canvas" | "surface" | "warm" | "elevated" | "soft" | "band" | "band-soft";
+type Tone = "canvas" | "surface" | "warm" | "elevated" | "soft" | "band" | "band-soft" | "ink";
 
 const TONE_CLASS: Record<Tone, string> = {
   canvas: "bg-canvas text-body",
@@ -12,6 +12,8 @@ const TONE_CLASS: Record<Tone, string> = {
   soft: "bg-surface-soft text-body",
   band: "bg-band text-on-band",
   "band-soft": "bg-band-soft text-on-band-soft",
+  /** Neutral near-black, the same in both themes: the cinematic concept's ground. */
+  ink: "bg-band-ink text-white",
 };
 
 /**
