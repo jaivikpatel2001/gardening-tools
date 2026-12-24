@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 import {
-  BrandWall,
   ClientVoices,
   IndustriesServed,
   PartnershipApproach,
 } from "@/components/clients/sections";
+import { BrandWall } from "@/components/sections/BrandWall";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { HighlightsBand } from "@/components/sections/HighlightsBand";
 import { PageHero } from "@/components/sections/PageHero";

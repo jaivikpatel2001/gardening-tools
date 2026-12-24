@@ -10,8 +10,9 @@ import type { SocialProfile } from "@/types/content";
  * with marketing; this holds facts about the company.
  *
  * Every fact below comes from the client's existing website, jivagreens.com
- * (home, company and contact pages, checked 19 September 2026). Nothing is
- * invented: where the old site does not state something (postcode, opening
+ * (home, company and contact pages, checked 19 September 2026), except the
+ * phone numbers, which the client supplied directly in December 2026. Nothing
+ * is invented: where the old site does not state something (postcode, opening
  * hours, social profiles) it is left out rather than guessed. The old site gives
  * two founding years, "established in 1998" on the company page and "Since
  * 2003" on the home page; the company page's establishment date is used here
@@ -33,10 +34,16 @@ export const site = {
   founded: "1998",
   locale: "en-IN",
   contact: {
-    phone: "+91 79 4004 6010",
-    phoneHref: "tel:+917940046010",
-    phoneAlt: "+91 79 2675 0730",
-    phoneAltHref: "tel:+917926750730",
+    /**
+     * The two mobile numbers the client supplied on 23 December 2026, which
+     * replace both landlines the old site carried. The client asked for these
+     * and only these; the first is the one quoted wherever a single number is
+     * shown (JSON-LD, the mobile sheet, the enquiry form).
+     */
+    phones: [
+      { number: "+91 98259 38387", href: "tel:+919825938387" },
+      { number: "+91 98254 87717", href: "tel:+919825487717" },
+    ],
     email: "jivagreen@yahoo.com",
     emailHref: "mailto:jivagreen@yahoo.com",
     address: {

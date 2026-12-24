@@ -1,16 +1,12 @@
 /*
-  The lawn preloader overlay.
-
-  The scene itself is drawn by `LawnScene.tsx`, ported from the client's Claude
-  Design composition. This file owns only what the scene should not know about:
-  whether the overlay is on screen at all, how it leaves, and the brand plate
-  that sits over it.
+  The preloader overlay: the growing seedling over the JIVA lockup.
 
   Visibility is decided before first paint by the inline script in
   `app/layout.tsx`, which sets `data-preloader="active"` on the document on
   every document load. That is the same technique the theme and `js-motion`
   use, so there is no flash of the page followed by an overlay, and with
-  JavaScript off the overlay never shows at all.
+  JavaScript off the overlay never shows at all. `Preloader.tsx` moves the
+  attribute to "done" for the fade and removes it afterwards.
 */
 
 .overlay {
@@ -20,10 +16,7 @@
   display: none;
   place-items: center;
   overflow: hidden;
-  /* The scene covers this, but it is what the first frame and the tail of the
-     fade are painted on, so it has to be a ground the scene can sit on in
-     either theme rather than the page canvas. */
-  background-color: var(--preloader-ground);
+  background-color: var(--canvas);
   opacity: 1;
   transition: opacity 460ms var(--ease-soft);
 }
@@ -38,19 +31,49 @@
   pointer-events: none;
 }
 
-.scene {
-  position: absolute;
-  inset: 0;
+.figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  animation: enter 560ms var(--ease-soft) both;
 }
 
-/* ----------------------------------------------------------------------- */
-/* Reduced motion                                                           */
-/*                                                                          */
-/* The script already refuses to arm the overlay, so this is the second      */
-/* guard: if the preference changes mid-session, nothing animates and the    */
-/* overlay is not shown.                                                     */
-/* ----------------------------------------------------------------------- */
+/* The stage shows the 500 by 640 window of the artwork the seedling grows in
+   (`VIEW_BOX` in `Preloader.tsx`), so the figure fills the box. */
+.stage {
+  width: clamp(7rem, 24vw, 10rem);
+  aspect-ratio: 500 / 640;
+}
 
+.stage svg {
+  display: block;
+}
+
+/* The lockup is never recoloured: in the dark theme it sits on a white plate. */
+.plate {
+  display: inline-flex;
+  border-radius: var(--radius-sm);
+}
+
+:root[data-theme="dark"] .plate {
+  background: #fff;
+  padding: 0.375rem 0.625rem;
+}
+
+.plate img {
+  height: 2.75rem;
+  width: auto;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* The script already refuses to arm the overlay; this is the second guard, in
+   case the preference changes mid-session. */
 @media (prefers-reduced-motion: reduce) {
   .overlay {
     display: none !important;

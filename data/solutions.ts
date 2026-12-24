@@ -18,10 +18,6 @@ export const solutions: Solution[] = [
       "Tell us your soil, your plants and the hours you put in, and we will narrow six options down to the one that suits your garden.",
     audience: "First-time growers and anyone replacing something that failed",
     icon: Sprout,
-    image: {
-      src: "/images/service-tool-selection.webp",
-      alt: "Two people examining a selection of gardening tools together at a workbench",
-    },
   },
   {
     slug: "garden-setup",
@@ -30,10 +26,6 @@ export const solutions: Solution[] = [
       "Practical help planning terrace gardens, balcony containers and kitchen garden beds, including what you genuinely need to start.",
     audience: "Balcony, terrace and kitchen garden owners starting out",
     icon: Shovel,
-    image: {
-      src: "/images/service-garden-setup.webp",
-      alt: "A new raised garden bed being assembled and filled with soil",
-    },
   },
   {
     slug: "care-and-maintenance",
@@ -42,10 +34,6 @@ export const solutions: Solution[] = [
       "Sharpening, cleaning, oiling and handle replacement, plus the monsoon routine that keeps steel from rusting through.",
     audience: "Everyone, once a season, and again before the monsoon",
     icon: Wrench,
-    image: {
-      src: "/images/service-tool-care.webp",
-      alt: "Hands sharpening and oiling a garden tool blade at a workbench",
-    },
   },
   {
     slug: "professional-supply",
@@ -54,9 +42,5 @@ export const solutions: Solution[] = [
       "Kit specification, bulk supply and servicing for landscapers, housing societies, schools, resorts and nursery teams.",
     audience: "Landscapers, societies, institutes, corporates and nurseries",
     icon: Users,
-    image: {
-      src: "/images/service-professional-support.webp",
-      alt: "A professional gardening team working together on a landscaped residential garden",
-    },
   },
 ];

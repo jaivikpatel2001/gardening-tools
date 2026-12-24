@@ -95,24 +95,17 @@ export function Footer() {
           <div>
             <h3 className="text-title-sm text-on-band">Contact</h3>
             <ul className="mt-4 flex flex-col gap-3 text-body-sm">
-              <li>
-                <a
-                  href={contact.phoneHref}
-                  className="inline-flex items-start gap-3 text-on-band-muted transition-colors duration-200 hover:text-on-band"
-                >
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.7} />
-                  {contact.phone}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={contact.phoneAltHref}
-                  className="inline-flex items-start gap-3 text-on-band-muted transition-colors duration-200 hover:text-on-band"
-                >
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.7} />
-                  {contact.phoneAlt}
-                </a>
-              </li>
+              {contact.phones.map((phone) => (
+                <li key={phone.href}>
+                  <a
+                    href={phone.href}
+                    className="inline-flex items-start gap-3 text-on-band-muted transition-colors duration-200 hover:text-on-band"
+                  >
+                    <Phone className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.7} />
+                    {phone.number}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href={contact.emailHref}
@@ -151,7 +144,7 @@ export function Footer() {
                   href={whatsappChannel.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/30 px-4 font-body text-[0.875rem] font-semibold text-on-band transition-colors duration-200 hover:border-white/70"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-white/30 px-4 font-body text-[0.9375rem] font-semibold text-on-band transition-colors duration-200 hover:border-white/70"
                 >
                   <WhatsAppIcon className="h-[17px] w-[17px]" />
                   {footerEnquiry.whatsappLabel}

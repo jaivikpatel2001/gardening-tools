@@ -68,8 +68,12 @@ export default function ContactPage() {
   const mapEmbedSrc = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
 
   const channels = [
-    { icon: Phone, label: "Phone", value: contact.phone, href: contact.phoneHref },
-    { icon: Phone, label: "Second line", value: contact.phoneAlt, href: contact.phoneAltHref },
+    ...contact.phones.map((phone, index) => ({
+      icon: Phone,
+      label: index === 0 ? "Mobile" : "Second mobile",
+      value: phone.number,
+      href: phone.href,
+    })),
     { icon: Mail, label: "Email", value: contact.email, href: contact.emailHref },
     ...(whatsappHref
       ? [{ icon: MessageCircle, label: "WhatsApp", value: "Message us", href: whatsappHref }]
@@ -195,7 +199,7 @@ export default function ContactPage() {
                 href={mapHref}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-sm border border-hairline-strong px-5 font-body text-[0.875rem] font-semibold text-brand transition-colors duration-200 hover:border-brand"
+                className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-sm border border-hairline-strong px-5 font-body text-[0.9375rem] font-semibold text-brand transition-colors duration-200 hover:border-brand"
               >
                 <MapPin className="h-4 w-4" strokeWidth={1.7} />
                 {locationSection.mapLinkLabel}

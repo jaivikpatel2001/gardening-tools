@@ -1,45 +1,36 @@
 import type { Testimonial } from "@/types/content";
 
 /**
- * Sample testimonials. Names, roles and cities are realistic **placeholder**
- * data — replace with real, permissioned customer quotes before launch.
- * Each entry is matched to the person actually shown in its photograph.
+ * Customer reviews, word for word.
+ *
+ * These four are the verified-buyer reviews published on kamleshlawnmower.com,
+ * the manufacturer's own site, which the client named as the reference for
+ * product information in the December 2026 brief. They replace the invented
+ * placeholder quotes and generated portraits the site carried before. Nothing
+ * is added to them: no portrait, no star count, no role or city the reviewer
+ * did not give. Replace or extend only with quotes the client has permission
+ * to publish.
  */
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "I asked for help choosing one pair of secateurs and got a proper conversation about my hands and my terrace. Two summers on, they still close cleanly.",
-    name: "Meera Nair",
-    role: "Terrace gardener",
-    location: "Kochi, Kerala",
-    rating: 5,
-    image: {
-      src: "/images/testimonial-01.webp",
-      alt: "Portrait of a smiling gardener holding a potted plant in a flowering garden",
-    },
+      "Excellent products of garden tools and super customer support after sale. Quality lawn mowers.",
+    name: "Sachin Valand",
+    source: "Verified buyer review",
   },
   {
-    quote:
-      "The spade has been through three monsoons in heavy black soil without a wobble. The rust-care guide alone was worth the visit.",
-    name: "Rajendra Deshmukh",
-    role: "Kitchen gardener",
-    location: "Pune, Maharashtra",
-    rating: 5,
-    image: {
-      src: "/images/testimonial-02.webp",
-      alt: "Portrait of a smiling older gardener standing beside raised vegetable beds",
-    },
+    quote: "Best lawn mower for India. No maintenance, good price.",
+    name: "Shashi Panchal",
+    source: "Verified buyer review",
   },
   {
-    quote:
-      "We kit out an eight-person crew from here for society and resort work. They understand what daily commercial use does to a tool, and they specify accordingly.",
-    name: "Harpreet Singh",
-    role: "Landscape contractor",
-    location: "Chandigarh",
-    rating: 5,
-    image: {
-      src: "/images/testimonial-03.webp",
-      alt: "Portrait of a landscaping professional leaning on a tool handle at a work site",
-    },
+    quote: "Good place for buying a new lawn mower machine and repairing.",
+    name: "DS Patel",
+    source: "Verified buyer review",
+  },
+  {
+    quote: "100% satisfactory service with top-quality products.",
+    name: "Dovyang Vyas",
+    source: "Verified buyer review",
   },
 ];

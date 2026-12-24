@@ -1,7 +1,6 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
 
-import { cursorIntent } from "@/components/cursor/cursor-intent";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { Breadcrumbs, type Crumb } from "@/components/sections/Breadcrumbs";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -156,8 +155,7 @@ export function ProductCategoryDetail({ category }: { category: ProductCategory 
                 <li key={child.slug} className="flex">
                   <Link
                     href={routes.productCategory(child.slug)}
-                    {...cursorIntent("view")}
-                    className="group flex h-full w-full flex-col rounded-lg border border-hairline-soft bg-canvas p-6 transition-[transform,box-shadow] duration-300 ease-[var(--ease-organic)] hover:-translate-y-1 hover:shadow-hover"
+                    className="group flex h-full w-full flex-col rounded-lg border border-hairline-soft bg-canvas p-6 transition-[border-color,box-shadow] duration-200 hover:border-hairline-strong hover:shadow-hover"
                   >
                     <h3 className="text-title-md text-ink transition-colors duration-200 group-hover:text-brand">
                       {child.title}
@@ -316,8 +314,7 @@ export function ProductCategoryDetail({ category }: { category: ProductCategory 
               <li key={entry.slug} className="flex">
                 <Link
                   href={routes.productCategory(entry.slug)}
-                  {...cursorIntent("view")}
-                  className="group flex h-full w-full flex-col rounded-lg border border-hairline-soft bg-surface p-6 transition-[transform,box-shadow] duration-300 ease-[var(--ease-organic)] hover:-translate-y-1 hover:shadow-hover"
+                  className="group flex h-full w-full flex-col rounded-lg border border-hairline-soft bg-surface p-6 transition-[border-color,box-shadow] duration-200 hover:border-hairline-strong hover:shadow-hover"
                 >
                   <p className="text-eyebrow uppercase text-muted">{getGroupTitle(entry.group)}</p>
                   <h3 className="mt-3 text-title-md text-ink transition-colors duration-200 group-hover:text-brand">

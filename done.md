@@ -1526,3 +1526,176 @@ Products goes from three sections to five, using only components that already ex
 **Note on the working tree:** unrelated in-progress work was already present and uncommitted when this started (`data/variants/productFilm.ts`, and edits to `config/variants.ts`, `lib/routes.ts`, `lib/visibility.ts` and `ConceptSwitcher.tsx`). None of it was touched, and the build passes with it in place.
 
 **Verified:** `npm run check` and `npm run build` pass, 45 routes prerendered. In a production build all six pages return 200 with no newsletter anywhere, the footer is identical across them with no dead links, Products has five sections and Contact five, variant 2 still carries its full set, and the console is clean. No em dashes in any new visitor-facing string.
+
+---
+
+## 2026-12-23
+
+### 19:35 IST: Client redesign brief: variants removed, grey and black palette, real Kamlesh photography, new homepage order
+
+**Work completed**
+
+- Removed every Home design variant (`/variant1` to `/variant6`), `components/variants/`, `data/variants/`, `config/variants.ts`, the variant key in `config/pageVisibility.ts`, the variant route and visibility branch, and `resources/section-parity.md`.
+- Removed the custom cursor, `MagneticButton`, `HeroMotion`, the hero entrance states, the hover lifts and the "HOME DESIGN CONCEPTS" block in `globals.css`. Lenis, `Reveal` and the client-authored preloader stay.
+- Removed the "Expert Guidance" section (`data/trust.ts`, `TrustBar`) and every reference to it.
+- Contact numbers: `site.contact.phones` now holds only 98259 38387 and 98254 87717. The landlines 79 4004 6010 and 2675 0730 are gone from the footer, the mobile sheet, Contact, the enquiry form, the JSON-LD and the home Contact section.
+- Palette: neutrals reworked to grey and black (`--ink #141618`, `--body #3d4146`, `--muted #5f656b`, grey surfaces, neutral flatter shadows); green kept for actions and the mark. Header is a plain white bar with a hairline on every page.
+- Typography: every text token and every hard-coded `text-[…rem]` raised one step (body 1.0625rem), per the brief's "increase font sizes by 1 point".
+- Radii tightened to 4/6/8/10/12; `organic` and `arch` removed.
+- New homepage in the client's order: Hero, Quality Tools, Products, About Us, Power & Garden Machinery, Brands, What We Offer, Testimonials, Contact. Components: `components/home/Hero.tsx`, `QualityTools.tsx`, `ProductShowcase.tsx` (one component, `group` prop), `AboutSection.tsx`, `collections.tsx`, `ContactSection.tsx`; `components/sections/BrandWall.tsx` (moved out of Clients, shared by Home and Clients); `components/cards/ProductTileCard.tsx`.
+- Real photography: hero and About use Kamlesh mower photographs from kamleshlawnmower.com (`hero-mower.webp`, `about-mower.webp`); product tiles show one real catalogue photograph each via `showcasePhotos` in `data/home.ts` and `getProductTiles()` in `lib/catalogue.ts`. Kamlesh model photographs downloaded into the lawn-mower product folders.
+- Image pipeline: product photos are now trimmed (`.trim({ threshold: 40 })`) and `scripts/process-images.mjs` writes `data/productGallery.ts` itself, so the gallery can never name a file that does not exist.
+- Brand wall: six marks from the logo files the client sent today, duplicates removed (Kamlesh Lawn Mowers, STIHL, Stanley Black & Decker, Black+Decker, DeWalt, Cub Cadet). Falcon, Concorde and Milan dropped because they were not in the supplied set.
+- Testimonials: four verified-buyer reviews reproduced from kamleshlawnmower.com in `data/testimonials.ts`, replacing invented ones.
+- `CLAUDE.md`: new sections for contact numbers and homepage order; architecture map, client-component list, radius scale, brand-mark list and the Products-menu note updated; cursor and variant rules removed. `resources/plan.md` section 15 now records the removal.
+
+**Files affected**
+
+`app/page.tsx`, `app/layout.tsx`, `app/globals.css`, `app/clients/page.tsx`, `app/contact/page.tsx`, `app/sitemap.ts`, `config/site.ts`, `config/pageVisibility.ts`, `lib/routes.ts`, `lib/visibility.ts`, `lib/seo.ts`, `lib/catalogue.ts`, `types/content.ts`, `data/home.ts`, `data/clients.ts`, `data/testimonials.ts`, `data/solutions.ts`, `data/productGallery.ts` (generated), `scripts/process-images.mjs`, `components/home/*`, `components/sections/BrandWall.tsx`, `components/cards/*`, `components/layout/Header.tsx`, `ProductsMenu.tsx`, `MobileMenu.tsx`, `ThemeToggle.tsx`, `Footer.tsx`, `components/ui/Button.tsx`, `ArrowLink.tsx`, `Eyebrow.tsx`, `components/products/*`, `components/forms/EnquiryForm.tsx`, `components/not-found/NotFoundView.tsx`, `components/clients/sections.tsx`, `CLAUDE.md`, `resources/plan.md`, `public/images/*` (regenerated).
+
+**Decisions**
+
+- The brand stays Jiva Greens. The brief is titled "Kamlesh Lawnmower" but every fact it acts on (the 2675 0730 number, the variants, Expert Guidance) belongs to this codebase, and `CLAUDE.md` makes jivagreens.com authoritative for the name. A rename needs the client's word.
+- The preloader is the client's own composition and was kept; it is the one animation the brief's "no excessive animation" does not cover.
+- Product tiles are contained on white rather than cropped, so the real photographs are shown whole and the frame is consistent across the grid.
+
+**Pending**
+
+- Interior pages (About, Products, Clients, Contact) still open on the older generated photography and carry `HighlightsBand`. Replace with real photographs as the client supplies them.
+- A few older jivagreens.com product photographs keep a faint cyan frame after trimming (brush-cutters 08 to 14, chain-saws 12 to 22, hedge-trimmers 06 to 10). The showcase avoids them; the galleries do not.
+- Confirm with the client whether the site should be renamed Kamlesh Lawn Mowers.
+
+**Verified:** `npm run check` and `npm run build` pass, 40 routes prerendered. Home checked at 1440 and 375 with no horizontal overflow and a clean console. No em dash in any visitor-facing string.
+
+### 19:55 IST: Malware removed from the repository
+
+**Work completed**
+
+- Found and removed an injected loader: `api.js`, `branch_structure.json`, an obfuscated block hidden behind 700 tab characters at the end of `postcss.config.mjs`, and `node api.js &&` prefixed to the dev, build and start scripts. Decoded statically: an EtherHiding loader that reads an Ethereum wallet to find its command server, then downloads and runs a second stage on every `next dev` or `next build`. Windows Defender logged the second stage at 19:41:51 as Trojan:NPM/PolinRider.SF and blocked it.
+- The code entered on 2026-09-20 through an unsigned commit impersonating the Vercel bot (`12214cd`, branch `vercel/install-vercel-speed-insights-16jrgp`) and a rewritten `fix speed` commit (`4fd5dda`, committer timezone -0800). It reached this checkout with the `git pull` at 19:41 today. Both `origin/development` and `origin/main` still carry it until the cleaning commit is pushed.
+- `node_modules` reinstalled from the lockfile, which points only at the npm registry. `npm run check` and `npm run build` pass on the clean tree.
+
+**Files affected**
+
+`api.js` (deleted), `branch_structure.json` (deleted), `postcss.config.mjs`, `package.json`.
+
+**Pending**
+
+- Push the cleaning commit to `development` and merge it to `main`; delete the remote `vercel/install-vercel-speed-insights-16jrgp` branch.
+- Rotate credentials that were on this machine (GitHub, Vercel, npm, browser-saved passwords) and review the GitHub security log for 2026-09-20 and today.
+
+### 20:38 IST: Scroll-driven hero and three film variants
+
+**Work completed**
+
+- Hero rebuilt as a pinned scene (`Hero.tsx` + `HeroStory.tsx`): a 320vh track on 744px and up with a sticky stage; the three Kamlesh mowers (rotary electric, petrol roller, manual) crossfade on the plate with an index that follows, then the cutting-cylinder close-up opens from the plate's exact rectangle to the whole stage with its caption and releases into Quality Tools. Below 744px, and on reduced motion or without JavaScript, it is a static stacked layout. Headline reveals through a CSS line mask; `--text-display-2xl` added for it.
+- Hero photography replaced: `hero-main`, `hero-detail` and `hero-mower` dropped; `hero-electric`, `hero-petrol`, `hero-manual` (674x842) and `hero-cylinder` (1792x1120) added to the image pipeline from the manufacturer's own product photographs.
+- Three film variants for the client to compare, at `/variant2` (`HeroScrub`: the cylinder footage scrubbed frame by frame on a canvas, four screens, two captions and a closing), `/variant3` (`HeroLoop`: the mower clip looping full-bleed under the headline, then framed into a plate as the three machines rise beneath it) and `/variant4` (`HeroStrip`: type first, a 21:9 strip scrubbed as it passes, three facts under it). All share `FilmTrack`, one client component that pins, scrubs or loops and switches server-rendered captions by scroll window, and `HomeBody`, the rest of Home. On phones every variant is a 16:9 plate with the clip looping, and the poster without JavaScript.
+- `scripts/extract-frames.mjs` turns `gardening images/video/<name>.mp4` into `public/video/<name>.mp4` (H.264, faststart, no audio) and `public/images/film/<name>/NNN.webp` (18 fps, 1280 wide), and writes `data/filmFrames.ts` so a hero can never ask for a frame that is not there.
+- `heroVariants` added to the page switchboard, off in production; the variant routes are `noindex` and not in the sitemap.
+
+**Files**
+
+`components/home/{Hero,HeroStory,FilmTrack,HeroScrub,HeroLoop,HeroStrip,HomeBody}.tsx`, `app/page.tsx`, `app/variant{2,3,4}/page.tsx`, `data/{home,heroFilm,filmFrames}.ts`, `types/content.ts`, `app/globals.css`, `config/pageVisibility.ts`, `lib/visibility.ts`, `scripts/{process-images,extract-frames}.mjs`, `CLAUDE.md`.
+
+**Decisions**
+
+- The footage is generated from Kamlesh's own product photographs as start frames (Wan 2.2 image-to-video on the project's Colab notebook), never from a stock clip, so the machine on screen is the machine they sell. The two clips currently in `public/` are temporary stand-ins made with an ffmpeg zoom over the stills, to be replaced by the generated clips the moment they are rendered; nothing else changes when they are.
+- Frames are drawn to a canvas rather than seeking a `<video>` because seeking is not frame-accurate under a scrub and stutters on Windows Chrome; the Shakti Pharma hero reached the same conclusion.
+- Variant 3 keeps a live loop because the brief asked for one; it is the only hero where anything moves without the reader scrolling.
+
+**Pending**
+
+- Render the two clips (cylinder, mower) at 720p on Colab, drop them in `gardening images/video/` as `cylinder.mp4` and `mower.mp4`, run `node scripts/extract-frames.mjs`.
+- Client to pick a hero; the chosen one replaces `Hero` and the variant routes are removed.
+- Product card hover redesign (next piece).
+
+**Verified:** `npm run check` and `npm run build` pass (43 routes). `/`, `/variant2`, `/variant3`, `/variant4` checked at 1440x900 and 375x812 with a clean console and no horizontal overflow. No em dash in any visitor-facing string. The full-disk scan started during the malware clean-up finished: no other project on this machine carries the injected files.
+
+### 20:44 IST: One product card with a genuine second photograph on hover
+
+**Work completed**
+
+- `ProductTileCard` (Home) and `ProductListCard` (Products page) replaced by one `components/cards/ProductCard.tsx`; the two call sites map their rows onto its props, so the grids can no longer drift apart. Fixed 4:3 plate, title, optional group eyebrow, description, optional count line and the arrow call to action, all on every device.
+- Hover, behind `(hover: hover)` only: where the range has a second catalogue photograph it crossfades in over the first (500ms, the organic ease, the incoming shot settling from 1.03 to 1); where it has only one, that photograph eases in to 1.04. Border and shadow change, the title turns brand green, nothing lifts. Phones and tablets get the first photograph and the full copy with no stuck hover state after a tap.
+- `secondShot` in `lib/catalogue.ts` picks the alternate from the client's own gallery for that slug, or its children for the two nested ranges. Eight of ten Home tiles and ten of seventeen Products rows have one; the rest, honestly, do not.
+
+**Files**
+
+`components/cards/ProductCard.tsx` (new), `components/cards/ProductTileCard.tsx` and `components/products/ProductListCard.tsx` (deleted), `components/home/ProductShowcase.tsx`, `components/products/ProductCatalogue.tsx`, `lib/catalogue.ts`, `types/content.ts`, `CLAUDE.md`.
+
+**Decisions**
+
+- CSS transitions, not Framer Motion or GSAP: a crossfade and a scale need no runtime, and `ProductCatalogue` is a client component, so anything heavier would have shipped to every visitor of the Products page.
+- The second photograph is another product from the same range rather than a second angle of one product, because that is what the client's galleries contain. Kamlesh, Falcon and Sharpex were checked: Kamlesh and Sharpex markup carries a second image per card for the hover swap, Falcon does not; none of their CSS was readable, so timings here are the design system's own.
+- The Products page keeps its category scene as the first image and the client's catalogue shot as the second; Home keeps catalogue shots for both.
+
+**Verified:** `npm run check` passes. Home and Products checked at 1440 and 375: all images load, hover swaps to the second photograph, no horizontal overflow, clean console.
+
+## 2026-12-23, 21:32 IST: five homepage concepts, a Google Flow brand film, and the composed Home
+
+**Brief.** The client rejected the previous redesign as template-like and asked for five genuinely different homepage concepts, a Sharpex-style cinematic hero video generated in Google Flow, Falcon-style structure, and a built Home that combines the two with the Kamlesh identity.
+
+**Work completed.**
+- Studied sharpex.com and falcongarden.in homepages (hero slider with video, category tiles, two-image product cards, promise rows; image hero, six category tiles, applications grid, stats, 21-card range grid, dealer CTAs). Both collection pages refused automated reads (429), homepages were enough.
+- Generated the brand film in Google Flow (Chrome, project "Dec 23 - 21:07"). First pass used Flow's default Omni 1.2 Flash model and produced a 4 s clip; the second request asked for Veo and Flow ran **Veo 3.1 Lite, 8 s, 720p, 16:9** (10 credits). Downloaded at 720p original size as `Lawn_mower_cutting_grass_stripe_62ab87fb.mp4`, filed as `gardening images/hero/hero-flow.mp4` (gitignored). Flow's upload control opens a native file picker, so the Kamlesh reference photographs could not be attached by automation; the prompt described the machine instead (blue body, black handle), and the result is a generic blue rotary mower, not a Kamlesh model. Prompt, verbatim: "Generate one more video in this project with the Veo video model, 8 seconds long, 16:9 landscape: a blue roller-type lawn mower with a black handle cutting a straight stripe across a sunlit lawn at golden hour, slow tracking shot from grass level alongside the machine, grass clippings in warm backlight, open lawn and sky on the left half of the frame, photorealistic, smooth camera, no text, no logos, no people. Use the best quality Veo setting available."
+- Encoded `public/video/hero.mp4` with ffmpeg (H.264, CRF 27, 1280 wide, faststart, no audio, 2.97 MB), cropping 48 px off the right and 27 px off the bottom to remove the Veo corner mark. Poster `public/images/hero-film-poster.webp` (94 KB) is frame 0.5 s of the same clip.
+- `components/home/HeroVideo.tsx` (client): poster in the server HTML, clip attached from an effect only at 744px and up with motion allowed and no save-data, so phones download nothing but the still.
+- Five concepts in `components/concepts/`, each a complete homepage in the client's section order with the brand wall: **ConceptOne** cinematic (full-bleed film, neutral near-black `ink` tone, white product plates, photographs full width, light contact); **ConceptTwo** catalogue (type and photograph hero with a 17-category index, category rail, ruled grids, applications tiles, facts table); **ConceptThree** engineering (numbered callouts on the cylinder, `MowerTypes` tablist built from the lawn-mower children, the scrubbed cylinder film as a section, a power-source matrix read from `powerSources`); **ConceptFour** outdoor (warm surface, film as an album plate, three garden places, horizontal product shelves); **ConceptFive** editorial (tagline set at display size, hung portrait with inset, roman-numeral chapters, offset grids). Concept copy in `data/concepts.ts`; everything else reads the existing data files.
+- Review routes `/variant1` to `/variant5` (`heroVariants` key, noindex, unlisted; `pageKeyForPath` widened to 1 to 5). `/` is now `CinematicHero` over `CatalogueBody`.
+- Removed the superseded `Hero`, `HeroStory`, `HeroScrub`, `HeroLoop`, `HeroStrip`, `HomeBody`, the `mower` frame set and clip, and the loop and strip entries in `data/heroFilm.ts`. `Section` gained the `ink` tone (`--color-band-ink`, the same in both themes); `BrandWall` accepts it.
+- Verified in the browser at 1440 and 375: all six pages render, no console errors, no horizontal overflow, the film plays on `/` (currentTime advancing, readyState 4). `npm run check` clean.
+
+**Pending.**
+- Client to pick a concept; the other four and their routes then go, and this entry's rules in CLAUDE.md shrink to the survivor.
+- The film shows a generic blue rotary mower. For a clip of an actual Kamlesh machine, open the Flow project, use Add media, Upload to attach `gardening images/video/start-mower.jpg` or `start-cylinder.jpg` as a frame or ingredient, and rerun the prompt above; Flow's 1080p export needs a paid tier.
+- The Colab notebook (tab left open) still has Step 2 waiting on an upload; it is no longer needed for the hero and can be closed.
+- Nothing is committed yet.
+
+## 2026-12-23, 23:15 IST: concept 6, the catalogue hero and the brand orbit
+
+**Brief.** "Additional Creative Direction, Variant 6 & Animated Brand Showcase": a sixth, completely different homepage built around a page-turning product catalogue (reference turnjs.com), and a signature brand showcase with the JIVA logo at the centre of the other makers. Mid-task the client added: use the `page-flip` npm package rather than a hand-rolled flip; pause the orbit only while a logo is hovered, not the whole stage; keep every other section identical to Home, so only the hero and the brand section change; start the brochure closed, open to the first spread, and let it close again on a back cover; give the pages an edge so white does not blend into white; no black covers; and put the brand copy on the left with the orbit on the right.
+
+**Reference study.** turnjs.com was unreachable (expired TLS certificate), so the study rests on the library itself: a jQuery plugin from 2012 on a non-commercial/paid licence, with corner peel, drag-to-turn, hard and soft pages and double-page spreads. Not adopted. The first build used CSS 3D transforms and GSAP; on the client's instruction it was replaced by `page-flip` 2.0.7 (StPageFlip, MIT, no dependencies, no bundled types), which gives the same corner drag, soft-page curl, hard covers, portrait mode on narrow screens and touch swipe with vertical scrolling preserved.
+
+**Work completed.**
+
+- `components/concepts/CatalogueBook.tsx` (client). Pages are rendered by React into a hidden source and handed to `PageFlip.loadFromHTML` in an effect; the library moves them into its own stage, and the cleanup moves them back before `destroy()`, so React never loses its nodes and the effect survives a Strict Mode re-run. Thirty-six pages: a hard front cover, sixteen spreads (photograph left, group, name, description, three features and a link right), a closing spread that asks for an enquiry, and a hard back cover with the two mobiles and the email. `stretch` sizing with a 3:4 page and a 330px minimum, so the stage is a spread from 744px and a single page below, matching the stage's own aspect switch. Opens itself to the first spread 1.1 s after the preloader removes `data-preloader` from the root (a MutationObserver, not a guessed delay), instantly under reduced motion. Arrow keys on the whole widget, Previous and Next buttons, a polite live status line ("Page 3 of 16: Chain Saws"). The first three products load eagerly, the rest lazily. Covers are light card stock (#efefe9) with a ruled inner frame; pages are white with a 1px strong hairline and a fold shadow towards the spine. The black cover tried first was rejected by the client.
+- `types/page-flip.d.ts`: the subset of the library's API the book uses, because the package ships no typings.
+- `lib/catalogue.ts` `getCataloguePages()` and the `CataloguePage` type: photographed top-level products, machinery first, flattened to plain values so the catalogue never crosses the client boundary.
+- `components/sections/BrandOrbit.tsx` (server). The JIVA lockup on a white plate at the centre; the six makers on a ring that turns once every 72 s while each mark counter-turns at the same rate, so the logos stay upright; hairline spokes to the centre and a still dashed outer ring. Pure CSS keyframes, paused via `.orbit:has(a:hover)` and `:has(a:focus-visible)`, so only a logo holds it still; absent under reduced motion. Every mark is a link to the Clients page labelled "Maker: note", the hover caption shows the same two lines, and phones get the names and notes as a plain list because they cannot hover. Two columns from 1128px: copy left, orbit right, with the radius sized to the column rather than the viewport. Landscape cells so the wide lockups read.
+- `data/clients.ts`: a `note` on every brand mark and the `brandOrbit` copy. `data/concepts.ts`: `brochure` (hero copy, cover and closing copy). `components/concepts/ConceptSix.tsx`: the hero over `CatalogueBody` with the orbit in its new `brands` slot. `app/variant6/page.tsx`; `lib/visibility.ts` gates `/variant[1-6]`. Home itself is unchanged and keeps the brand wall.
+- **Logo files corrected.** Five of the six brand marks in `gardening images/clients/` had been saved under each other's names on 23 December (black-and-decker.jpg held STIHL, stihl.jpg held Stanley Black & Decker, stanley-black-and-decker.jpg held DeWalt, dewalt.jpg held Cub Cadet, cub-cadet.jpg held Black+Decker), so the brand wall's alt text had been wrong since they arrived. The orbit's hover labels exposed it. Renamed at the source and re-copied by `npm run images`; checksums confirm each public file is still byte for byte the client's.
+- Verified in the browser at 1440x900 and 375x812: cover, automatic opening, click, corner drag, keyboard, buttons, back cover, portrait mode on the phone, no horizontal overflow, no console errors from the current load. `npm run check` clean; `npm run build` passes with `/variant6` in the route list.
+
+**Decisions.**
+
+- `page-flip` positions and clips every leaf itself. A `position: relative` on our `.page` rule outranked `.stf__item` and threw the turning page, and the hover fold, out of their clips (the bug the client screenshotted). The rule now sets no position, and CLAUDE.md says so.
+- Keyboard flips are ignored while the library is mid-fold under a resting pointer: that is the library's own guard, and it clears as soon as the pointer leaves the corner.
+- The orbit stays flat. A tilted 3D ring would perspective-skew the logos, and the brief forbids distorting a trademark.
+
+**Pending.**
+
+- The client picks a concept; the unused routes and components go.
+- The Stanley Black & Decker file carries a lot of white around a narrow lockup and reads small in any cell; a tighter file from the client would fix it without touching the mark.
+
+## 2026-12-24, 12:05 IST: the Lottie preloader, the client's photographs only, and the orbit without cards
+
+**Brief.** "Preloader Redesign": replace the lawn-and-mower preloader with a garden Lottie chosen from lottiefiles.com/free-animations/garden, with the brand identity, on every refresh, with no storage gate, leaving when the page is ready, never stuck, respecting reduced motion. Mid-task the client added three things: the whole animation must play through at least once before the site shows; every product on the site must be shown only in their own original photographs, with our generated product images removed; and the white cards behind the brand-orbit logos should go.
+
+**The animation.** The collection has 26 entries. Looked at properly: "Gardening" (a gardener trimming a hedge, 63 KB), "Plant Gray" (a grey plant growing, 75 KB, 44 layers), "Gardening Animation" (a crossed trowel and fork, 13 KB, teal), "Garden pot" (a teapot of flowers, 595 KB) and **"Growing" by Luca Rondine** (a seed breaks the soil and grows into a seedling, 27 KB, 15 shape layers, no raster). Growing was chosen: growth is the honest loading metaphor, it is line work in the restraint the client asked for, it echoes the sprout mark, and it is the lightest of the relevant ones. Lottie Simple License, which permits commercial use without attribution; the credit is in the component anyway. Shipped unmodified as `components/preloader/growing.json`.
+
+**The player.** `lottie-web` 5.13 (the canonical player, MIT), light build (`build/player/lottie_light`, SVG renderer only, 168 KB minified before gzip), loaded on demand with the JSON from the client component so neither is in the shared bundle. Typed through `types/lottie-light.d.ts` because the package types only its main entry. dotLottie's runtime was passed over: its WASM renderer is heavier and fetched from a CDN by default.
+
+**Behaviour.** The arming script in `app/layout.tsx` is unchanged: `data-preloader="active"` on every document load before first paint, never on reduced motion, reduced data or without JavaScript, and nothing in storage. The overlay sits on `--canvas` with the seedling over the JIVA lockup (white plate in the dark theme only). The artwork occupies a small window of its 1000 by 1000 stage, so the SVG renderer is given that window (`viewBoxSize`, measured frame by frame in the browser) and the figure fills its box. It plays frames 0 to 270 at 2.5x, about 4.3 s, which is the full growth; the rest of the file is a sway. It leaves at the later of that `complete` event and `window` `load`, with an 8 s cap as the fail-safe. Scrolling is locked while it is up and released as it begins to fade; the first version released it only on unmount, which never happens, and the page was left unscrollable. Verified at 1440 and 375: no console errors, no overflow, the lottie chunk loads once, the overlay is `display: none` afterwards and `body.style.overflow` is restored.
+
+**Removed.** `LawnScene.tsx`, `lawn-scene.ts`, the `--preloader-ground` tokens, and the CLAUDE.md rules that described them. The client's Claude Design composition is no longer referenced anywhere.
+
+**The client's photographs only.** The twelve `image` entries in `data/productCategories.ts` pointed at AI-generated `product-<slug>.webp` lead images, which led every product page gallery and every Products-page card. All twelve are gone, as are the `image` and `gallery` fields on `ProductCategory`, the `PhotographedProductCategory` type and `getHomeCategoryCards`. `getGallery` is now the client's catalogue shots alone, and a new `leadPhoto` in `lib/catalogue.ts` picks the card photograph for both the Home tiles and the Products page from the same `showcasePhotos` table, so the two agree. Concept 3's mower comparison takes the first catalogue shot of each type. The 27 `product-*` slots and the 8 unused `tool-*` slots were removed from `scripts/process-images.mjs` and their outputs deleted from `public/images/`; `resources/image-generation.md` section 4 now says so. Verified: `/products` renders 17 cards from `/images/products/<slug>/` and no `product-*` or `tool-*` file, and `/products/hedge-trimmers` leads with the client's own first photograph.
+
+**The orbit.** The six marks sit directly on the band: the card's border, white fill, padding and shadow are gone, the centre lockup has no plate in the light theme (the PNG is transparent) and keeps its white plate in the dark theme. The white rectangle still visible around each maker's mark is the JPEG the client sent, which is not re-encoded; a PNG or SVG from the client would remove it.
+
+**Pending.**
+
+- `npm run check` and `npm run build` pass. Nothing is committed: this entry, concept 6 and the earlier five concepts are all uncommitted on `development`.
+- A dev server the client started themselves is running on port 3000 (PID 1500); the project's `jiva-dev` preview on 3005 cannot start beside it and verification used 3000.

@@ -11,9 +11,6 @@ import { isPageVisible } from "@/lib/visibility";
  * navigation use, so a page that has not been released in production is never
  * advertised here either. Product category pages follow the Products flag.
  *
- * The Home variants are deliberately absent whatever their flag says: they are
- * review material and every one of them is `noindex`.
- *
  * There is no Blog, Journal, Services or Resources route to add.
  */
 interface SitemapEntry {

@@ -4,16 +4,17 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * The tertiary text action used throughout the page — "View Products",
- * "View Range", "See Our Clients". The arrow travels 4px on hover, exactly
- * as the design system specifies, and the underline is drawn with a scaling
- * pseudo-element so nothing lays out on hover.
+ * The tertiary text action used throughout the page: "View Products",
+ * "View Range", "See Our Clients". Set in ink by default, so links read as
+ * part of the text rather than as green accents. The arrow travels 4px on
+ * hover and the underline is drawn with a scaling pseudo-element so nothing
+ * lays out on hover.
  */
 export function ArrowLink({
   href,
   children,
   className,
-  tone = "brand",
+  tone = "ink",
   /**
    * Set when the whole surrounding card is already a link — the arrow then
    * renders as decorative text rather than a nested anchor.
@@ -27,7 +28,7 @@ export function ArrowLink({
   asText?: boolean;
 }) {
   const classes = cn(
-    "group/arrow inline-flex items-center gap-1.5 text-[0.875rem] font-semibold font-body",
+    "group/arrow inline-flex items-center gap-1.5 text-[1rem] font-semibold font-body",
     "transition-colors duration-200",
     tone === "brand" && "text-brand hover:text-brand-hover",
     tone === "on-band" && "text-on-band hover:text-white",

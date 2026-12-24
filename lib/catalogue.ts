@@ -1,18 +1,24 @@
 import { site } from "@/config/site";
-import { powerSourceLabels, productCategories, productGroups } from "@/data/productCategories";
+import { showcasePhotos } from "@/data/home";
+import {
+  powerSourceLabels,
+  productCategories,
+  productGroups,
+} from "@/data/productCategories";
 import { productGallery } from "@/data/productGallery";
 import { routes } from "@/lib/routes";
 import type {
   ImageAsset,
   NavItem,
   ProductMenuLink,
-  PhotographedProductCategory,
   PowerSource,
   ProductCategory,
   ProductCategoryGroup,
   ProductGroupId,
   ProductItem,
+  CataloguePage,
   ProductListRow,
+  ProductTile,
 } from "@/types/content";
 
 /**
@@ -38,15 +44,6 @@ export function formatPowerSource(source: PowerSource): string {
   return powerSourceLabels[source];
 }
 
-function isPhotographed(category: ProductCategory): category is PhotographedProductCategory {
-  return category.image !== undefined;
-}
-
-/** Products that can render as image cards on the Home page, in catalogue order. */
-export function getHomeCategoryCards(): PhotographedProductCategory[] {
-  return topLevelProducts().filter(isPhotographed).filter((category) => category.featured === true);
-}
-
 export function getCategoriesInGroup(group: ProductGroupId): ProductCategory[] {
   return topLevelProducts().filter((category) => category.group === group);
 }
@@ -62,26 +59,90 @@ export function getChildren(slug: string): ProductCategory[] {
 }
 
 /**
- * Every photograph for a product, lead image first.
- *
- * The lead is the commissioned garden photograph where one exists; the rest are
- * the client's own catalogue shots from `data/productGallery.ts`. A product
- * with neither returns an empty array, and the page falls back to its
+ * Every photograph for a product: the client's own catalogue shots from
+ * `data/productGallery.ts`, and nothing else. Generated product imagery was
+ * withdrawn on the client's instruction on 24 December 2026. A product with no
+ * photograph returns an empty array, and the page falls back to its
  * typographic plate.
  */
 export function getGallery(product: ProductCategory): ImageAsset[] {
-  const shots = productGallery[product.slug] ?? [];
-  return product.image ? [product.image, ...shots] : [...shots];
+  return [...(productGallery[product.slug] ?? [])];
+}
+
+/**
+ * The one photograph that stands for a product on a card: the catalogue shot
+ * `data/home.ts` picks for it, or its first, or nothing.
+ */
+function leadPhoto(category: ProductCategory): ImageAsset | undefined {
+  const pick = showcasePhotos[category.slug];
+  const shots = productGallery[pick?.slug ?? category.slug] ?? [];
+  return shots[(pick?.index ?? 1) - 1] ?? shots[0];
+}
+
+/**
+ * The Home page tiles for one group: every top-level product in it, each with
+ * the catalogue photograph `data/home.ts` picks for it. A product with no
+ * photograph is still listed, without an image, because the tile grid is the
+ * range and the range does not shrink to fit the photography.
+ */
+export function getProductTiles(group: ProductGroupId): ProductTile[] {
+  return getCategoriesInGroup(group).map((category) => {
+    const image = leadPhoto(category);
+    if (!image) return { category };
+    const altImage = secondShot(category.slug, image);
+    return altImage ? { category, image, altImage } : { category, image };
+  });
+}
+
+/**
+ * Another of the client's photographs of the same range, for a card's hover,
+ * or nothing. Only real catalogue shots qualify: a range with one photograph
+ * gets no second angle rather than a picture of something else.
+ */
+function secondShot(slug: string, primary: ImageAsset): ImageAsset | undefined {
+  const shots = [
+    ...(productGallery[slug] ?? []),
+    ...getChildren(slug).flatMap((child) => productGallery[child.slug] ?? []),
+  ];
+  return shots.find((shot) => shot.src !== primary.src);
+}
+
+/**
+ * The spreads of the interactive catalogue: every photographed top-level
+ * product, machinery first, as plain values for the client-side book.
+ */
+export function getCataloguePages(): CataloguePage[] {
+  return [...getProductTiles("machinery"), ...getProductTiles("hand")].flatMap(
+    ({ category, image }) =>
+      image
+        ? [
+            {
+              slug: category.slug,
+              href: routes.productCategory(category.slug),
+              title: category.title,
+              group: getGroupTitle(category.group),
+              description: category.description,
+              features: category.features.slice(0, 3),
+              image,
+            },
+          ]
+        : [],
+  );
 }
 
 /** The product this one is a type of, if any. */
-export function getParent(product: ProductCategory): ProductCategory | undefined {
+export function getParent(
+  product: ProductCategory,
+): ProductCategory | undefined {
   return product.parent ? getCategory(product.parent) : undefined;
 }
 
 /** Both groups with their categories, ready for the complete range index. */
 export function getGroupedCategories(): ProductCategoryGroup[] {
-  return productGroups.map((group) => ({ ...group, categories: getCategoriesInGroup(group.id) }));
+  return productGroups.map((group) => ({
+    ...group,
+    categories: getCategoriesInGroup(group.id),
+  }));
 }
 
 /** The label for a group id, for breadcrumbs, chips and filter controls. */
@@ -178,7 +239,10 @@ export function getCategoryLinks(slugs: readonly string[]): NavItem[] {
  * rest of its own group, then the other group. Deterministic, so the same
  * product always suggests the same neighbours.
  */
-export function getRelatedCategories(slug: string, limit = 3): ProductCategory[] {
+export function getRelatedCategories(
+  slug: string,
+  limit = 3,
+): ProductCategory[] {
   const current = getCategory(slug);
   const siblings = current.parent
     ? getChildren(current.parent).filter((entry) => entry.slug !== slug)
@@ -201,7 +265,8 @@ export function getRelatedCategories(slug: string, limit = 3): ProductCategory[]
 export function getRangeCounts() {
   const categories = topLevelProducts().length;
   const productTypes = productCategories.reduce(
-    (total, category) => total + (category.items?.length ?? 0) + (category.parent ? 1 : 0),
+    (total, category) =>
+      total + (category.items?.length ?? 0) + (category.parent ? 1 : 0),
     0,
   );
   const years = new Date().getFullYear() - Number(site.founded);
@@ -219,23 +284,28 @@ export function getRangeCounts() {
  * walk nested product lists on every keystroke.
  */
 export function getProductListRows(): ProductListRow[] {
-  return topLevelProducts().map((category) => ({
-    slug: category.slug,
-    title: category.title,
-    description: category.description,
-    group: category.group,
-    groupTitle: getGroupTitle(category.group),
-    ...(category.image ? { image: category.image } : {}),
-    itemCount: category.items?.length ?? getChildren(category.slug).length,
-    powerSources: category.powerSources ?? [],
-    keywords: [
-      category.title,
-      category.shortTitle,
-      category.description,
-      ...(category.items ?? []).map(formatProductName),
-      ...getChildren(category.slug).map((child) => child.title),
-    ]
-      .join(" ")
-      .toLowerCase(),
-  }));
+  return topLevelProducts().map((category) => {
+    const image = leadPhoto(category);
+    const altImage = image && secondShot(category.slug, image);
+    return {
+      slug: category.slug,
+      title: category.title,
+      description: category.description,
+      group: category.group,
+      groupTitle: getGroupTitle(category.group),
+      ...(image ? { image } : {}),
+      ...(altImage ? { altImage } : {}),
+      itemCount: category.items?.length ?? getChildren(category.slug).length,
+      powerSources: category.powerSources ?? [],
+      keywords: [
+        category.title,
+        category.shortTitle,
+        category.description,
+        ...(category.items ?? []).map(formatProductName),
+        ...getChildren(category.slug).map((child) => child.title),
+      ]
+        .join(" ")
+        .toLowerCase(),
+    };
+  });
 }

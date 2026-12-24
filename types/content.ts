@@ -33,12 +33,6 @@ export interface ProductMenuLink extends NavItem {
   children?: readonly NavItem[];
 }
 
-export interface TrustItem {
-  icon: LucideIcon;
-  title: string;
-  description: string;
-}
-
 export interface Benefit {
   /** Two-digit display index, for example "01". */
   index: string;
@@ -103,17 +97,11 @@ export interface ProductCategory {
   applications: readonly string[];
   /** Machinery only. Hand tools are manual by definition and omit it. */
   powerSources?: readonly PowerSource[];
-  /** Present once the category has been photographed. */
-  image?: ImageAsset;
   /**
-   * Extra photographs for the category page gallery, beyond `image`.
-   *
-   * Empty until the photographs exist. The gallery falls back to `image` alone
-   * rather than padding itself with pictures of something else, and the slots
-   * are defined in `resources/image-generation.md`.
+   * Eligible for the Home page card grid. Photographs are never declared here:
+   * every product image is one of the client's own catalogue shots, generated
+   * into `data/productGallery.ts` by `npm run images`.
    */
-  gallery?: readonly ImageAsset[];
-  /** Eligible for the Home page card grid. Only rendered when `image` exists. */
   featured?: boolean;
 }
 
@@ -132,15 +120,14 @@ export interface ProductListRow {
   group: ProductGroupId;
   groupTitle: string;
   image?: ImageAsset;
+  /** A second genuine photograph of the range, for the card's hover. */
+  altImage?: ImageAsset;
   /** How many product types the category lists. */
   itemCount: number;
   powerSources: readonly PowerSource[];
   /** Lower-cased title, description and every product name, for the search box. */
   keywords: string;
 }
-
-/** A category that has photography and can therefore render as an image card. */
-export type PhotographedProductCategory = ProductCategory & { image: ImageAsset };
 
 export interface ProductCategoryGroup extends ProductGroup {
   categories: readonly ProductCategory[];
@@ -179,7 +166,6 @@ export interface Solution {
   /** Who this is actually for, in one line. */
   audience: string;
   icon: LucideIcon;
-  image: ImageAsset;
 }
 
 /**
@@ -193,6 +179,8 @@ export interface Solution {
 export interface BrandMark {
   name: string;
   image: ImageAsset;
+  /** What the maker is known for, one short line for the brand showcase. */
+  note: string;
   /** Website, included only once the brand has approved being linked. */
   href?: string;
 }
@@ -247,14 +235,53 @@ export interface Highlight {
   description: string;
 }
 
+/**
+ * A customer's own words. Only what the customer actually gave is carried:
+ * no portrait, no star count and no invented role, so a quote lifted from a
+ * review is shown as exactly that.
+ */
 export interface Testimonial {
   quote: string;
   name: string;
-  role: string;
-  /** Organisation, where the person speaks for one. */
-  company?: string;
-  location: string;
-  /** Whole stars, 1 to 5. */
-  rating: number;
+  /** Where the quote was given, for example "Verified buyer review". */
+  source: string;
+}
+
+/**
+ * One product tile on the Home page: a top-level product and the photograph
+ * chosen to stand for it, when it has one.
+ */
+export interface ProductTile {
+  category: ProductCategory;
+  image?: ImageAsset;
+  /** A second genuine photograph of the range, for the card's hover. */
+  altImage?: ImageAsset;
+}
+
+/**
+ * One spread of the interactive catalogue on `/variant6`: a photographed
+ * product reduced to plain values, because the book is a client component and
+ * the catalogue itself never crosses that boundary.
+ */
+export interface CataloguePage {
+  slug: string;
+  href: string;
+  title: string;
+  /** The group title, set small above the product name. */
+  group: string;
+  description: string;
+  /** The first few points from the category, never a data sheet. */
+  features: readonly string[];
   image: ImageAsset;
+}
+
+/** A hero clip cut into frames by `scripts/extract-frames.mjs`. */
+export interface FilmFrames {
+  /** Public folder holding `001.webp` onward. */
+  dir: string;
+  count: number;
+  width: number;
+  height: number;
+  /** The clip itself, for phones and for the looping hero. */
+  video: string;
 }

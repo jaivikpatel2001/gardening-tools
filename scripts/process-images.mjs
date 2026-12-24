@@ -24,7 +24,7 @@
  * category in data/toolCategories.ts.
  */
 import sharp from "sharp";
-import { copyFile, mkdir, readdir, stat } from "node:fs/promises";
+import { copyFile, mkdir, readdir, stat, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const SOURCE_DIR = "gardening images";
@@ -40,58 +40,28 @@ const OUT_DIR = "public/images";
  */
 /** @type {Slot[]} */
 const SLOTS = [
-  // Hero
-  { source: "hero-main.png", out: "hero-main", width: 2400, height: 1600, position: "left" },
-  { source: "hero-detail.png", out: "hero-detail", width: 1000, height: 1250 },
+  // Hero and About: the manufacturer's own photographs of Kamlesh mowers, from
+  // kamleshlawnmower.com. Real machines, not generated artwork, which is what
+  // the brief asks the site to lead with. All are kept at or below their
+  // source size because the script never upscales.
+  //
+  // The hero is a scroll-driven sequence: three mowers in the same evening
+  // light at 4:5, then the cutting cylinder taking over the whole stage. The
+  // cylinder is cropped from the centre so the blades and the clippings, not
+  // the sun or the foreground grass, fill the 16:10 frame.
+  { source: "hero-electric.jpg", out: "hero-electric", width: 674, height: 842 },
+  { source: "hero-petrol.jpg", out: "hero-petrol", width: 674, height: 842 },
+  { source: "hero-manual.jpg", out: "hero-manual", width: 674, height: 842 },
+  { source: "hero-cylinder.jpg", out: "hero-cylinder", width: 1792, height: 1120, position: "centre" },
+  { source: "about-mower.jpg", out: "about-mower", width: 600, height: 600 },
 
   // About
   { source: "about-preview.png", out: "about-preview", width: 1200, height: 1600 },
 
-  /* One slot per product, 4:3, in catalogue order. Each is the lead
-     photograph of that product's own page at /products/<slug>, so the name
-     of the slot is the name of the route. Slots whose source has not
-     arrived are listed as pending by the run and by section 4 of
-     resources/image-generation.md. */
-  { source: "category-lawn-mowers.png", out: "product-lawn-mowers", width: 1200, height: 900 },
-  { source: "product-wheel-type-manual-lawn-mower.png", out: "product-wheel-type-manual-lawn-mower", width: 1200, height: 900 },
-  { source: "lawn-mower.png", out: "product-rotary-type-electric-lawn-mower", width: 1200, height: 900 },
-  { source: "product-roller-type-electric-lawn-mower.png", out: "product-roller-type-electric-lawn-mower", width: 1200, height: 900 },
-  { source: "product-roller-type-petrol-lawn-mower.png", out: "product-roller-type-petrol-lawn-mower", width: 1200, height: 900 },
-  { source: "product-zero-cut-lawn-mower.png", out: "product-zero-cut-lawn-mower", width: 1200, height: 900 },
-  { source: "product-other-lawn-mowers.png", out: "product-other-lawn-mowers", width: 1200, height: 900 },
-  { source: "category-brush-cutters.png", out: "product-brush-cutters", width: 1200, height: 900 },
-  { source: "product-branch-cutters.png", out: "product-branch-cutters", width: 1200, height: 900 },
-  { source: "category-chainsaws.png", out: "product-chain-saws", width: 1200, height: 900 },
-  { source: "category-hedge-trimmers.png", out: "product-hedge-trimmers", width: 1200, height: 900 },
-  { source: "hedge-shears.png", out: "product-hedge-shears", width: 1200, height: 900 },
-  { source: "product-mist-blowers-and-sprayers.png", out: "product-mist-blowers-and-sprayers", width: 1200, height: 900 },
-  { source: "category-blowers.png", out: "product-blowers", width: 1200, height: 900 },
-  { source: "product-sprinklers.png", out: "product-sprinklers", width: 1200, height: 900 },
-  { source: "category-sprayers.png", out: "product-spray-pumps", width: 1200, height: 900 },
-  { source: "product-plastic-planters-and-stands.png", out: "product-plastic-planters-and-stands", width: 1200, height: 900 },
-  { source: "pruning-tools.png", out: "product-cutting-tools", width: 1200, height: 900 },
-  { source: "hand-tools.png", out: "product-hand-tools", width: 1200, height: 900 },
-  { source: "-watering-tools.png", out: "product-watering-solutions", width: 1200, height: 900 },
-  { source: "product-garden-pipes.png", out: "product-garden-pipes", width: 1200, height: 900 },
-  { source: "watering-can.png", out: "product-watering-cans", width: 1200, height: 900 },
-  { source: "product-hose-reels.png", out: "product-hose-reels", width: 1200, height: 900 },
-  { source: "product-self-coiling-hose.png", out: "product-self-coiling-hose", width: 1200, height: 900 },
-  { source: "product-pesticides-and-fertilisers.png", out: "product-pesticides-and-fertilisers", width: 1200, height: 900 },
-  { source: "product-fountain-nozzles.png", out: "product-fountain-nozzles", width: 1200, height: 900 },
-  { source: "product-garden-solar-lights.png", out: "product-garden-solar-lights", width: 1200, height: 900 },
 
   // Why choose us
   { source: "why-choose.png", out: "why-choose", width: 1200, height: 1600 },
 
-  // Featured products (1:1)
-  { source: "pruning-shears.png", out: "tool-pruning-shears", width: 1200, height: 1200 },
-  { source: "hand-trowel.png", out: "tool-hand-trowel", width: 1200, height: 1200 },
-  { source: "garden-spade.png", out: "tool-garden-spade", width: 1200, height: 1200 },
-  { source: "watering-can.png", out: "tool-watering-can", width: 1200, height: 1200 },
-  { source: "khurpi.png", out: "tool-khurpi", width: 1200, height: 1200 },
-  { source: "hedge-shears.png", out: "tool-hedge-shears", width: 1200, height: 1200 },
-  { source: "lawn-mower.png", out: "tool-lawn-mower", width: 1200, height: 1200 },
-  { source: "brush-cutter.png", out: "tool-brush-cutter", width: 1200, height: 1200 },
 
   // Solutions (16:10)
   { source: "tool-selection.png", out: "service-tool-selection", width: 1600, height: 1000 },
@@ -177,12 +147,61 @@ async function processBrandMarks() {
  * portrait or panoramic, so cropping them to a common ratio would cut the
  * product in half.
  *
- * Nothing is enlarged. The sources top out around 800px, so the canvas is
- * 800 x 600 and a smaller shot sits centred within it rather than being
- * interpolated up to fill it.
+ * Nothing is enlarged. The older sources top out around 800px, so the canvas
+ * is 800 x 600 and a smaller shot sits centred within it rather than being
+ * interpolated up to fill it. Several of those older shots carry a thin green
+ * frame from the old site's template; `trim` takes the frame off, and leaves a
+ * shot that has no frame alone apart from its white margin.
+ *
+ * The map the site reads, `data/productGallery.ts`, is written here from what
+ * landed, so the two can never disagree. At most eight shots per product.
  */
 const PRODUCT_PHOTO_DIR = "products";
 const PRODUCT_PHOTO = { width: 800, height: 600 };
+const PRODUCT_GALLERY_FILE = "data/productGallery.ts";
+const PRODUCT_GALLERY_CAP = 8;
+
+function titleFromSlug(slug) {
+  return slug
+    .split("-")
+    .map((word) => (word === "and" ? word : word[0].toUpperCase() + word.slice(1)))
+    .join(" ");
+}
+
+async function writeProductGallery(sets) {
+  const lines = [
+    "import type { ImageAsset } from \"@/types/content\";",
+    "",
+    "/**",
+    " * Product photographs from the client's own sites, by product slug.",
+    " *",
+    " * **Generated by `npm run images`.** Do not hand-edit: drop photographs into",
+    " * `gardening images/products/<slug>/` and re-run the script, which writes the",
+    " * files into `public/images/products/<slug>/` and this map from what landed.",
+    " *",
+    " * Catalogue shots on a white ground at one ratio, contained rather than",
+    " * cover-cropped. Kept out of `data/productCategories.ts`, which is written by",
+    " * hand, so either file can be regenerated or edited without touching the other.",
+    " *",
+    " * The alt text names the product and the position in the set, which is true",
+    " * but thin, and is still waiting for a pass by someone who has looked at them.",
+    " */",
+    "export const productGallery: Record<string, readonly ImageAsset[]> = {",
+  ];
+  for (const [slug, count] of sets) {
+    const title = titleFromSlug(slug);
+    lines.push(`  "${slug}": [`);
+    for (let index = 1; index <= Math.min(count, PRODUCT_GALLERY_CAP); index++) {
+      const n = String(index).padStart(2, "0");
+      lines.push(
+        `    { src: "/${OUT_DIR.replace(/^public\//, "")}/${PRODUCT_PHOTO_DIR}/${slug}/${n}.webp", alt: "${title}, catalogue photograph ${index}" },`,
+      );
+    }
+    lines.push("  ],");
+  }
+  lines.push("};", "");
+  await writeFile(PRODUCT_GALLERY_FILE, lines.join("\n"));
+}
 
 async function processProductPhotos() {
   const sourceRoot = join(SOURCE_DIR, PRODUCT_PHOTO_DIR);
@@ -194,6 +213,8 @@ async function processProductPhotos() {
   }
 
   let count = 0;
+  /** @type {[string, number][]} */
+  const sets = [];
   for (const entry of slugs) {
     if (!entry.isDirectory()) continue;
 
@@ -207,6 +228,7 @@ async function processProductPhotos() {
     for (let index = 0; index < files.length; index++) {
       const out = join(to, String(index + 1).padStart(2, "0") + ".webp");
       await sharp(join(from, files[index]))
+        .trim({ threshold: 40 })
         .resize({
           width: PRODUCT_PHOTO.width,
           height: PRODUCT_PHOTO.height,
@@ -219,9 +241,11 @@ async function processProductPhotos() {
       count += 1;
     }
 
+    sets.push([entry.name, files.length]);
     console.log(`${(PRODUCT_PHOTO_DIR + "/" + entry.name).padEnd(46)} ${String(files.length).padStart(3)} photographs`);
   }
 
+  if (sets.length > 0) await writeProductGallery(sets);
   return count;
 }
 

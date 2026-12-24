@@ -3,7 +3,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import { Inter, Manrope } from "next/font/google";
 
-import { CustomCursor } from "@/components/cursor/CustomCursor";
 import { FloatingActions } from "@/components/floating-actions/FloatingActions";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -146,7 +145,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh bg-canvas font-body text-body">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-brand focus:px-4 focus:py-3 focus:font-body focus:text-[0.875rem] focus:font-semibold focus:text-on-brand"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:bg-brand focus:px-4 focus:py-3 focus:font-body focus:text-[0.9375rem] focus:font-semibold focus:text-on-brand"
         >
           Skip to main content
         </a>
@@ -167,7 +166,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </MotionProvider>
 
         <Preloader />
-        <CustomCursor />
 
         {/* Vercel's two measurement components. Speed Insights reports real
             Core Web Vitals from real visits; Web Analytics counts page views,
