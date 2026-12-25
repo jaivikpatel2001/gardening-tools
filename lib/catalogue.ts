@@ -79,7 +79,7 @@ function leadPhoto(category: ProductCategory): ImageAsset | undefined {
 }
 
 /**
- * The Home page tiles for one group: every top-level product in it, each with
+ * The tiles of the Home category rail for one group: every top-level product in it, each with
  * the catalogue photograph `data/home.ts` picks for it. A product with no
  * photograph is still listed, without an image, because the tile grid is the
  * range and the range does not shrink to fit the photography.
@@ -87,9 +87,7 @@ function leadPhoto(category: ProductCategory): ImageAsset | undefined {
 export function getProductTiles(group: ProductGroupId): ProductTile[] {
   return getCategoriesInGroup(group).map((category) => {
     const image = leadPhoto(category);
-    if (!image) return { category };
-    const altImage = secondShot(category.slug, image);
-    return altImage ? { category, image, altImage } : { category, image };
+    return image ? { category, image } : { category };
   });
 }
 

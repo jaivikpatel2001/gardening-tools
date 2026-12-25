@@ -22,14 +22,14 @@ The Home page runs, in this order and no other: Hero, Quality Tools, Products (h
 
 The client found the site too white and short of brand identity, but does not want green backgrounds everywhere. The balance is white, grey, near-black and the brand green, used like this:
 
-- **Surfaces alternate** down the Home page and are set in `app/page.tsx` through each section's `tone`: white for product sections, light grey (`elevated`) for informational ones, and the pale green `tint` (`--surface-tint`, a tint of the brand green, never the green itself) for the two feature sections (quality tools, what we offer). **No black or near-black section on Home**: the machinery was set on the `ink` band and the client rejected it on 25 December 2026 ("do anything except black background"). Neighbours never share a surface; the section above the footer is never a deep band.
+- **Surfaces alternate** down the Home page and are set in `app/page.tsx` through each section's `tone`: white for product sections, light grey (`elevated`) for informational ones, and the pale green `tint` (`--surface-tint`, a tint of the brand green, never the green itself) for one feature section (what we offer; quality tools went to light grey in the 25 December redesign, whose brief keeps white dominant). **No black or near-black section on Home**: the machinery was set on the `ink` band and the client rejected it on 25 December 2026 ("do anything except black background"). Neighbours never share a surface; the section above the footer is never a deep band.
 - **One green phrase per heading.** Section headings are black with one phrase in brand green, named as `accent` beside the copy in `data/` and rendered by `components/ui/Accent.tsx`, which splits the heading string. Never set a whole heading, or a paragraph, in green. On a dark band the phrase uses `on-band-accent`.
 - **Eyebrows are green** (`brand-soft`, with a green rule), supporting copy is grey, body copy is grey-black.
 - **Icons sit on pale green discs** (`bg-surface-tint text-brand`): the quality points, the feature band, the solution cards, the contact channels. Line icons from lucide at 1.6 stroke, never illustrations.
 - **The header is two levels:** a slim deep-green information bar (`TopBar`: the two mobiles, the email, the tagline, Bulk Enquiry and WhatsApp when configured) over the white navigation bar. The bar folds away on scroll. Nav underlines and the CTA are brand green. Enquiry links in the header resolve to the Contact page when it is released and to the Home contact section until then.
 - **The type scale is one point up** across every token in `globals.css` (the December 2026 instruction); do not take it back down.
 
-Testimonials are real reviews reproduced from kamleshlawnmower.com, named and labelled "Verified buyer review". Never write one.
+Testimonials are real reviews reproduced from kamleshlawnmower.com, named and labelled "Verified Buyer Review". Never write one.
 
 ## Pages, and what they are called
 
@@ -100,8 +100,9 @@ components/
   layout/       Header, TopBar, Footer, MobileMenu, ProductsMenu, ThemeToggle, Logo
   sections/     reusable section shells: CollectionSection, PageHero,
                 Breadcrumbs, CtaBand, HighlightsBand, BrandWall
-  home/         CinematicHero, HeroVideo, CategoryRail, QualityTools, ProductShowcase,
-                AboutSection, FeatureBand, collections (SolutionsPreview,
+  home/         CinematicHero, HeroVideo, CategoryRail, QualityTools, ProductShowcase
+                (HandToolsShowcase, MachineryShowcase), AboutSection, FeatureBand,
+                FeatureCard, LeafSprig, collections (SolutionsPreview,
                 Testimonials), ContactSection
   about/        About page sections (one file)
   clients/      Clients page sections (one file)
@@ -125,7 +126,7 @@ lib/            cn, seo, routes, catalogue, highlights, media, whatsapp, social,
                 visibility (page flags), page-guard (route enforcement)
 proxy.ts        edge-level enforcement of page visibility
 types/          shared content domain types
-scripts/        process-images.mjs, generate-icons.mjs
+scripts/        process-images.mjs, generate-icons.mjs, compose-showcase.py (Home artwork)
 public/images/  generated output, never hand-edited
 public/icons/   generated output, never hand-edited
 ```
@@ -164,7 +165,7 @@ The site presents one complete range in two groups: **traditional and hand tools
 - Every category must have a genuine gardening or landscaping use, and must be something the client actually sells. Never add categories to pad the count.
 - **Never invent a product.** No product name, model, model number, SKU, variant, measurement, capacity or specification that the client has not supplied. A category's `features` and `applications` describe the category; they are not a data sheet. Where a real number is needed, derive it from the catalogue (`getRangeCounts`), never type it.
 - An Indian tool carries a `localName` alongside its English `name`, rendered as "Khurpi (hand hoe and weeder)".
-- **Product imagery is the client's own, only.** Every product photograph on the site is one of their catalogue shots from `gardening images/products/<slug>/`, listed in the generated `data/productGallery.ts`. The AI-generated `product-<slug>` lead images were withdrawn on the client's instruction on 24 December 2026, their slots removed from `scripts/process-images.mjs`, and `ProductCategory` no longer has an `image` field: `leadPhoto` in `lib/catalogue.ts` picks the card photograph from the gallery (through `showcasePhotos` in `data/home.ts`), and the detail page gallery is the client's shots alone. Never generate a product image under any name. A product with no photograph renders a typographic card rather than a placeholder image.
+- **Product imagery is the client's own, only.** Every product photograph on the site is one of their catalogue shots from `gardening images/products/<slug>/`, listed in the generated `data/productGallery.ts`. The AI-generated `product-<slug>` lead images were withdrawn on the client's instruction on 24 December 2026, their slots removed from `scripts/process-images.mjs`, and `ProductCategory` no longer has an `image` field: `leadPhoto` in `lib/catalogue.ts` picks the card photograph from the gallery (through `showcasePhotos` in `data/home.ts`), and the detail page gallery is the client's shots alone. Never generate a product image under any name. The Home grids show those same photographs through `data/showcase.ts`: cut out and set on plain white by `scripts/compose-showcase.py`, never on a garden or foliage background, which the client rejected on 25 December 2026 (the lawn strip behind the machinery heading is the one exception, from their reference). Pesticides and fertilisers have no photograph, so their Home card shows its icon. On the Products page a product with no photograph renders a typographic card rather than a placeholder image.
 
 ## Page visibility (production release switchboard)
 
@@ -208,7 +209,7 @@ jivagreens.com is the **client's own site**: its facts, product names and termin
 - **Never commit** API keys, passwords, SMTP credentials, private tokens or production secrets, and never put a secret in a `NEXT_PUBLIC_` variable.
 - `NEXT_PUBLIC_APP_ENV` must be `production` on the live deployment. Any other value, including unset, makes every page `noindex` and robots.txt disallow-all. This is deliberate, so staging can never be indexed.
 - The WhatsApp number comes only from `NEXT_PUBLIC_WHATSAPP_NUMBER`. The floating button renders nothing until it is set.
-- The enquiry form delivers through **FormSubmit** (`https://formsubmit.co/ajax/<target>`), addressed by `NEXT_PUBLIC_FORMSUBMIT_EMAIL`, which holds either the recipient address or, preferably, the FormSubmit token: the value is inlined into the bundle, and the token keeps the address off the page. There is no route, no server action and no SMTP credential. **Never show a success message for a submission that did not leave the browser:** the form says "sent" only when the service accepted it, offers the mail, phone and WhatsApp routes when it refuses, and says delivery is not connected when the variable is unset. Fields are declared in `data/contact.ts` so a future backend can validate against the same list; if delivery moves, only `onSubmit` changes.
+- The enquiry form delivers through **FormSubmit** (`https://formsubmit.co/ajax/<target>`), addressed by `NEXT_PUBLIC_FORMSUBMIT_EMAIL`, which holds either the recipient address or, preferably, the FormSubmit token: the value is inlined into the bundle, and the token keeps the address off the page. There is no route, no server action and no SMTP credential. **Never show a success message for a submission that did not leave the browser:** the form says "sent" only when the service accepted it, offers the mail, phone and WhatsApp routes when it refuses, and says delivery is not connected when the variable is unset. FormSubmit answers 200 even when it refuses, so `success` in the body decides, not the status code. Fields are declared in `data/contact.ts` so a future backend can validate against the same list; if delivery moves, only `onSubmit` changes.
 
 ## Visual system rules
 
@@ -217,7 +218,7 @@ jivagreens.com is the **client's own site**: its facts, product names and termin
 - **Type on photographs** sits on `scrim-caption` (caption blocks) or `photo-chip` (short corner labels), never as bare white text on an unscrimmed image. Keep photographs out from under the transparent header.
 - **Colour on bands.** Green on a deep band uses `on-band-accent`, never `brand-soft`. `muted-soft` is for rules, icons and disabled states, never text. The pale green `tint` surface is for feature sections only, never for a product grid or the section above the footer.
 - **One product card.** `components/cards/ProductCard.tsx` is the card on Home and on the Products page; the two call sites map their rows onto its props. On hover it crossfades to `altImage`, a second genuine photograph of the same range chosen by `secondShot` in `lib/catalogue.ts`, or eases the one photograph in slightly where there is no second. Never fake a second angle, and never put hover behaviour on the card body: the photograph moves, the border and shadow change, nothing lifts.
-- **Home product tiles follow the category photo rule.** `showcasePhotos` in `data/home.ts` picks one real catalogue photograph per top-level product from the generated `data/productGallery.ts`; a product with no photograph renders a typographic tile. Never point a tile at an AI-generated image.
+- **Home product tiles come from `data/showcase.ts`**, one image and one line icon per top-level product (see the product imagery rule above). `showcasePhotos` in `data/home.ts` still picks the catalogue shot for the Products page and the category rail. Never point a tile at an AI-generated image of a product.
 - **Restraint is the brief.** The client asked for no gradients, no decorative UI, no hover lifts and no excessive animation. Neutrals are grey and black; green is for actions, icons, eyebrows, one phrase per heading and the two tint surfaces (see the colour balance section above). Cards move by border and shadow, never by translate or scale.
 
 ## Images
@@ -228,7 +229,7 @@ Follow `resources/image-generation.md` exactly. Slots, filenames, dimensions, ra
 
 **No text, signage, logos or printed slogans inside any photograph.** Several slots sit behind live headings.
 
-**No decorative botanical line-art.** Outline leaves and sprigs behind content were removed in review as unconvincing. Organic detail comes from photography, and any future botanical accent must look real. The 404 scene is a self-contained illustration and the one exception.
+**No decorative botanical line-art.** Outline leaves and sprigs behind content were removed in review as unconvincing. Organic detail comes from photography. The one botanical accent is `LeafSprig`, a photographed bay sprig in one corner of a few Home sections, from the client's December 2026 references. The 404 scene is a self-contained illustration and the one exception.
 
 ## Brand assets and icons
 
@@ -237,7 +238,7 @@ Follow `resources/image-generation.md` exactly. Slots, filenames, dimensions, ra
 - `npm run icons` regenerates `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` and `public/icons/*`. Never hand-edit those outputs.
 - Next.js emits the icon `<link>` tags from the `app/` files. Never add `metadata.icons` as well; it would duplicate them.
 - The share image is `public/images/og-home.jpg`, JPEG on purpose, referenced once through `lib/seo.ts`.
-- **Third-party brand marks** (the six makers on the Home brand wall and the Clients page: Kamlesh Lawn Mowers, STIHL, Stanley Black & Decker, Black+Decker, DeWalt, Cub Cadet, from the logo files the client sent on 23 December 2026) live in `gardening images/clients/` and are copied **byte for byte** into `public/images/clients/` by `npm run images`: no resize, no re-encode, no crop, no trim. The wall serves them `unoptimized` on a white cell, contained and in their own colours. Never recolour, greyscale, redraw or crop somebody else's trademark. They are brands the business **stocks**, never described as customers. **Open the file before naming it.** Five of the six were saved under each other's names on 23 December 2026 and the alt text was wrong for hours before anyone looked; the brand orbit, which labels each mark, is what caught it.
+- **Third-party brand marks** (the six makers on the Home brand wall and the Clients page: Kamlesh Lawn Mowers, STIHL, Stanley Black & Decker, Black+Decker, DeWalt, Cub Cadet, from the logo files the client sent on 23 December 2026) live in `gardening images/clients/` and are copied **byte for byte** into `public/images/clients/` by `npm run images`: no resize, no re-encode, no crop, no trim. The wall serves them `unoptimized` on one white strip, contained and in their own colours. The client's mock-ups print "Kuramax" for the first mark; there is no such brand, it is a garbled Kamlesh. Never recolour, greyscale, redraw or crop somebody else's trademark. They are brands the business **stocks**, never described as customers. **Open the file before naming it.** Five of the six were saved under each other's names on 23 December 2026 and the alt text was wrong for hours before anyone looked; the brand orbit, which labels each mark, is what caught it.
 
 ## Interaction layer
 

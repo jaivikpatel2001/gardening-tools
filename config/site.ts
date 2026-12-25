@@ -38,11 +38,12 @@ export const site = {
      * The two mobile numbers the client supplied on 23 December 2026, which
      * replace both landlines the old site carried. The client asked for these
      * and only these; the first is the one quoted wherever a single number is
-     * shown (JSON-LD, the mobile sheet, the enquiry form).
+     * shown (JSON-LD, the mobile sheet, the enquiry form). The departments are
+     * from the client's brief of 25 December 2026.
      */
     phones: [
-      { number: "+91 98259 38387", href: "tel:+919825938387" },
-      { number: "+91 98254 87717", href: "tel:+919825487717" },
+      { department: "Sales", number: "+91 98259 38387", href: "tel:+919825938387" },
+      { department: "Service", number: "+91 98254 87717", href: "tel:+919825487717" },
     ],
     email: "jivagreen@yahoo.com",
     emailHref: "mailto:jivagreen@yahoo.com",

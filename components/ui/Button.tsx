@@ -3,7 +3,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
-type Variant = "primary" | "secondary" | "on-band" | "inverse" | "soft";
+type Variant = "primary" | "secondary" | "outline" | "on-band" | "inverse" | "soft";
 type Size = "md" | "lg";
 
 // Buttons are UI, so they set in Inter, per the project typography rule.
@@ -17,6 +17,8 @@ const BASE =
 const VARIANT: Record<Variant, string> = {
   primary: "bg-brand text-on-brand hover:bg-brand-hover",
   secondary: "border border-hairline-strong bg-transparent text-ink hover:border-ink",
+  // The brand-coloured secondary: the "see more" action beside a heading.
+  outline: "border border-brand bg-transparent text-brand hover:bg-brand hover:text-on-brand",
   "on-band": "border border-white/55 bg-transparent text-on-band hover:border-white hover:bg-white/10",
   // The primary action on a deep-green band. This is a variant rather than a
   // `className` override because two competing text-colour utilities are

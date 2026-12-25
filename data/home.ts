@@ -1,4 +1,22 @@
-import { BadgeCheck, Headset, LayoutGrid, Tractor, Wrench, Gauge } from "lucide-react";
+import {
+  Building2,
+  CalendarDays,
+  ChartNoAxesColumnIncreasing,
+  Cog,
+  HardHat,
+  Headset,
+  Layers,
+  MapPin,
+  Package,
+  Settings,
+  ShieldCheck,
+  Sprout,
+  Star,
+  Store,
+  Users,
+  Wrench,
+  Drill,
+} from "lucide-react";
 
 import { site } from "@/config/site";
 import { routes } from "@/lib/routes";
@@ -74,14 +92,14 @@ export const aboutContent = {
     "Landscapers, institutes, corporates and individual gardeners buy from the same counter, and the range is specified for the ones who use it every day. Advice on choosing, servicing after the sale and spares for machines bought years ago are part of the offer, not an extra.",
   ],
   facts: [
-    { label: "Company", value: site.legalName },
-    { label: "Trading as", value: site.name },
-    { label: "Established", value: site.founded },
-    { label: "Location", value: `${site.contact.address.area}, ${site.contact.address.locality}` },
-    { label: "Supplies", value: "Garden machinery, hand tools, watering, plant protection" },
-    { label: "Serves", value: "Landscapers, institutes, corporates, societies, home gardeners" },
+    { icon: Building2, label: "Company", value: site.legalName },
+    { icon: Store, label: "Trading as", value: site.name },
+    { icon: CalendarDays, label: "Established", value: site.founded },
+    { icon: MapPin, label: "Location", value: `${site.contact.address.area}, ${site.contact.address.locality}` },
+    { icon: Package, label: "Supplies", value: "Garden machinery, hand tools, watering, plant protection" },
+    { icon: Users, label: "Serves", value: "Landscapers, institutes, corporates, societies, home gardeners" },
   ],
-  cta: { label: "More about the company", href: routes.about },
+  cta: { label: "More About the Company", href: routes.about },
   image: {
     src: "/images/about-mower.webp",
     alt: "A Kamlesh roller type petrol lawn mower with its grass box beside it on a large lawn",
@@ -97,39 +115,39 @@ export const aboutContent = {
 export const featureContent = {
   eyebrow: "Why buy from us",
   heading: `${site.tagline}, from One Counter`,
-  accent: site.tagline,
+  accent: "Gardening",
   body: `What comes with every product supplied by ${site.legalName}, whether it is a khurpi or a petrol roller mower.`,
-  cta: { label: "Talk to us", href: routes.contact },
+  cta: { label: "Talk to Us", href: routes.contact },
   points: [
     {
-      title: "Professional garden machinery",
+      title: "Professional Garden Machinery",
       description: "Kamlesh roller, rotary and manual mowers, with brush cutters, hedge trimmers, chainsaws and blowers for the rest of the grounds.",
-      icon: Tractor,
+      icon: Settings,
     },
     {
-      title: "Quality tools and equipment",
+      title: "Quality Tools and Equipment",
       description: "Chosen for daily commercial work first, which is why the same tools hold up so easily in a terrace garden.",
-      icon: BadgeCheck,
+      icon: ShieldCheck,
     },
     {
-      title: "Reliable performance",
+      title: "Reliable Performance",
       description: "Machines sold here are serviced here, with blades, chains, seals and handles kept in stock for years after the sale.",
-      icon: Gauge,
+      icon: ChartNoAxesColumnIncreasing,
     },
     {
-      title: "Wide product range",
+      title: "Wide Product Range",
       description: "Hand tools, cutting tools, watering, planters, plant protection and garden lighting beside the machinery, every one on its own page.",
-      icon: LayoutGrid,
+      icon: Layers,
     },
     {
-      title: "Professional support",
+      title: "Professional Support",
       description: "Advice on choosing before the sale and a walk through starting, cutting heights and safety at handover, in person or on the phone.",
       icon: Headset,
     },
     {
-      title: "Trusted brands",
+      title: "Trusted Brands",
       description: "Kamlesh Lawn Mowers, STIHL, Black+Decker, DeWalt and Cub Cadet, supplied with their own spares.",
-      icon: Wrench,
+      icon: Star,
     },
   ] satisfies readonly FeaturePoint[],
 };
@@ -137,7 +155,7 @@ export const featureContent = {
 export const sectionCopy = {
   rail: { label: "Browse the range" },
   products: {
-    eyebrow: "Products",
+    eyebrow: "Our products",
     heading: "Hand Tools and Garden Care",
     accent: "Garden Care",
     body: "Cutting tools, hand tools, watering, planters, plant protection and garden lighting. Every product has its own page.",
@@ -154,24 +172,29 @@ export const sectionCopy = {
     eyebrow: "What we offer",
     heading: "Products, Advice, Spares and Servicing",
     accent: "Spares and Servicing",
-    body: "Four things to ask us for. Each of them ends in a conversation, not a cart.",
+    body: "Five things to ask us for. Each of them adds to a longer working life for your tools.",
+    image: {
+      src: "/images/offer-bench.webp",
+      alt: "Gardening gloves, a potted herb, twine and a brush on a sunlit wooden bench",
+    } satisfies ImageAsset,
   },
   testimonials: {
     eyebrow: "Testimonials",
     heading: "What Customers Say",
     accent: "Customers",
-    body: "Verified buyer reviews, reproduced as written.",
+    body: "Feedback from our customers, partners and dealers.",
   },
   contact: {
-    eyebrow: "Contact",
+    eyebrow: "Get in touch",
     heading: "Call, Message or Send an Enquiry",
     accent: "Send an Enquiry",
-    body: "Say what you are growing, where, and who will be doing the work. Bulk and institutional supply is quoted by enquiry.",
+    body: "Say what you are growing, where, and what tool or service you are looking for. Our team will guide you with the right option.",
   },
 } as const;
 
 /**
- * Which catalogue photograph stands for each product on the Home tiles, as an
+ * Which catalogue photograph stands for each product on the Products page and
+ * in the Home category rail (the Home grids use `data/showcase.ts`), as an
  * index into its set in `data/productGallery.ts` (1-based, matching the file
  * name). Chosen by looking at the photographs: the clearest single shot of the
  * product, on a plain ground where one exists. A product not listed here uses
@@ -197,6 +220,40 @@ export const showcasePhotos: Record<string, { slug?: string; index: number }> = 
   "fountain-nozzles": { index: 6 },
   "garden-solar-lights": { index: 6 },
 };
+
+/**
+ * The five cards under "What we offer", in the client's own words from the
+ * December 2026 brief. The other pages carry the longer `data/solutions.ts`.
+ */
+export const offerPoints: readonly FeaturePoint[] = [
+  {
+    icon: Wrench,
+    title: "Product Selection",
+    description:
+      "Tell us your use, your place and the type you prefer, and we will help you choose from the right options.",
+  },
+  {
+    icon: Sprout,
+    title: "Garden Setup Assistance",
+    description: "Practical help planning layouts, garden care and the right tools for your space and plants.",
+  },
+  {
+    icon: Cog,
+    title: "Care & Maintenance",
+    description:
+      "Demonstrating cleaning, oiling and routine maintenance, plus simple ways to keep your equipment in good condition.",
+  },
+  {
+    icon: HardHat,
+    title: "Professional & Bulk Supply",
+    description: "Kit and tools for landscapers, housing societies, nurseries and larger institutions.",
+  },
+  {
+    icon: Drill,
+    title: "Spares & Servicing",
+    description: "Genuine spares and reliable servicing to keep your machines running smoothly for longer.",
+  },
+];
 
 /**
  * Figures for the highlights band on the About, Products and Clients pages.

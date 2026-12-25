@@ -1,6 +1,8 @@
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
+import { WhatsAppIcon } from "@/components/decor/SocialIcons";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { LeafSprig } from "@/components/home/LeafSprig";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -8,6 +10,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { env } from "@/config/env";
 import { site } from "@/config/site";
 import { sectionCopy } from "@/data/home";
+import { officeMapHref } from "@/lib/maps";
 import { buildWhatsAppHref } from "@/lib/whatsapp";
 
 /**
@@ -23,52 +26,55 @@ export function ContactSection() {
     ? buildWhatsAppHref(env.whatsappNumber, site.whatsapp.defaultMessage)
     : null;
 
+  const { street, area, locality, region } = contact.address;
   const channels = [
-    ...contact.phones.map((phone) => ({ icon: Phone, label: "Mobile", value: phone.number, href: phone.href })),
+    ...contact.phones.map((phone) => ({
+      icon: Phone,
+      label: `Mobile (${phone.department})`,
+      value: phone.number,
+      href: phone.href,
+    })),
     { icon: Mail, label: "Email", value: contact.email, href: contact.emailHref },
-    ...(whatsappHref ? [{ icon: MessageCircle, label: "WhatsApp", value: "Message us", href: whatsappHref }] : []),
+    ...(whatsappHref ? [{ icon: WhatsAppIcon, label: "WhatsApp", value: "Message Us", href: whatsappHref }] : []),
+    { icon: MapPin, label: "Office Address", value: `${street}, ${area}, ${locality}, ${region}`, href: officeMapHref },
   ];
 
   return (
-    <Section id="contact" tone="elevated" labelledBy="contact-heading" className="scroll-mt-28">
-      <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
-        <Reveal>
+    <Section id="contact" tone="elevated" labelledBy="contact-heading" className="scroll-mt-28 overflow-hidden">
+      <LeafSprig corner="bottom-right" />
+      <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-0">
+        <Reveal className="lg:border-r lg:border-hairline-strong lg:pr-12 xl:pr-16">
           <SectionHeading id="contact-heading" eyebrow={copy.eyebrow} title={copy.heading} accent={copy.accent} description={copy.body} />
 
           <ul className="mt-8 flex flex-col">
             {channels.map((channel) => {
               const Icon = channel.icon;
+              const external = channel.href.startsWith("https");
               return (
-                <li key={channel.href} className="border-t border-hairline">
+                <li key={channel.href} className="border-t border-hairline-strong">
                   <a
                     href={channel.href}
-                    className="group flex items-center gap-4 py-4 transition-colors duration-200 hover:text-ink"
+                    {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                    className="group flex items-start gap-5 py-4"
                   >
-                    <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-brand" strokeWidth={1.6} />
+                    <Icon aria-hidden="true" className="mt-2 size-6 shrink-0 text-brand" strokeWidth={1.6} />
                     <span className="min-w-0">
                       <span className="block text-caption text-muted">{channel.label}</span>
-                      <span className="block text-body-md font-semibold text-ink">{channel.value}</span>
+                      <span className="block break-words text-body-md font-semibold text-ink transition-colors duration-200 group-hover:text-brand">
+                        {channel.value}
+                      </span>
                     </span>
                   </a>
                 </li>
               );
             })}
-            <li className="flex items-start gap-4 border-y border-hairline py-4">
-              <MapPin aria-hidden="true" className="mt-1 h-[18px] w-[18px] shrink-0 text-brand" strokeWidth={1.6} />
-              <span>
-                <span className="block text-caption text-muted">Address</span>
-                <address className="mt-0.5 text-body-md not-italic text-ink">
-                  {contact.address.street}, {contact.address.area}
-                  <br />
-                  {contact.address.locality}, {contact.address.region}
-                </address>
-              </span>
-            </li>
           </ul>
         </Reveal>
 
-        <Reveal delay={0.06} className="rounded-lg border border-hairline bg-surface p-6 sm:p-8">
-          <EnquiryForm />
+        <Reveal delay={0.06} className="lg:pl-12 xl:pl-16">
+          <div className="rounded-2xl border border-hairline bg-surface p-5 shadow-card sm:p-8 lg:p-10">
+            <EnquiryForm />
+          </div>
         </Reveal>
       </Container>
     </Section>

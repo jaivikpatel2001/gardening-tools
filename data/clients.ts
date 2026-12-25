@@ -47,6 +47,7 @@ export const brandMarks: readonly BrandMark[] = [
     name: "Kamlesh Lawn Mowers",
     note: "Roller, rotary and wheel-type lawn mowers",
     image: { src: "/images/clients/kamlesh-lawn-mowers.jpg", alt: "Logo of Kamlesh Lawn Mowers" },
+    padded: true,
   },
   {
     name: "STIHL",
@@ -57,6 +58,7 @@ export const brandMarks: readonly BrandMark[] = [
     name: "Stanley Black & Decker",
     note: "The group behind Black+Decker and DeWalt",
     image: { src: "/images/clients/stanley-black-and-decker.jpg", alt: "Logo of Stanley Black & Decker" },
+    padded: true,
   },
   {
     name: "Black+Decker",
@@ -76,10 +78,10 @@ export const brandMarks: readonly BrandMark[] = [
 ];
 
 export const brandWall = {
-  eyebrow: "Brands",
+  eyebrow: "Our brands",
   heading: "The Brands We Stock and Service",
   accent: "Stock and Service",
-  body: "Equipment from the makers below, supplied with their spares, which is the part that matters on the day something breaks.",
+  body: "A curated selection of trusted brands for professional and home gardening needs.",
 };
 
 export const industries: readonly Industry[] = [

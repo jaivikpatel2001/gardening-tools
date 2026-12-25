@@ -26,8 +26,6 @@ import { cn } from "@/lib/cn";
 const COLUMN_CLASS = {
   3: "sm:grid-cols-2 lg:grid-cols-3",
   4: "sm:grid-cols-2 lg:grid-cols-4",
-  /** Compact product tiles: two across on a phone, three on a tablet, five on a desktop. */
-  5: "grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4",
 } as const;
 
 const GAP_CLASS = {
@@ -128,7 +126,7 @@ export function CollectionSection<T>({
         <Reveal
           as="ul"
           stagger={stagger}
-          className={cn("mt-12", layout.list, COLUMN_CLASS[columns], columns !== 5 && GAP_CLASS[gap])}
+          className={cn("mt-12", layout.list, COLUMN_CLASS[columns], GAP_CLASS[gap])}
         >
           {items.map((item) => (
             <li key={getKey(item)} className={layout.item}>

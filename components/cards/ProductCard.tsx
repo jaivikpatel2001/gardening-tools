@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
@@ -11,6 +12,8 @@ interface ProductCardProps {
   description: string;
   /** The group the product belongs to, set small above the title. */
   eyebrow?: string;
+  /** A line mark set beside the title, in brand green. */
+  icon?: LucideIcon;
   image?: ImageAsset;
   /**
    * A second genuine photograph of the same range. On a hover-capable device
@@ -18,7 +21,7 @@ interface ProductCardProps {
    * eases in a little instead. Never a picture of something else.
    */
   altImage?: ImageAsset;
-  /** Catalogue shots are contained on white; scenes are covered. */
+  /** Catalogue shots are contained on a 4:3 white plate; artwork made for the card fills a 3:2 one. */
   fit?: "contain" | "cover";
   sizes: string;
   /** A short line set as a chip on the photograph, for example "6 product types". */
@@ -33,8 +36,8 @@ const PHOTO =
 /**
  * The one product card, on Home and on the Products page.
  *
- * The whole card is a link. The plate is a fixed 4:3 on pure white in both
- * themes, and a contained photograph is multiplied onto it, so the client's
+ * The whole card is a link. The plate is a fixed ratio on pure white in
+ * both themes, and a contained photograph is multiplied onto it, so the client's
  * catalogue shots, taken on whites and greys that never quite match, all sit
  * on the same ground and the grid reads as one set. On hover the border and
  * the title turn green, and the photograph crossfades
@@ -51,6 +54,7 @@ export function ProductCard({
   title,
   description,
   eyebrow,
+  icon: Icon,
   image,
   altImage,
   fit = "contain",
@@ -66,7 +70,7 @@ export function ProductCard({
       className="group flex h-full w-full flex-col overflow-hidden rounded-lg border border-hairline bg-surface outline-offset-4 transition-[border-color,box-shadow] duration-200 hover:border-brand hover:shadow-hover"
     >
       {image ? (
-        <div className={cn("relative aspect-[4/3] overflow-hidden border-b border-hairline", fit === "contain" ? "bg-white" : "bg-surface-soft")}>
+        <div className={cn("relative overflow-hidden border-b border-hairline bg-white", fit === "contain" ? "aspect-[4/3]" : "aspect-[3/2]")}>
           <Image
             src={image.src}
             alt={image.alt}
@@ -91,14 +95,26 @@ export function ProductCard({
           ) : null}
         </div>
       ) : (
-        <div aria-hidden="true" className="flex aspect-[4/3] flex-col justify-between border-b border-hairline bg-surface-tint p-4">
+        <div
+          aria-hidden="true"
+          className={cn(
+            "flex flex-col justify-between border-b border-hairline p-4",
+            fit === "contain" ? "aspect-[4/3] bg-surface-tint" : "aspect-[3/2]",
+          )}
+        >
           {fallback}
         </div>
       )}
 
       <div className="flex flex-1 flex-col p-4">
         {eyebrow ? <p className="text-eyebrow uppercase text-brand-soft">{eyebrow}</p> : null}
-        <h3 className={cn("text-title-sm text-ink transition-colors duration-200 group-hover:text-brand", eyebrow && "mt-1.5")}>
+        <h3
+          className={cn(
+            "flex items-start gap-2.5 text-title-sm text-ink transition-colors duration-200 group-hover:text-brand",
+            eyebrow && "mt-1.5",
+          )}
+        >
+          {Icon ? <Icon aria-hidden="true" className="mt-px h-[22px] w-[22px] shrink-0 text-brand max-sm:hidden" strokeWidth={1.6} /> : null}
           {title}
         </h3>
         <p className="mt-1 text-caption text-muted">{description}</p>

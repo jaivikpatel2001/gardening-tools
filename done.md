@@ -1746,6 +1746,34 @@ The client asked why the concept pages were missing from the live site: `heroVar
 
 **The card.** `components/cards/ProductCard.tsx`: a 4:3 plate on pure white in both themes, with the contained photograph set `mix-blend-multiply`, so the off-whites and light greys the client's shots were taken on fall into the plate and every card in a grid sits on the same ground. A count chip on the plate ("4 types", counted from the catalogue), the group as a green eyebrow, and a ruled footer with "View product" and an arrow disc that fills brand green on hover while the border and title turn green and the photograph crossfades to its second angle. No lift. The Products page card no longer uses `fit="cover"`, so both grids are the same card on the same plate. Verified at 1440: the two grids read as one set, hover works, `npm run check` clean.
 
-## 2026-12-25, 13:05 IST: five tiles across, no repeated group label
+## 2026-12-25, about 12:38 IST (time corrected): five tiles across, no repeated group label
 
 The client found the cards airy and asked for five a row. `CollectionSection` gained a `columns={5}` layout (two across on a phone, three on a tablet, five from 1128px, with a tighter gap), used by both Home showcases; `ProductCard` lost padding at every level (plate inset 12px, body 16px, description in `caption`, 32px arrow disc) and the home `sizes` hint follows the new widths. The client also pointed out that "Hand Tools & Garden Care" repeated on every card under a heading that already says it, so the Home cards carry no group eyebrow; the Products page keeps it because its grid mixes both groups. Verified at 1440, 768 and 375, no horizontal overflow, `npm run check` clean. The "View product" footer and arrow came off next on the client's instruction: the card is one link already, so the button said it twice.
+
+## 2026-12-25, 12:41 IST: four Home sections rebuilt to the client's reference images
+
+**Brief.** Two reference mock-ups and a written brief for four sections: quality tools, hand tools and garden care, about with why buy from us, and power and garden machinery. Everything else on the page was to stay as it was. The brief and mock-ups call the business "Forge Garden Tools"; the site keeps Jiva Greens and Shree Khodiyar Garden Tools from `config/site.ts`, and the approved copy was kept.
+
+**Layout.** Quality tools: heading left, four numbered cards two by two. Hand tools: outlined "View All Products" button, ten cards five across. About: introduction, portrait photograph and an icon list of facts in three columns. Why buy: heading and button left, six cards right. Machinery: heading beside three machines on a strip of lawn, then the range on a white panel. `FeatureCard` is shared by the two icon grids, `Button` gained an `outline` variant, `ProductCard` an `icon` prop and a 3:2 plate for `fit="cover"`. Quality tools moved from the green tint to light grey, because the brief keeps white dominant.
+
+**Artwork.** The mock-ups show generated products. `scripts/compose-showcase.py` reaches the same look with the client's own photographs: each product is cut out of its catalogue shot (traced outlines plus GrabCut) and set on plain white. A first version stood them on a garden bench; the client rejected any greenery behind a product the same day, so that scene was removed. It needs `opencv-python-headless`, which is not a project dependency. It writes `gardening images/showcase/`, and `npm run images` encodes that into `public/images/showcase/`. The Products page and product pages keep the untouched shots.
+
+**Decisions.** The count badge stays on the hand tool cards only, as in the brief; on the machinery it sat on top of the products. Hover is a slight image zoom, not a lift. The five-column option on `CollectionSection` was removed with its last caller.
+
+**Pending.** A photograph of pesticides and fertilisers: that card shows a leaf icon until one arrives.
+
+## 2026-12-25, 12:58 IST: last four Home sections rebuilt to the client's reference, and the enquiry form repaired
+
+**Brief.** A mock-up and written brief for brands, what we offer, testimonials and contact. Nothing else on Home was to change.
+
+**Layout.** Brands: one white strip, thin rules between marks, three across on a tablet and two on a phone (`BrandWall`, shared with the Clients page). What we offer: heading beside `offer-bench.webp` (our existing garden-accessories scene) fading into the tint, five `FeatureCard`s with the new `stacked` layout, copy in `offerPoints` in `data/home.ts`; the four-item `data/solutions.ts` still serves About, Products and Contact. Testimonials: green quotation mark, rule, bold name. Contact: Sales and Service labels on the two mobiles, address linked to Google Maps through the new `lib/maps.ts`, form in a white card.
+
+**Form.** Email is now required, phone and email are checked by pattern, and the topic list is the client's nine. WhatsApp sits beside the submit button.
+
+**Bug fixed.** The email test in `config/env.ts` had lost its backslashes, so any address containing the letter "s" counted as unset and the form always said delivery was not connected. The form also treated any 200 from FormSubmit as sent; it now reads `success` in the reply. One marked test enquiry was sent and accepted.
+
+**Kept against the mock-up.** Kamlesh, not "Kuramax"; the real phones, email and address; "Five things to ask us for", because there are five cards; the privacy note still names FormSubmit. "Devang Vyas" follows the brief, where the manufacturer's site was transcribed as "Dovyang Vyas".
+
+**Pending.** Confirm the inbox in `NEXT_PUBLIC_FORMSUBMIT_EMAIL`, which is not the address published on the site.
+
+**Afterwards.** The Clients page reviews carried an internal "Placeholder copy" description; on the client's instruction it now reads the Home testimonials line from `sectionCopy`.

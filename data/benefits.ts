@@ -1,4 +1,4 @@
-import { CalendarCheck, Hand, Ruler, ShieldCheck } from "lucide-react";
+import { CalendarCheck, Hand, Layers, ShieldCheck } from "lucide-react";
 
 import type { Benefit } from "@/types/content";
 
@@ -19,7 +19,7 @@ export const benefits: Benefit[] = [
   },
   {
     index: "03",
-    icon: Ruler,
+    icon: Layers,
     title: "Practical Design",
     description:
       "Every blade shape, handle length and edge angle exists because the job asks for it. Nothing is there for decoration.",

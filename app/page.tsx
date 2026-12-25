@@ -4,7 +4,7 @@ import { CinematicHero } from "@/components/home/CinematicHero";
 import { SolutionsPreview, Testimonials } from "@/components/home/collections";
 import { ContactSection } from "@/components/home/ContactSection";
 import { FeatureBand } from "@/components/home/FeatureBand";
-import { ProductShowcase } from "@/components/home/ProductShowcase";
+import { HandToolsShowcase, MachineryShowcase } from "@/components/home/ProductShowcase";
 import { QualityTools } from "@/components/home/QualityTools";
 import { BrandWall } from "@/components/sections/BrandWall";
 
@@ -19,11 +19,11 @@ import { BrandWall } from "@/components/sections/BrandWall";
  *
  *   hero       film on near-black
  *   rail       white
- *   quality    pale green tint
+ *   quality    light grey
  *   products   white
  *   about      light grey
  *   feature    white
- *   machinery  light grey
+ *   machinery  light grey, the range on a white panel
  *   brands     white
  *   offer      pale green tint
  *   reviews    white
@@ -38,11 +38,11 @@ export default function HomePage() {
       <CinematicHero />
       <CategoryRail />
       <QualityTools />
-      <ProductShowcase group="hand" />
+      <HandToolsShowcase />
       <AboutSection />
       <FeatureBand />
-      <ProductShowcase group="machinery" />
-      <BrandWall tone="surface" />
+      <MachineryShowcase />
+      <BrandWall />
       <SolutionsPreview />
       <Testimonials />
       <ContactSection />

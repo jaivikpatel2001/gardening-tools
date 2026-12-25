@@ -192,21 +192,21 @@ A small blocking script in `<head>` reads `localStorage['gt-theme']`, falls back
 
 ## 6. Home page structure
 
-Background rhythm is deliberate: no two adjacent sections share a surface, there is no dark band in the body (the client rejected a near-black machinery section on 25 December 2026), and the brand green appears as two pale tints, in icons, in one phrase per heading and on actions, never as a saturated field. This is the balance the client asked for on 25 December 2026: less plain white, no green-heavy sections.
+Background rhythm is deliberate: no two adjacent sections share a surface, there is no dark band in the body (the client rejected a near-black machinery section on 25 December 2026), and the brand green appears as one pale tint, in icons, in one phrase per heading and on actions, never as a saturated field. This is the balance the client asked for on 25 December 2026: less plain white, no green-heavy sections.
 
 | # | Section | Background | Layout |
 |---|---|---|---|
 | 1 | Hero | brand film on near-black | headline lower left with one green phrase, mower index right |
 | 1a | Category rail | white | every top-level product with its photograph, one row |
-| 2 | Quality tools | pale green tint | heading left, four icon points in a ruled 2x2 grid |
-| 3 | Products (hand tools and garden care) | white | 4-col product cards |
-| 4 | About us | light grey | copy left, portrait photograph and facts table right |
-| 4a | Why buy from us | white | heading left, six icon points in two ruled columns |
-| 5 | Power and garden machinery | light grey | the same product cards |
-| 6 | Brands | white | six maker marks on white cells |
-| 7 | What we offer | pale green tint | 4 solution cards with green icon discs |
-| 8 | Testimonials | white | 4 review cards |
-| 9 | Contact | light grey | channels left, enquiry form right |
+| 2 | Quality tools | light grey | heading left, four numbered icon cards 2x2 |
+| 3 | Products (hand tools and garden care) | white | 5-col product cards, products on white |
+| 4 | About us | light grey | three columns: copy, portrait photograph, icon list of facts |
+| 4a | Why buy from us | white | heading left, six icon cards in two columns |
+| 5 | Power and garden machinery | light grey, cards on a white panel | heading beside three machines on a lawn strip, 5-col product cards |
+| 6 | Brands | white | six maker marks on one white strip, thin rules between |
+| 7 | What we offer | pale green tint | heading beside a planting bench photograph, 5 icon cards |
+| 8 | Testimonials | white | 4 review cards with a green quotation mark |
+| 9 | Contact | light grey | channels left, a rule, enquiry form in a white card right |
 
 Header and footer wrap all of it.
 

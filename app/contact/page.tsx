@@ -24,6 +24,7 @@ import {
   locationSection,
 } from "@/data/contact";
 import { solutions } from "@/data/solutions";
+import { officeMapHref, officeMapQuery } from "@/lib/maps";
 import { enforcePageVisibility } from "@/lib/page-guard";
 import { hasSocialChannels } from "@/lib/social";
 import { routes } from "@/lib/routes";
@@ -61,11 +62,8 @@ export default function ContactPage() {
     ? buildWhatsAppHref(env.whatsappNumber, site.whatsapp.defaultMessage)
     : null;
 
-  const address = `${contact.address.street}, ${contact.address.area}, ${contact.address.locality}, ${contact.address.region}`;
-  const mapQuery = encodeURIComponent(`${site.legalName}, ${address}`);
-  const mapHref = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
   // The keyless embed endpoint: no API key to leak and nothing to configure.
-  const mapEmbedSrc = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+  const mapEmbedSrc = `https://www.google.com/maps?q=${officeMapQuery}&output=embed`;
 
   const channels = [
     ...contact.phones.map((phone, index) => ({
@@ -196,7 +194,7 @@ export default function ContactPage() {
               <p className="mt-6 text-body-sm text-muted">{locationSection.hoursNote}</p>
 
               <a
-                href={mapHref}
+                href={officeMapHref}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-sm border border-hairline-strong px-5 font-body text-[0.9375rem] font-semibold text-brand transition-colors duration-200 hover:border-brand"

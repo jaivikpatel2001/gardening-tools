@@ -191,6 +191,8 @@ export interface Solution {
 export interface BrandMark {
   name: string;
   image: ImageAsset;
+  /** The file carries its own white margin, so it is shown larger to match the rest. */
+  padded?: boolean;
   /** What the maker is known for, one short line for the brand showcase. */
   note: string;
   /** Website, included only once the brand has approved being linked. */
@@ -266,6 +268,4 @@ export interface Testimonial {
 export interface ProductTile {
   category: ProductCategory;
   image?: ImageAsset;
-  /** A second genuine photograph of the range, for the card's hover. */
-  altImage?: ImageAsset;
 }
