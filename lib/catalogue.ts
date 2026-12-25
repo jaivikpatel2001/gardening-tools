@@ -16,7 +16,6 @@ import type {
   ProductCategoryGroup,
   ProductGroupId,
   ProductItem,
-  CataloguePage,
   ProductListRow,
   ProductTile,
 } from "@/types/content";
@@ -105,29 +104,6 @@ function secondShot(slug: string, primary: ImageAsset): ImageAsset | undefined {
     ...getChildren(slug).flatMap((child) => productGallery[child.slug] ?? []),
   ];
   return shots.find((shot) => shot.src !== primary.src);
-}
-
-/**
- * The spreads of the interactive catalogue: every photographed top-level
- * product, machinery first, as plain values for the client-side book.
- */
-export function getCataloguePages(): CataloguePage[] {
-  return [...getProductTiles("machinery"), ...getProductTiles("hand")].flatMap(
-    ({ category, image }) =>
-      image
-        ? [
-            {
-              slug: category.slug,
-              href: routes.productCategory(category.slug),
-              title: category.title,
-              group: getGroupTitle(category.group),
-              description: category.description,
-              features: category.features.slice(0, 3),
-              image,
-            },
-          ]
-        : [],
-  );
 }
 
 /** The product this one is a type of, if any. */

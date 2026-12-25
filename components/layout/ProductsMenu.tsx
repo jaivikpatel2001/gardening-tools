@@ -229,7 +229,7 @@ export function ProductsMenu({
         }}
         onKeyDown={onTriggerKeyDown}
         className={cn(
-          "group/nav relative inline-flex h-11 items-center gap-1 px-2.5 font-body text-[0.9375rem] font-semibold transition-colors duration-200 lg:px-3.5 lg:text-[1rem]",
+          "group/nav relative inline-flex h-11 items-center gap-1 px-2.5 font-body text-[1.0625rem] font-semibold transition-colors duration-200 lg:px-3.5 lg:text-[1.125rem]",
           active ? "text-ink" : "text-body hover:text-ink",
         )}
       >
@@ -246,7 +246,7 @@ export function ProductsMenu({
           aria-hidden="true"
           className={cn(
             "absolute inset-x-2.5 bottom-2 h-0.5 origin-left rounded-full transition-transform duration-300 ease-[var(--ease-organic)] lg:inset-x-3.5",
-            "bg-ink",
+            "bg-brand",
             active || open ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100",
           )}
         />
@@ -286,7 +286,7 @@ export function ProductsMenu({
                 <Link
                   href={allHref}
                   onClick={close}
-                  className="flex min-h-9 items-center rounded-sm px-3 font-body text-[0.9375rem] font-semibold text-ink transition-colors duration-200 hover:bg-surface-soft hover:text-brand"
+                  className="flex min-h-9 items-center rounded-sm px-3 font-body text-[1rem] font-semibold text-ink transition-colors duration-200 hover:bg-surface-soft hover:text-brand"
                 >
                   {allLabel}
                 </Link>

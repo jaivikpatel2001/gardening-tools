@@ -7,19 +7,22 @@ import { Logo } from "@/components/layout/Logo";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ProductsMenu } from "@/components/layout/ProductsMenu";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { TopBar } from "@/components/layout/TopBar";
 import { Button } from "@/components/ui/Button";
 import { primaryNav } from "@/data/navigation";
 import { useScrollThreshold } from "@/hooks/useScrollThreshold";
 import { cn } from "@/lib/cn";
 import { routes } from "@/lib/routes";
-import { visibleLinks } from "@/lib/visibility";
+import { isPageVisible, visibleLinks } from "@/lib/visibility";
 import type { ProductMenuLink, SocialChannel } from "@/types/content";
 
 const SCROLL_THRESHOLD = 24;
 
 /**
- * Sticky header. A white bar with a hairline underneath, on every page. Past
- * the scroll threshold it tightens slightly; nothing else about it changes
+ * Sticky two-level header: a slim deep-green information bar over a white
+ * navigation bar with a hairline underneath, on every page. Past the scroll
+ * threshold the information bar folds away and the navigation bar tightens, so
+ * the sticky header gets back to one row; nothing else about it changes
  * between pages: same navigation, same order, same actions.
  *
  * Only `height` and `box-shadow` transition, and the scrolled state re-renders
@@ -45,6 +48,10 @@ export function Header({
   // Product pages share one visibility flag, so filtering the top level is
   // enough: if Products is withdrawn the whole menu goes with it.
   const productItems = visibleLinks(productMenu) as ProductMenuLink[];
+  // The enquiry routes land on the Contact page once it is released, and on
+  // the Home contact section until then, so neither ever points at a 404.
+  const enquiryHref = isPageVisible("contact") ? routes.contact : routes.homeSection("contact");
+  const whatsapp = socialChannels.find((channel) => channel.label === "WhatsApp");
 
   return (
     <header
@@ -53,6 +60,8 @@ export function Header({
         scrolled && "shadow-card",
       )}
     >
+      <TopBar enquiryHref={enquiryHref} whatsapp={whatsapp} collapsed={scrolled} />
+
       <div
         className={cn(
           "container-page flex items-center justify-between gap-6 transition-[height] duration-300 ease-[var(--ease-soft)]",
@@ -90,7 +99,7 @@ export function Header({
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group/nav relative inline-flex h-11 items-center px-2.5 font-body text-[1rem] font-semibold transition-colors duration-200 lg:px-3.5 lg:text-[1.0625rem]",
+                      "group/nav relative inline-flex h-11 items-center px-2.5 font-body text-[1.0625rem] font-semibold transition-colors duration-200 lg:px-3.5 lg:text-[1.125rem]",
                       active ? "text-ink" : "text-body hover:text-ink",
                     )}
                   >
@@ -98,7 +107,7 @@ export function Header({
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "absolute inset-x-2.5 bottom-2 h-0.5 origin-left bg-ink transition-transform duration-300 ease-[var(--ease-soft)] lg:inset-x-3.5",
+                        "absolute inset-x-2.5 bottom-2 h-0.5 origin-left rounded-full bg-brand transition-transform duration-300 ease-[var(--ease-soft)] lg:inset-x-3.5",
                         active ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100",
                       )}
                     />
@@ -115,10 +124,10 @@ export function Header({
               class already sets `inline-flex`, and between two unconditional
               display utilities Tailwind's sort order lets `inline-flex` win. A
               variant is emitted later in the sheet, so it reliably wins. */}
-          <Button href={routes.contact} className="max-lg:hidden">
+          <Button href={enquiryHref} className="max-lg:hidden">
             Get in Touch
           </Button>
-          <MobileMenu productMenu={productItems} socialChannels={socialChannels} />
+          <MobileMenu productMenu={productItems} socialChannels={socialChannels} enquiryHref={enquiryHref} />
         </div>
       </div>
     </header>

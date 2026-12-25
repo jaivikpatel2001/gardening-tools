@@ -28,8 +28,8 @@ const VARIANT: Record<Variant, string> = {
 
 const SIZE: Record<Size, string> = {
   // 44px minimum touch target, per the design system.
-  md: "min-h-11 px-5 text-[1rem] font-semibold",
-  lg: "min-h-12 px-6 text-[1.0625rem] font-semibold",
+  md: "min-h-11 px-5 text-[1.0625rem] font-semibold",
+  lg: "min-h-12 px-6 text-[1.125rem] font-semibold",
 };
 
 interface CommonProps {

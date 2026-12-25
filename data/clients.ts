@@ -75,21 +75,10 @@ export const brandMarks: readonly BrandMark[] = [
   },
 ];
 
-/**
- * The brand showcase on `/variant6` and Home: the JIVA lockup at the centre,
- * the six makers in orbit around it. `note` on each mark is the line shown on
- * hover and read out with the link.
- */
-export const brandOrbit = {
-  eyebrow: "Brands",
-  heading: "One Counter, Six Makers",
-  body: "The makers whose machines and tools the business stocks and services, around the one name they are all supplied under.",
-  hint: "Hover a mark to see the maker. Every one links to the brands we carry.",
-};
-
 export const brandWall = {
   eyebrow: "Brands",
   heading: "The Brands We Stock and Service",
+  accent: "Stock and Service",
   body: "Equipment from the makers below, supplied with their spares, which is the part that matters on the day something breaks.",
 };
 

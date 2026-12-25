@@ -34,10 +34,13 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 export function MobileMenu({
   productMenu,
   socialChannels,
+  enquiryHref,
 }: {
   productMenu: readonly ProductMenuLink[];
   /** Resolved on the server, like `productMenu`. Empty until a channel exists. */
   socialChannels: readonly SocialChannel[];
+  /** The Contact page, or the Home contact section until that page is released. */
+  enquiryHref: string;
 }) {
   const [open, setOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -264,7 +267,7 @@ export function MobileMenu({
               </nav>
 
               <div className="border-t border-hairline-soft px-5 py-5">
-                <Button href={routes.contact} size="lg" className="w-full">
+                <Button href={enquiryHref} size="lg" className="w-full">
                   Get in Touch
                 </Button>
                 <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">

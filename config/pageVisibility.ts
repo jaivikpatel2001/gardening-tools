@@ -14,7 +14,7 @@
  * for that rule and `.env.example` for the environment switch.
  */
 
-export const PAGE_KEYS = ["home", "about", "products", "clients", "contact", "heroVariants"] as const;
+export const PAGE_KEYS = ["home", "about", "products", "clients", "contact"] as const;
 
 export type PageKey = (typeof PAGE_KEYS)[number];
 
@@ -22,11 +22,6 @@ export type PageKey = (typeof PAGE_KEYS)[number];
  * Release state for each page.
  *
  * `products` covers the listing and every `/products/[slug]` detail page.
- * `heroVariants` covers the concept review pages `/variant1` to `/variant6`.
- * They exist for the client to compare, stay `noindex` and out of the sitemap
- * and navigation, and are on in production only for the length of a review:
- * switched on 24 December 2026 at the client's request, to be switched off
- * once a concept is chosen.
  */
 export const pageVisibility: Record<PageKey, boolean> = {
   home: true,
@@ -34,5 +29,4 @@ export const pageVisibility: Record<PageKey, boolean> = {
   products: false,
   clients: false,
   contact: false,
-  heroVariants: true,
 };

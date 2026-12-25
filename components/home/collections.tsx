@@ -8,7 +8,8 @@ import { testimonials } from "@/data/testimonials";
 /**
  * The two collection-backed Home sections that are plain grids of cards: what
  * we offer, and what customers say. Thin bindings of copy, data and card to
- * the shared `CollectionSection`.
+ * the shared `CollectionSection`. The offer sits on the pale green tint, the
+ * reviews on white, so neither shares a surface with its neighbour.
  */
 
 export function SolutionsPreview() {
@@ -16,9 +17,10 @@ export function SolutionsPreview() {
   return (
     <CollectionSection
       id="solutions"
-      tone="elevated"
+      tone="tint"
       eyebrow={copy.eyebrow}
       heading={copy.heading}
+      accent={copy.accent}
       description={copy.body}
       items={solutions}
       getKey={(solution) => solution.slug}
@@ -37,6 +39,7 @@ export function Testimonials() {
       tone="surface"
       eyebrow={copy.eyebrow}
       heading={copy.heading}
+      accent={copy.accent}
       description={copy.body}
       items={testimonials}
       getKey={(testimonial) => testimonial.name}

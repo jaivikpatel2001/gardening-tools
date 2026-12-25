@@ -30,10 +30,10 @@ export function ContactSection() {
   ];
 
   return (
-    <Section id="contact" tone="elevated" labelledBy="contact-heading" className="scroll-mt-16">
+    <Section id="contact" tone="elevated" labelledBy="contact-heading" className="scroll-mt-28">
       <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-16">
         <Reveal>
-          <SectionHeading id="contact-heading" eyebrow={copy.eyebrow} title={copy.heading} description={copy.body} />
+          <SectionHeading id="contact-heading" eyebrow={copy.eyebrow} title={copy.heading} accent={copy.accent} description={copy.body} />
 
           <ul className="mt-8 flex flex-col">
             {channels.map((channel) => {
@@ -44,7 +44,7 @@ export function ContactSection() {
                     href={channel.href}
                     className="group flex items-center gap-4 py-4 transition-colors duration-200 hover:text-ink"
                   >
-                    <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-muted" strokeWidth={1.6} />
+                    <Icon aria-hidden="true" className="h-[18px] w-[18px] shrink-0 text-brand" strokeWidth={1.6} />
                     <span className="min-w-0">
                       <span className="block text-caption text-muted">{channel.label}</span>
                       <span className="block text-body-md font-semibold text-ink">{channel.value}</span>
@@ -54,7 +54,7 @@ export function ContactSection() {
               );
             })}
             <li className="flex items-start gap-4 border-y border-hairline py-4">
-              <MapPin aria-hidden="true" className="mt-1 h-[18px] w-[18px] shrink-0 text-muted" strokeWidth={1.6} />
+              <MapPin aria-hidden="true" className="mt-1 h-[18px] w-[18px] shrink-0 text-brand" strokeWidth={1.6} />
               <span>
                 <span className="block text-caption text-muted">Address</span>
                 <address className="mt-0.5 text-body-md not-italic text-ink">

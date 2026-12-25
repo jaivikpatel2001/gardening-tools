@@ -33,7 +33,7 @@ export function NotFoundView() {
 
   return (
     <section aria-labelledby="not-found-heading" className="relative isolate overflow-hidden bg-canvas">
-      <div className="container-page grid min-h-[min(100svh,900px)] items-center gap-12 pb-20 pt-28 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16 lg:pt-32">
+      <div className="container-page grid min-h-[min(100svh,900px)] items-center gap-12 pb-20 pt-36 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16 lg:pt-40">
         <div className="max-w-xl">
           <div className={styles.enter} style={delay(60)}>
             <Eyebrow>{eyebrow}</Eyebrow>

@@ -10,7 +10,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
       <blockquote className="flex-1 text-body-md text-body">&ldquo;{testimonial.quote}&rdquo;</blockquote>
 
       <figcaption className="mt-6 border-t border-hairline pt-4">
-        <span className="block font-body text-[1.0625rem] font-semibold text-ink">{testimonial.name}</span>
+        <span className="block font-body text-[1.125rem] font-semibold text-ink">{testimonial.name}</span>
         <span className="block text-caption text-muted">{testimonial.source}</span>
       </figcaption>
     </figure>

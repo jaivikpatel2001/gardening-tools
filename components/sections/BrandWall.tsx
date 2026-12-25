@@ -18,13 +18,14 @@ export function BrandWall({ tone = "surface" }: { tone?: "surface" | "elevated" 
   if (brandMarks.length === 0) return null;
 
   return (
-    <Section id="brands" tone={tone} labelledBy="brands-heading">
+    <Section id="brands" tone={tone} labelledBy="brands-heading" className="scroll-mt-28">
       <Container>
         <Reveal className="max-w-2xl">
           <SectionHeading
             id="brands-heading"
             eyebrow={brandWall.eyebrow}
             title={brandWall.heading}
+            accent={brandWall.accent}
             description={brandWall.body}
             tone={tone === "ink" ? "on-band" : "default"}
           />

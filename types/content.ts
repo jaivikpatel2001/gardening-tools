@@ -38,6 +38,18 @@ export interface Benefit {
   index: string;
   title: string;
   description: string;
+  /** A line icon set in brand green beside the index. */
+  icon: LucideIcon;
+}
+
+/**
+ * One point in an icon-led feature band: what the business offers, stated in
+ * a title, a line of copy and a mark. Nothing in it is a figure.
+ */
+export interface FeaturePoint {
+  title: string;
+  description: string;
+  icon: LucideIcon;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -256,32 +268,4 @@ export interface ProductTile {
   image?: ImageAsset;
   /** A second genuine photograph of the range, for the card's hover. */
   altImage?: ImageAsset;
-}
-
-/**
- * One spread of the interactive catalogue on `/variant6`: a photographed
- * product reduced to plain values, because the book is a client component and
- * the catalogue itself never crosses that boundary.
- */
-export interface CataloguePage {
-  slug: string;
-  href: string;
-  title: string;
-  /** The group title, set small above the product name. */
-  group: string;
-  description: string;
-  /** The first few points from the category, never a data sheet. */
-  features: readonly string[];
-  image: ImageAsset;
-}
-
-/** A hero clip cut into frames by `scripts/extract-frames.mjs`. */
-export interface FilmFrames {
-  /** Public folder holding `001.webp` onward. */
-  dir: string;
-  count: number;
-  width: number;
-  height: number;
-  /** The clip itself, for phones and for the looping hero. */
-  video: string;
 }

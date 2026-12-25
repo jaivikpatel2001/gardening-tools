@@ -156,7 +156,6 @@ export function ProductCatalogue({ rows, groups }: ProductCatalogueProps) {
                 eyebrow={row.groupTitle}
                 image={row.image}
                 altImage={row.altImage}
-                fit="cover"
                 sizes="(max-width: 743px) 100vw, (max-width: 1127px) 50vw, 33vw"
                 meta={`${row.itemCount} product ${row.itemCount === 1 ? "type" : "types"}`}
                 fallback={
@@ -167,7 +166,6 @@ export function ProductCatalogue({ rows, groups }: ProductCatalogueProps) {
                     </p>
                   </>
                 }
-                cta="View Products"
               />
             </li>
           ))}
