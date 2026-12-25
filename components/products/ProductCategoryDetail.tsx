@@ -77,7 +77,7 @@ export function ProductCategoryDetail({ category }: { category: ProductCategory 
         tone="warm"
         size="none"
         labelledBy="product-hero-heading"
-        className="pb-16 pt-28 lg:pb-24 lg:pt-36"
+        className="pb-16 pt-36 lg:pb-24 lg:pt-44"
       >
         <Container>
           <Reveal>

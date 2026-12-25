@@ -8,10 +8,10 @@ import type { Highlight } from "@/types/content";
 /**
  * The stats and highlights band, in four different shapes.
  *
- * One component rather than five, because the figures never change between
- * pages: only the way they are set does. Home and the variants each pick a
- * layout, which is what keeps the content identical across every design while
- * the page still looks like its own thing.
+ * One component rather than four, because the figures never change between
+ * pages: only the way they are set does. Each page picks a layout, which is
+ * what keeps the content identical everywhere while the page still looks like
+ * its own thing.
  *
  * `tone="band"` inverts the palette; the layout maps below never set a colour
  * directly, so a tone change cannot leave a figure unreadable.

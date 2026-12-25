@@ -1,42 +1,56 @@
 import Image from "next/image";
 
+import { LeafSprig } from "@/components/home/LeafSprig";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { brandMarks, brandWall } from "@/data/clients";
+import { cn } from "@/lib/cn";
 
 /**
- * The manufacturer brands the business stocks, on Home and on the Clients page.
+ * The manufacturer brands the business stocks, on Home and on the Clients page:
+ * one white strip with a thin rule between marks, folding to three and then
+ * two across.
  *
  * Third-party trademarks, so each mark is placed rather than treated: contained
- * inside its cell at one height, never cropped or stretched, shown in its own
- * colours and on the white ground it was drawn for, in both themes. Renders
- * nothing at all while the list is empty.
+ * at one optical height, never cropped or stretched, shown in its own colours
+ * and on the white ground it was drawn for, in both themes. Renders nothing at
+ * all while the list is empty.
  */
-export function BrandWall({ tone = "surface" }: { tone?: "surface" | "elevated" | "ink" }) {
+export function BrandWall() {
   if (brandMarks.length === 0) return null;
 
   return (
-    <Section id="brands" tone={tone} labelledBy="brands-heading">
+    <Section id="brands" tone="surface" labelledBy="brands-heading" className="scroll-mt-28 overflow-hidden">
+      <LeafSprig corner="top-right" />
       <Container>
-        <Reveal className="max-w-2xl">
+        <Reveal>
           <SectionHeading
             id="brands-heading"
             eyebrow={brandWall.eyebrow}
             title={brandWall.heading}
+            accent={brandWall.accent}
             description={brandWall.body}
-            tone={tone === "ink" ? "on-band" : "default"}
+            className="max-w-lg"
           />
         </Reveal>
 
         <Reveal
           as="ul"
           stagger={0.04}
-          className={tone === "ink" ? "mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-white/10 sm:grid-cols-3 lg:grid-cols-6" : "mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-6"}
+          className="mt-10 grid grid-cols-2 rounded-xl border border-hairline bg-white py-4 shadow-card sm:grid-cols-3 lg:grid-cols-6 lg:py-6"
         >
           {brandMarks.map((mark) => (
-            <li key={mark.name} className="grid h-28 place-items-center bg-white px-6 sm:h-32">
+            <li
+              key={mark.name}
+              className={cn(
+                "relative grid h-28 place-items-center px-4 sm:h-32",
+                // A short rule before every mark that is not first in its row.
+                "before:absolute before:left-0 before:hidden before:h-16 before:w-px before:bg-hairline",
+                "max-sm:even:before:block sm:max-lg:not-[:nth-child(3n+1)]:before:block lg:not-first:before:block",
+              )}
+            >
               {/* Unoptimised on purpose: the supplied marks are small files and
                   re-encoding gains nothing. The exact file the client supplied
                   is what reaches the browser, which is also the right handling
@@ -47,7 +61,11 @@ export function BrandWall({ tone = "surface" }: { tone?: "surface" | "elevated" 
                 width={320}
                 height={160}
                 unoptimized
-                className="h-auto max-h-14 w-auto max-w-[150px] object-contain"
+                className={cn(
+                  "h-auto w-auto object-contain",
+                  // The clip hides a hairline frame at the very edge of the blank margin, never the mark.
+                  mark.padded ? "max-h-28 max-w-full [clip-path:inset(3%)] xl:max-h-32" : "max-h-14 max-w-[min(100%,150px)] xl:max-h-16",
+                )}
               />
             </li>
           ))}

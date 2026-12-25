@@ -192,23 +192,21 @@ A small blocking script in `<head>` reads `localStorage['gt-theme']`, falls back
 
 ## 6. Home page structure
 
-Background rhythm is deliberate: no two adjacent sections share a surface, and deep-green bands are rationed to three so the site never reads as "a generic green website".
+Background rhythm is deliberate: no two adjacent sections share a surface, there is no dark band in the body (the client rejected a near-black machinery section on 25 December 2026), and the brand green appears as one pale tint, in icons, in one phrase per heading and on actions, never as a saturated field. This is the balance the client asked for on 25 December 2026: less plain white, no green-heavy sections.
 
 | # | Section | Background | Layout |
 |---|---|---|---|
-| 1 | Hero | canvas | asymmetric 45/55, image bleeds right |
-| 2 | Trust bar | deep green | 4 cols → 2 on mobile |
-| 3 | About preview | cream | image left, editorial text right |
-| 4 | Tool categories | canvas | 6 cards, 3 → 2 → 1 |
-| 5 | Why choose us | botanical tint | numbered 01–04 list + sticky image |
-| 6 | Featured tools | white | 4 square-image cards |
-| 7 | Gardening solutions | cream light | 4 cards with icon badges |
-| 8 | Highlights | warm | 4 figures counted from the catalogue |
-| 8a | Clients | botanical tint | 6 industry cards with category chips |
-| 9 | Community story | full-bleed photo + scrim | centred white text |
-| 10 | Testimonials | canvas | 3 quiet cards |
-| 11 | Final CTA | deep green | centred, leaf line-art |
-| 12 | Newsletter | sage light | copy left, inline form right |
+| 1 | Hero | brand film on near-black | headline lower left with one green phrase, mower index right |
+| 1a | Category rail | white | every top-level product with its photograph, one row |
+| 2 | Quality tools | light grey | heading left, four numbered icon cards 2x2 |
+| 3 | Products (hand tools and garden care) | white | 5-col product cards, products on white |
+| 4 | About us | light grey | three columns: copy, portrait photograph, icon list of facts |
+| 4a | Why buy from us | white | heading left, six icon cards in two columns |
+| 5 | Power and garden machinery | light grey, cards on a white panel | heading beside three machines on a lawn strip, 5-col product cards |
+| 6 | Brands | white | six maker marks on one white strip, thin rules between |
+| 7 | What we offer | pale green tint | heading beside a planting bench photograph, 5 icon cards |
+| 8 | Testimonials | white | 4 review cards with a green quotation mark |
+| 9 | Contact | light grey | channels left, a rule, enquiry form in a white card right |
 
 Header and footer wrap all of it.
 
@@ -377,7 +375,7 @@ Permanent rules for this codebase.
 
 ## 15. Home design variants (removed)
 
-Five, later six, alternative Home pages were built at `/variant1` to `/variant6` for the client to choose between. On 23 December 2026 the client's redesign brief asked for every variant and every generic layout to be removed, and they were: routes, `components/variants/`, `data/variants/`, `config/variants.ts` and the shared `globals.css` additions. The live Home page is the single design.
+Five, later six, alternative Home pages were built at `/variant1` to `/variant6` for the client to choose between, first as design variants (removed 23 December 2026) and then as concept review pages (`components/concepts/`, the `heroVariants` switchboard key, removed 25 December 2026 once the client chose the base design). The live Home page is the single design, and nothing is to be rebuilt in their place.
 
 ## 16. Page visibility (production release switchboard)
 

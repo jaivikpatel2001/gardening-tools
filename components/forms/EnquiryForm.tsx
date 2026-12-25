@@ -1,8 +1,9 @@
 "use client";
 
-import { CheckCircle2, Info } from "lucide-react";
+import { CheckCircle2, Info, Phone } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 
+import { WhatsAppIcon } from "@/components/decor/SocialIcons";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
 import { Button } from "@/components/ui/Button";
 import { env, formSubmitEndpoint } from "@/config/env";
@@ -96,7 +97,10 @@ export function EnquiryForm() {
         body: JSON.stringify(payload),
       });
 
-      if (!response.ok) throw new Error(`FormSubmit responded ${response.status}`);
+      // FormSubmit answers 200 with `success: "false"` when it refuses, for
+      // example before the address has been activated.
+      const result: { success?: string | boolean } = await response.json();
+      if (!response.ok || String(result.success) !== "true") throw new Error("FormSubmit refused the enquiry");
 
       setStatus("sent");
       form.reset();
@@ -120,9 +124,7 @@ export function EnquiryForm() {
                   <span aria-hidden="true" className="ml-1 text-brand">
                     *
                   </span>
-                ) : (
-                  <span className="ml-1 font-normal text-muted">(optional)</span>
-                )}
+                ) : null}
               </label>
               <input
                 id={id}
@@ -131,7 +133,9 @@ export function EnquiryForm() {
                 required={field.required}
                 autoComplete={field.autoComplete}
                 placeholder={field.placeholder}
-                className="min-h-11 rounded-sm border border-hairline-strong bg-surface px-3.5 font-body text-[1rem] text-ink placeholder:text-muted"
+                pattern={field.pattern}
+                title={field.hint}
+                className="min-h-12 w-full rounded-md border border-hairline-strong bg-surface px-3.5 font-body text-[1rem] text-ink transition-colors duration-200 placeholder:text-muted hover:border-ink focus:border-brand"
               />
             </div>
           );
@@ -146,7 +150,7 @@ export function EnquiryForm() {
           id={`${formId}-interest`}
           name="interest"
           defaultValue=""
-          className="min-h-11 rounded-sm border border-hairline-strong bg-surface px-3 font-body text-[1rem] text-ink"
+          className="min-h-12 w-full rounded-md border border-hairline-strong bg-surface px-3 font-body text-[1rem] text-ink"
         >
           <option value="" disabled>
             {enquiryForm.interestPlaceholder}
@@ -172,7 +176,7 @@ export function EnquiryForm() {
           required
           rows={5}
           placeholder={enquiryForm.messagePlaceholder}
-          className="rounded-sm border border-hairline-strong bg-surface px-3.5 py-3 font-body text-[1rem] text-ink placeholder:text-muted"
+          className="rounded-md border border-hairline-strong bg-surface px-3.5 py-3 font-body text-[1rem] text-ink transition-colors duration-200 placeholder:text-muted hover:border-ink focus:border-brand"
         />
       </div>
 
@@ -195,11 +199,18 @@ export function EnquiryForm() {
           {sending ? enquiryForm.sendingLabel : enquiryForm.submitLabel}
           <ArrowIcon />
         </Button>
+        {/* WhatsApp when its number is configured, the first mobile otherwise. */}
         <a
-          href={site.contact.phones[0].href}
-          className="font-body text-[1rem] font-semibold text-brand transition-colors duration-200 hover:text-brand-hover"
+          href={whatsappHref ?? site.contact.phones[0].href}
+          {...(whatsappHref ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+          className="inline-flex min-h-11 items-center gap-2.5 px-3 font-body text-[1rem] font-semibold text-ink transition-colors duration-200 hover:text-brand"
         >
-          {site.contact.phones[0].number}
+          {whatsappHref ? (
+            <WhatsAppIcon className="size-6 text-brand" />
+          ) : (
+            <Phone aria-hidden="true" className="size-5 text-brand" strokeWidth={1.6} />
+          )}
+          {whatsappHref ? "Chat on WhatsApp" : site.contact.phones[0].number}
         </a>
       </div>
 

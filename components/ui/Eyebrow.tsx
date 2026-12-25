@@ -3,9 +3,10 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * Small uppercase section label, set in grey so that the only green on a page
- * is the action. The short rule to its left is its one flourish: no icons, no
- * pills, no badges.
+ * Small uppercase section label. Set in brand green with a short green rule to
+ * its left, which is the one small place every section carries the brand
+ * colour; the heading beside it stays black with a single green phrase. No
+ * icons, no pills, no badges.
  */
 export function Eyebrow({
   children,
@@ -20,14 +21,11 @@ export function Eyebrow({
     <p
       className={cn(
         "flex items-center gap-2.5 text-eyebrow uppercase",
-        tone === "brand" ? "text-label" : "text-on-band-muted",
+        tone === "brand" ? "text-brand-soft" : "text-on-band-accent",
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn("h-px w-6 shrink-0", tone === "brand" ? "bg-hairline-strong" : "bg-on-band-muted/50")}
-      />
+      <span aria-hidden="true" className="h-px w-6 shrink-0 bg-current" />
       {children}
     </p>
   );

@@ -55,6 +55,9 @@ const SLOTS = [
   { source: "hero-cylinder.jpg", out: "hero-cylinder", width: 1792, height: 1120, position: "centre" },
   { source: "about-mower.jpg", out: "about-mower", width: 600, height: 600 },
 
+  // Home, beside the "What we offer" heading. A planting bench, no product of ours.
+  { source: "garden-accessories.png", out: "offer-bench", width: 1448, height: 760, position: "centre" },
+
   // About
   { source: "about-preview.png", out: "about-preview", width: 1200, height: 1600 },
 
@@ -249,6 +252,30 @@ async function processProductPhotos() {
   return count;
 }
 
+/**
+ * Home page showcase artwork: product tiles, the machinery banner and the leaf
+ * sprig, composed from the client's photographs by `compose-showcase.py` at
+ * their final size. Encoded only: no crop, and the transparent ones stay so.
+ */
+const SHOWCASE_DIR = "showcase";
+
+async function processShowcase() {
+  let files;
+  try {
+    files = (await readdir(join(SOURCE_DIR, SHOWCASE_DIR))).filter((name) => name.endsWith(".png"));
+  } catch {
+    return 0;
+  }
+  await mkdir(join(OUT_DIR, SHOWCASE_DIR), { recursive: true });
+  for (const name of files) {
+    await sharp(join(SOURCE_DIR, SHOWCASE_DIR, name))
+      .webp({ quality: 86 })
+      .toFile(join(OUT_DIR, SHOWCASE_DIR, name.replace(/\.png$/, ".webp")));
+  }
+  console.log(`${(SHOWCASE_DIR + "/").padEnd(30)} ${files.length} showcase images`);
+  return files.length;
+}
+
 function outputName(slot) {
   return `${slot.out}.${slot.format === "jpeg" ? "jpg" : "webp"}`;
 }
@@ -314,6 +341,7 @@ async function run() {
   if (available.has(LOGO.source)) await processLogo();
   await processBrandMarks();
   await processProductPhotos();
+  await processShowcase();
 
   let sourceBytes = 0;
   let outputBytes = 0;

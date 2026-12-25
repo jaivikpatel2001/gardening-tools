@@ -1711,3 +1711,69 @@ The client merged pull request #7 (development into main) at 12:17 and the produ
 ## 2026-12-24, 13:05 IST: concept pages released for review
 
 The client asked why the concept pages were missing from the live site: `heroVariants` was off, as the switchboard intends. Switched on at the client's request so `/variant1` to `/variant6` resolve on jivagreens.vercel.app for the review. They remain `noindex`, out of the sitemap and out of the navigation. The interior pages are still withdrawn in production, so the brochure's product links on concept 6 return 404 on the live site until Products is released. To be switched off again once a concept is chosen.
+
+## 2026-12-25, 12:20 IST: the single design, and the Falcon-inspired refinement
+
+**Brief.** "Final Website Refinement": the client chose the base design, so the six concept review pages go; the site reads as too white and short of brand identity, but must not become green-heavy; study falcontools.com (two-level header, green phrase in headings, icon-led sections, alternating backgrounds) and adapt it; add a slim top information bar; set one phrase per heading in green; raise the type by a point; add an icon-based feature section with content about the actual business; vary the section backgrounds between white, light grey, a soft green tint and one dark band; keep the approved section order and copy.
+
+**Reference study.** falcontools.com was read as markup (the fetch returned no styles): a top bar of social links, the tagline and Blogs / Bulk Enquiry over a logo-and-menu bar; headings black with one green phrase and a grey subheading; a six-tile icon row under the hero; "A legacy you can Measure" stats on light green discs; the GrowSpace band with outline icons; product cards on white. The client's screenshots confirmed the colours. Taken as a visual language, not copied: no social icons (the client publishes none), no stats (no figures have been supplied), no Blogs link (there is no blog).
+
+**Removed.** `app/variant1` to `app/variant6`, `components/concepts/` (the six concepts, `CatalogueBook`, `MowerTypes`), `components/home/FilmTrack.tsx`, `components/sections/BrandOrbit.tsx`, `data/concepts.ts`, `data/heroFilm.ts`, `data/filmFrames.ts`, `scripts/extract-frames.mjs`, `public/images/film/` (7.7 MB of cylinder frames), `types/page-flip.d.ts`, the `page-flip` dependency, the `heroVariants` switchboard key and its path branch, the `CataloguePage` and `FilmFrames` types, `getCataloguePages`, the `brandOrbit` copy, and every concept-only block in `globals.css` (hero scene, film heroes, book, orbit, the unused `hero-grid` utility and `film` variant). The build's route list is the six real pages and nothing else.
+
+**The base, as its own files.** `/` was composed from two concept files; those pieces now live in `components/home/`: `CinematicHero` (the brand film, from concept 1) and `CategoryRail`, with the hero copy and film in `data/home.ts` as `heroContent` and `heroFilm`. The concept-2 applications grid ("Tools for every kind of green space") was not carried over: it is not in the client's approved order and it was the one section that read as Falcon's.
+
+**Header.** `components/layout/TopBar.tsx`, a 36px deep-green bar: the two mobiles and the email left, "JIVA Everything in Gardening" centred with the tagline in the on-band green, Bulk Enquiry and WhatsApp (when configured) right. A phone keeps the first number and Bulk Enquiry. It folds to zero height past the scroll threshold so the sticky header is one bar again. Nav underlines and the CTA are brand green; nav and menu type are a point larger. Enquiry links in the header and the sheet resolve to `/contact` when that page is released and to `/#contact` until then, so nothing in the header points at a production 404. Interior heroes and the 404 gained 32px of top padding for the taller header; section anchors use `scroll-mt-28`.
+
+**Green accents.** `components/ui/Accent.tsx` splits a heading string at the phrase named as `accent` beside the copy in `data/`, and `SectionHeading`, `CollectionSection` and the hero render through it; a phrase that is not found leaves the heading plain. One phrase per heading across Home ("Daily Use", "Garden Care", "Since 1998", "Everything in Gardening", "Lawn Mowers", "Stock and Service", "Spares and Servicing", "Customers", "Send an Enquiry", "Season After Season" on the film). Eyebrows are now `brand-soft` with a green rule; supporting copy is grey. Icons sit on pale green discs in the quality grid, the feature band, the solution cards and the contact channels.
+
+**Type.** Every token in `globals.css` is one point larger at both ends of its clamp (body 17 to 18px, body-sm 15 to 16, caption 14 to 15, eyebrow 13 to 14, display-md 29 to 30 up to 43 to 44, and so on), and the fixed sizes in `Button`, `ArrowLink`, the nav and the testimonial name moved with them.
+
+**Backgrounds.** New `--surface-tint` token (`green-100` in light, `#0f2416` in dark) and a `tint` tone on `Section`; `isDarkTone` lets `CollectionSection` set on-band type on `ink`. The page now runs film / white rail / tint quality / white products / grey about / white feature band / near-black machinery / grey brands / tint offer / white reviews / grey contact. No neighbours share a surface and the section above the footer is grey.
+
+**Feature band.** `components/home/FeatureBand.tsx`, "Everything in Gardening, from One Counter": six ruled points with line icons (professional garden machinery, quality tools and equipment, reliable performance, wide product range, professional support, trusted brands), each written from what the business does and the brands it stocks, with no figure in any of them. `QualityTools` is now the same idiom: the four checks as an icon grid on the tint.
+
+**Verified.** `npm run check` and `npm run build` clean (after clearing a stale `.next/dev` type manifest that still listed the variant routes). In the browser at 1440x900 and 375x812: top bar, folding header, every section in order, the film playing, the mobile sheet, the dark theme on the tint and ink sections, no horizontal overflow, no console errors.
+
+**Pending.**
+- The client's brief calls the business "Kamlesh Lawnmower"; the site stays Jiva Greens / Shree Khodiyar Garden Tools per `config/site.ts`, with Kamlesh as the mower brand it stocks. Confirm that is still right.
+- Nothing is committed yet.
+
+## 2026-12-25, 12:35 IST: uniform product cards
+
+**Brief.** The client asked what the near-black band under the machinery is, and for product cards that look identical and impressive despite catalogue photographs of uneven quality.
+
+**The band.** It was the one dark section the 25 December brief allowed ("black or dark neutral backgrounds for selected premium visual sections"): the machinery range as white plates on a near-black ground. The client's answer was "do anything except black background", so at 12:45 the machinery moved to light grey (`elevated`) and the brand wall beside it to white, keeping neighbours on different surfaces: feature band white, machinery grey, brands white, offer tint, reviews white, contact grey. No section on Home is dark now, and CLAUDE.md records the rule.
+
+**The card.** `components/cards/ProductCard.tsx`: a 4:3 plate on pure white in both themes, with the contained photograph set `mix-blend-multiply`, so the off-whites and light greys the client's shots were taken on fall into the plate and every card in a grid sits on the same ground. A count chip on the plate ("4 types", counted from the catalogue), the group as a green eyebrow, and a ruled footer with "View product" and an arrow disc that fills brand green on hover while the border and title turn green and the photograph crossfades to its second angle. No lift. The Products page card no longer uses `fit="cover"`, so both grids are the same card on the same plate. Verified at 1440: the two grids read as one set, hover works, `npm run check` clean.
+
+## 2026-12-25, about 12:38 IST (time corrected): five tiles across, no repeated group label
+
+The client found the cards airy and asked for five a row. `CollectionSection` gained a `columns={5}` layout (two across on a phone, three on a tablet, five from 1128px, with a tighter gap), used by both Home showcases; `ProductCard` lost padding at every level (plate inset 12px, body 16px, description in `caption`, 32px arrow disc) and the home `sizes` hint follows the new widths. The client also pointed out that "Hand Tools & Garden Care" repeated on every card under a heading that already says it, so the Home cards carry no group eyebrow; the Products page keeps it because its grid mixes both groups. Verified at 1440, 768 and 375, no horizontal overflow, `npm run check` clean. The "View product" footer and arrow came off next on the client's instruction: the card is one link already, so the button said it twice.
+
+## 2026-12-25, 12:41 IST: four Home sections rebuilt to the client's reference images
+
+**Brief.** Two reference mock-ups and a written brief for four sections: quality tools, hand tools and garden care, about with why buy from us, and power and garden machinery. Everything else on the page was to stay as it was. The brief and mock-ups call the business "Forge Garden Tools"; the site keeps Jiva Greens and Shree Khodiyar Garden Tools from `config/site.ts`, and the approved copy was kept.
+
+**Layout.** Quality tools: heading left, four numbered cards two by two. Hand tools: outlined "View All Products" button, ten cards five across. About: introduction, portrait photograph and an icon list of facts in three columns. Why buy: heading and button left, six cards right. Machinery: heading beside three machines on a strip of lawn, then the range on a white panel. `FeatureCard` is shared by the two icon grids, `Button` gained an `outline` variant, `ProductCard` an `icon` prop and a 3:2 plate for `fit="cover"`. Quality tools moved from the green tint to light grey, because the brief keeps white dominant.
+
+**Artwork.** The mock-ups show generated products. `scripts/compose-showcase.py` reaches the same look with the client's own photographs: each product is cut out of its catalogue shot (traced outlines plus GrabCut) and set on plain white. A first version stood them on a garden bench; the client rejected any greenery behind a product the same day, so that scene was removed. It needs `opencv-python-headless`, which is not a project dependency. It writes `gardening images/showcase/`, and `npm run images` encodes that into `public/images/showcase/`. The Products page and product pages keep the untouched shots.
+
+**Decisions.** The count badge stays on the hand tool cards only, as in the brief; on the machinery it sat on top of the products. Hover is a slight image zoom, not a lift. The five-column option on `CollectionSection` was removed with its last caller.
+
+**Pending.** A photograph of pesticides and fertilisers: that card shows a leaf icon until one arrives.
+
+## 2026-12-25, 12:58 IST: last four Home sections rebuilt to the client's reference, and the enquiry form repaired
+
+**Brief.** A mock-up and written brief for brands, what we offer, testimonials and contact. Nothing else on Home was to change.
+
+**Layout.** Brands: one white strip, thin rules between marks, three across on a tablet and two on a phone (`BrandWall`, shared with the Clients page). What we offer: heading beside `offer-bench.webp` (our existing garden-accessories scene) fading into the tint, five `FeatureCard`s with the new `stacked` layout, copy in `offerPoints` in `data/home.ts`; the four-item `data/solutions.ts` still serves About, Products and Contact. Testimonials: green quotation mark, rule, bold name. Contact: Sales and Service labels on the two mobiles, address linked to Google Maps through the new `lib/maps.ts`, form in a white card.
+
+**Form.** Email is now required, phone and email are checked by pattern, and the topic list is the client's nine. WhatsApp sits beside the submit button.
+
+**Bug fixed.** The email test in `config/env.ts` had lost its backslashes, so any address containing the letter "s" counted as unset and the form always said delivery was not connected. The form also treated any 200 from FormSubmit as sent; it now reads `success` in the reply. One marked test enquiry was sent and accepted.
+
+**Kept against the mock-up.** Kamlesh, not "Kuramax"; the real phones, email and address; "Five things to ask us for", because there are five cards; the privacy note still names FormSubmit. "Devang Vyas" follows the brief, where the manufacturer's site was transcribed as "Dovyang Vyas".
+
+**Pending.** Confirm the inbox in `NEXT_PUBLIC_FORMSUBMIT_EMAIL`, which is not the address published on the site.
+
+**Afterwards.** The Clients page reviews carried an internal "Placeholder copy" description; on the client's instruction it now reads the Home testimonials line from `sectionCopy`.

@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { industries, industriesSection, partnershipApproach } from "@/data/clients";
+import { sectionCopy } from "@/data/home";
 import { testimonials } from "@/data/testimonials";
 
 /**
@@ -74,7 +75,7 @@ export function ClientVoices() {
       tone="soft"
       eyebrow="In their words"
       heading="What Customers Say"
-      description="Placeholder copy while the client collects approved quotes. These are written in the voice of real Indian customers, but none of them is a real customer statement yet."
+      description={sectionCopy.testimonials.body}
       items={testimonials}
       getKey={(testimonial) => testimonial.name}
       renderItem={(testimonial) => <TestimonialCard testimonial={testimonial} />}

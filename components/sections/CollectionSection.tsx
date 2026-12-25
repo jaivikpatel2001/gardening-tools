@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
-import { Section } from "@/components/ui/Section";
+import { isDarkTone, Section, type SectionTone } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/cn";
 
@@ -22,8 +22,6 @@ import { cn } from "@/lib/cn";
  * Generic over the item type, so the card component and its data stay strictly
  * typed at the call site.
  */
-
-type Tone = "canvas" | "surface" | "warm" | "elevated" | "soft";
 
 const COLUMN_CLASS = {
   3: "sm:grid-cols-2 lg:grid-cols-3",
@@ -61,9 +59,11 @@ const MOBILE_LAYOUT = {
 interface CollectionSectionProps<T> {
   /** Section anchor, and the prefix for the heading id that `aria-labelledby` points at. */
   id: string;
-  tone?: Tone;
+  tone?: SectionTone;
   eyebrow: string;
   heading: string;
+  /** The words of `heading` set in green. */
+  accent?: string;
   description?: string;
   /** Optional link rendered beside the heading on desktop. */
   cta?: { label: string; href: string };
@@ -89,6 +89,7 @@ export function CollectionSection<T>({
   tone = "canvas",
   eyebrow,
   heading,
+  accent,
   description,
   cta,
   align = "start",
@@ -107,16 +108,18 @@ export function CollectionSection<T>({
   const layout = MOBILE_LAYOUT[mobileLayout];
 
   return (
-    <Section id={id} tone={tone} size="lg" labelledBy={headingId} className={cn("scroll-mt-16", className)}>
+    <Section id={id} tone={tone} size="lg" labelledBy={headingId} className={cn("scroll-mt-28", className)}>
       <Container>
         <Reveal>
           <SectionHeading
             id={headingId}
             eyebrow={eyebrow}
             title={heading}
+            accent={accent}
             description={description}
             align={align}
-            action={cta ? <ArrowLink href={cta.href}>{cta.label}</ArrowLink> : undefined}
+            tone={isDarkTone(tone) ? "on-band" : "default"}
+            action={cta ? <ArrowLink href={cta.href} tone={isDarkTone(tone) ? "on-band" : "brand"}>{cta.label}</ArrowLink> : undefined}
           />
         </Reveal>
 

@@ -1,16 +1,22 @@
 import type { ReactNode } from "react";
 
+import { Accent } from "@/components/ui/Accent";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { cn } from "@/lib/cn";
 
 /**
  * Eyebrow + heading + supporting copy. Every section on the page uses this, so
  * the typographic relationship between the three is identical throughout.
+ *
+ * `title` is the heading as a string so that `accent` can pick the phrase set
+ * in green out of it; pass a `ReactNode` title to take over the markup, in
+ * which case `accent` is ignored.
  */
 export function SectionHeading({
   id,
   eyebrow,
   title,
+  accent,
   description,
   align = "start",
   tone = "default",
@@ -21,6 +27,8 @@ export function SectionHeading({
   id?: string;
   eyebrow: string;
   title: ReactNode;
+  /** The words of `title` set in brand green. Only applied to a string title. */
+  accent?: string;
   description?: ReactNode;
   align?: "start" | "center";
   tone?: "default" | "on-band";
@@ -50,14 +58,14 @@ export function SectionHeading({
             align === "center" && "mx-auto",
           )}
         >
-          {title}
+          {typeof title === "string" ? <Accent text={title} accent={accent} tone={tone} /> : title}
         </Tag>
 
         {description ? (
           <p
             className={cn(
               "text-body-md max-w-xl",
-              onBand ? "text-on-band-muted" : "text-body",
+              onBand ? "text-on-band-muted" : "text-muted",
               align === "center" && "mx-auto",
             )}
           >

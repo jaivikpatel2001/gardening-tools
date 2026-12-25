@@ -66,21 +66,32 @@ export const locationSection = {
     "Opening hours are not published yet. Call the counter before visiting and we will tell you when to come.",
 };
 
+interface EnquiryField {
+  name: string;
+  label: string;
+  type: "text" | "tel" | "email";
+  autoComplete: string;
+  required: boolean;
+  placeholder: string;
+  pattern?: string;
+  hint?: string;
+}
+
 /**
  * The enquiry form fields.
  *
  * Data driven so the form component stays layout and behaviour only, and so a
- * future backend can validate against the same list. `name`, `phone` and
- * `message` are the minimum a useful gardening enquiry needs.
+ * future backend can validate against the same list. The browser enforces
+ * `required` and `pattern`; `hint` is what it says when a pattern fails.
  */
-export const enquiryFields = [
+export const enquiryFields: readonly EnquiryField[] = [
   {
     name: "name",
-    label: "Your name",
+    label: "Your Name",
     type: "text",
     autoComplete: "name",
     required: true,
-    placeholder: "Meera Nair",
+    placeholder: "e.g. Manan Nair",
   },
   {
     name: "phone",
@@ -88,35 +99,39 @@ export const enquiryFields = [
     type: "tel",
     autoComplete: "tel",
     required: true,
-    placeholder: "+91 98XXXXXXXX",
+    placeholder: "e.g. +91 98XXXXXXXX",
+    pattern: "\\+?[0-9][0-9 \\-]{8,14}[0-9]",
+    hint: "Enter a phone number of at least 10 digits, for example +91 98XXXXXXXX.",
   },
   {
     name: "email",
     label: "Email",
     type: "email",
     autoComplete: "email",
-    required: false,
-    placeholder: "you@example.in",
+    required: true,
+    placeholder: "e.g. you@example.in",
+    pattern: "[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}",
+    hint: "Enter a full email address, for example you@example.in.",
   },
   {
     name: "city",
-    label: "City",
+    label: "City / Location",
     type: "text",
     autoComplete: "address-level2",
     required: false,
-    placeholder: "Ahmedabad",
+    placeholder: "e.g. Ahmedabad",
   },
-] as const;
+];
 
 export const enquiryForm = {
   eyebrow: "Enquiry",
   heading: "Send an Enquiry",
   body: "Tell us about the garden and we will come back with options, not a catalogue.",
-  interestLabel: "What is this about",
+  interestLabel: "What is it about?",
   interestPlaceholder: "Select a topic",
-  messageLabel: "Your message",
+  messageLabel: "Your Message",
   messagePlaceholder:
-    "For example: a 600 square foot society lawn, currently cut by hand, looking at a roller mower before the monsoon.",
+    "e.g. an 800 sq. ft. lawn, currently cut by hand, looking at a reliable mower before the monsoon.",
   submitLabel: "Send Enquiry",
   sendingLabel: "Sending",
   /** Shown only after the enquiry has actually reached the delivery service. */
@@ -136,11 +151,15 @@ export const enquiryForm = {
   consentNote:
     "We use your details only to answer your enquiry. Enquiries reach us by email through FormSubmit, a form delivery service.",
   interests: [
-    "Choosing a product",
-    "Bulk or institutional supply",
-    "Spares and servicing",
-    "Garden setup advice",
-    "Something else",
+    "Product Enquiry",
+    "Lawn Mowers",
+    "Brush Cutters",
+    "Chain Saws",
+    "Garden Tools",
+    "Spare Parts",
+    "Repair & Servicing",
+    "Bulk / Dealer Enquiry",
+    "Other",
   ] as const,
 };
 

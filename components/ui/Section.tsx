@@ -2,19 +2,26 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
-type Tone = "canvas" | "surface" | "warm" | "elevated" | "soft" | "band" | "band-soft" | "ink";
+export type SectionTone = "canvas" | "surface" | "warm" | "elevated" | "soft" | "tint" | "band" | "band-soft" | "ink";
 
-const TONE_CLASS: Record<Tone, string> = {
+const TONE_CLASS: Record<SectionTone, string> = {
   canvas: "bg-canvas text-body",
   surface: "bg-surface text-body",
   warm: "bg-surface-warm text-body",
   elevated: "bg-surface-elevated text-body",
   soft: "bg-surface-soft text-body",
+  /** The pale green wash for a feature section: a tint of the brand green, never the green itself. */
+  tint: "bg-surface-tint text-body",
   band: "bg-band text-on-band",
   "band-soft": "bg-band-soft text-on-band-soft",
-  /** Neutral near-black, the same in both themes: the cinematic concept's ground. */
+  /** Neutral near-black, the same in both themes: the showroom ground for the machinery. */
   ink: "bg-band-ink text-white",
 };
+
+/** Tones on which type is set in the on-band colours rather than ink and grey. */
+export function isDarkTone(tone: SectionTone): boolean {
+  return tone === "band" || tone === "ink";
+}
 
 /**
  * Section shell. `tone` is the only way a section sets its background, which is
@@ -31,7 +38,7 @@ export function Section({
 }: {
   children: ReactNode;
   id?: string;
-  tone?: Tone;
+  tone?: SectionTone;
   size?: "default" | "lg" | "none";
   className?: string;
   labelledBy?: string;

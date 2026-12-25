@@ -57,7 +57,7 @@ function parseWhatsAppNumber(value: string | undefined): string | null {
 function parseFormSubmitTarget(value: string | undefined): string | null {
   const target = value?.trim();
   if (!target) return null;
-  const isEmail = /^[^s@]+@[^s@]+.[^s@]{2,}$/.test(target);
+  const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(target);
   const isToken = /^[a-zA-Z0-9]{8,}$/.test(target);
   return isEmail || isToken ? target : null;
 }

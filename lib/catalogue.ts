@@ -16,7 +16,6 @@ import type {
   ProductCategoryGroup,
   ProductGroupId,
   ProductItem,
-  CataloguePage,
   ProductListRow,
   ProductTile,
 } from "@/types/content";
@@ -80,7 +79,7 @@ function leadPhoto(category: ProductCategory): ImageAsset | undefined {
 }
 
 /**
- * The Home page tiles for one group: every top-level product in it, each with
+ * The tiles of the Home category rail for one group: every top-level product in it, each with
  * the catalogue photograph `data/home.ts` picks for it. A product with no
  * photograph is still listed, without an image, because the tile grid is the
  * range and the range does not shrink to fit the photography.
@@ -88,9 +87,7 @@ function leadPhoto(category: ProductCategory): ImageAsset | undefined {
 export function getProductTiles(group: ProductGroupId): ProductTile[] {
   return getCategoriesInGroup(group).map((category) => {
     const image = leadPhoto(category);
-    if (!image) return { category };
-    const altImage = secondShot(category.slug, image);
-    return altImage ? { category, image, altImage } : { category, image };
+    return image ? { category, image } : { category };
   });
 }
 
@@ -105,29 +102,6 @@ function secondShot(slug: string, primary: ImageAsset): ImageAsset | undefined {
     ...getChildren(slug).flatMap((child) => productGallery[child.slug] ?? []),
   ];
   return shots.find((shot) => shot.src !== primary.src);
-}
-
-/**
- * The spreads of the interactive catalogue: every photographed top-level
- * product, machinery first, as plain values for the client-side book.
- */
-export function getCataloguePages(): CataloguePage[] {
-  return [...getProductTiles("machinery"), ...getProductTiles("hand")].flatMap(
-    ({ category, image }) =>
-      image
-        ? [
-            {
-              slug: category.slug,
-              href: routes.productCategory(category.slug),
-              title: category.title,
-              group: getGroupTitle(category.group),
-              description: category.description,
-              features: category.features.slice(0, 3),
-              image,
-            },
-          ]
-        : [],
-  );
 }
 
 /** The product this one is a type of, if any. */

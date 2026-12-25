@@ -28,7 +28,7 @@ export function ArrowLink({
   asText?: boolean;
 }) {
   const classes = cn(
-    "group/arrow inline-flex items-center gap-1.5 text-[1rem] font-semibold font-body",
+    "group/arrow inline-flex items-center gap-1.5 text-[1.0625rem] font-semibold font-body",
     "transition-colors duration-200",
     tone === "brand" && "text-brand hover:text-brand-hover",
     tone === "on-band" && "text-on-band hover:text-white",

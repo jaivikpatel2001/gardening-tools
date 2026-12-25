@@ -15,7 +15,7 @@ export function SolutionCard({ solution }: { solution: Solution }) {
     <article className="flex h-full w-full flex-col rounded-lg border border-hairline bg-surface p-6">
       <span
         aria-hidden="true"
-        className="grid h-11 w-11 place-items-center rounded-md border border-hairline bg-surface-elevated text-ink"
+        className="grid h-11 w-11 place-items-center rounded-full bg-surface-tint text-brand"
       >
         <Icon className="h-5 w-5" strokeWidth={1.6} />
       </span>

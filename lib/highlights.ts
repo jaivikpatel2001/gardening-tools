@@ -3,8 +3,7 @@ import { getRangeCounts } from "@/lib/catalogue";
 import type { Highlight } from "@/types/content";
 
 /**
- * The four figures used by the highlights band on Home, on About and on every
- * Home variant.
+ * The four figures used by the highlights band on About, Products and Clients.
  *
  * Values are counted from the catalogue or derived from the founding year;
  * labels and supporting lines come from `data/home.ts`. Building them here
